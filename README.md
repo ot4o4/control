@@ -2,7 +2,7 @@
 
 Ton téléphone devient le pavé, le clavier et la télécommande de ton ordinateur.
 
-**Page de téléchargement : https://ot4o4.github.io/control/**
+**Page de téléchargement : https://control.ot404.com/**
 
 1. Installe le serveur sur l'ordinateur (Windows, macOS ou Linux) depuis la page.
 2. Installe l'appli : Android (APK), ou iPhone / iPad en scannant le QR de l'ordinateur puis « Sur l'écran d'accueil » dans Safari.
