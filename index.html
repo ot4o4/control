@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Control par OTlabs : ton téléphone devient le pavé, le clavier et la télécommande de ton ordinateur. Windows, macOS, Linux, Android, iPhone.">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<title>Control par OTlabs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@500;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<style>
+/* Mise en page : une seule colonne étroite comme l'appli ; le mot CONTROL. et son trait de lumière en tête,
+   puis trois étapes réelles (ordinateur, téléphone, relier). Look sombre unique, celui de l'appli. */
+:root{
+  --ground:#07070a; --panel:#101016; --panel-2:#16161e; --line:rgba(255,255,255,.085); --line-2:rgba(255,255,255,.15);
+  --ink:#f4f4f6; --mist:#a7a7b3; --faint:#74747f;
+  --violet:#8e7bff; --cyan:#46d6ff; --mint:#8cffc9; --ok:#5be38a; --warn:#ffb561;
+  --signal:linear-gradient(100deg,var(--violet),var(--cyan) 55%,var(--mint));
+  --logo:"Turret Road","Chakra Petch",system-ui,sans-serif;     /* titres, logo, boutons : encoches en escalier */
+  --ui:"Chakra Petch",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;z-index:0;pointer-events:none;
+  background:radial-gradient(40% 50% at 18% 30%,color-mix(in srgb,var(--violet) 16%,transparent),transparent 70%),
+             radial-gradient(35% 45% at 85% 20%,color-mix(in srgb,var(--cyan) 11%,transparent),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-block:56px 72px;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+
+/* en-tête */
+.hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:56px}
+.word{font-family:var(--logo);font-weight:800;font-size:clamp(48px,12vw,92px);letter-spacing:.05em;line-height:1;margin:0}
+.word i{font-style:normal;background:var(--signal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.streak{width:min(100%,520px);height:2px;border-radius:2px;margin:6px 0 4px;
+  background:linear-gradient(90deg,transparent,var(--violet) 18%,#fff 50%,var(--cyan) 78%,transparent);
+  box-shadow:0 8px 28px color-mix(in srgb,var(--cyan) 35%,transparent),0 -4px 18px color-mix(in srgb,var(--violet) 25%,transparent)}
+.lede{font-size:clamp(19px,3.4vw,23px);line-height:1.4;max-width:30ch;margin:0;text-wrap:balance}
+.sub{color:var(--mist);max-width:58ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{font-family:var(--logo);font-weight:700;letter-spacing:.03em;font-size:13px;color:var(--mist);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+
+/* étapes */
+section{margin-top:48px}
+.step-h{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.step-n{font-family:var(--logo);font-weight:800;font-size:16px;width:30px;height:30px;flex:0 0 auto;border-radius:50%;
+  display:grid;place-items:center;color:#000;background:var(--signal);transform:translateY(-3px)}
+h2{font-family:var(--logo);font-size:clamp(23px,4vw,29px);line-height:1.2;margin:0;font-weight:800;letter-spacing:.02em;text-wrap:balance}
+.step-p{color:var(--mist);margin:0 0 18px 42px;max-width:58ch}
+
+/* onglets systèmes */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin:0 0 14px 42px;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--logo);font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--mist);background:none;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#000}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;margin-left:42px}
+.card + .card{margin-top:12px}
+.card h3{font-family:var(--logo);font-size:18px;margin:0 0 4px;font-weight:800;letter-spacing:.02em}
+.card .note{color:var(--mist);font-size:14.5px;margin:0 0 14px}
+ol.howto{margin:14px 0 0;padding-left:20px;display:grid;gap:7px;color:var(--ink)}
+ol.howto li{padding-left:4px}
+ol.howto li::marker{color:var(--faint);font-variant-numeric:tabular-nums}
+code{font-family:var(--mono);font-size:.88em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);white-space:nowrap}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.btn{font:inherit;font-family:var(--logo);font-weight:800;font-size:15.5px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:14px;
+  border:0;cursor:pointer;color:#000;background:var(--ink);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+.btn[disabled]{opacity:.6;cursor:progress}
+.size{font-size:13.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.state{flex-basis:100%;font-size:14px;color:var(--mist);min-height:1.2em;margin:0}
+.state.ok{color:var(--ok)}.state.bad{color:var(--warn)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-left:42px}
+.duo .card{margin-left:0;margin-top:0}
+.chip-os{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+
+/* fonctions */
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-left:42px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--line)}
+.feat{background:var(--panel);padding:14px 16px;min-width:0}
+.feat b{display:block;font-family:var(--logo);font-size:16px;font-weight:800;letter-spacing:.02em;margin-bottom:2px}
+.feat span{font-size:14px;color:var(--mist)}
+.feat em{font-style:normal;font-size:12px;color:var(--faint);display:block;margin-top:4px}
+
+.safe{margin-left:42px;padding:16px 18px;border-radius:18px;border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);
+  background:color-mix(in srgb,var(--warn) 7%,var(--panel));color:var(--ink);font-size:15px}
+.safe b{color:var(--warn)}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--faint);font-size:14px}
+footer b{font-family:var(--logo);font-weight:800;letter-spacing:.04em;color:var(--ink);font-size:16px}
+
+@media (max-width:620px){
+  .step-p,.tabs,.card,.duo,.feats,.safe{margin-left:0}
+  .duo{grid-template-columns:1fr}
+  .feats{grid-template-columns:1fr}
+  .wrap{padding-block:36px 56px}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <h1 class="word">CONTROL<i>.</i></h1>
+    <div class="streak" aria-hidden="true"></div>
+    <p class="lede">Ton téléphone devient le pavé, le clavier et la télécommande de ton ordinateur.</p>
+    <p class="sub">Une appli sur le téléphone, un petit serveur sur l’ordinateur. Ils se trouvent tout seuls sur le même Wi-Fi, et chaque ordinateur garde sa propre clé d’accès.</p>
+    <div class="meta"><span class="tag">Version 10.38</span><span class="tag">Android · iPhone · iPad</span><span class="tag">Windows · macOS · Linux</span></div>
+  </header>
+
+  <section aria-labelledby="s1">
+    <div class="step-h"><span class="step-n" aria-hidden="true">1</span><h2 id="s1">Installe le serveur sur l’ordinateur</h2></div>
+    <p class="step-p">C’est lui qui reçoit les gestes du téléphone. Il affiche ensuite un code QR à scanner.</p>
+    <div class="tabs" role="tablist" aria-label="Système de l’ordinateur">
+      <button type="button" role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
+      <button type="button" role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false">macOS</button>
+      <button type="button" role="tab" id="tab-linux" aria-controls="pane-linux" aria-selected="false">Linux</button>
+    </div>
+
+    <div class="card" role="tabpanel" id="pane-win" aria-labelledby="tab-win">
+      <h3>Windows 10 et 11</h3>
+      <p class="note">Il faut Python 3.10 ou plus récent, gratuit sur python.org.</p>
+      <div class="dl">
+        <button class="btn" type="button" data-file="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger pour Windows</button>
+        <span class="size">.zip · 1,4 Mo</span>
+        <p class="state" aria-live="polite"></p>
+      </div>
+      <ol class="howto">
+        <li>Installe <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> en cochant « Add python.exe to PATH ».</li>
+        <li>Décompresse le dossier, puis double-clique « Lancer Control (Windows).bat ».</li>
+        <li>Accepte la demande du pare-feu pour les réseaux privés. Le QR s’affiche dans la fenêtre.</li>
+      </ol>
+    </div>
+
+    <div class="card" role="tabpanel" id="pane-mac" aria-labelledby="tab-mac" hidden>
+      <h3>macOS 12 et plus récent</h3>
+      <p class="note">Il faut Python 3.10 ou plus récent, gratuit sur python.org.</p>
+      <div class="dl">
+        <button class="btn" type="button" data-file="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger pour macOS</button>
+        <span class="size">.zip · 1,4 Mo</span>
+        <p class="state" aria-live="polite"></p>
+      </div>
+      <ol class="howto">
+        <li>Installe <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>, puis décompresse le dossier.</li>
+        <li>Clic droit sur « Lancer Control (macOS).command », puis Ouvrir (la première fois seulement).</li>
+        <li>Dans Réglages Système › Confidentialité et sécurité, autorise le Terminal pour <b>Accessibilité</b> et <b>Enregistrement de l’écran</b>.</li>
+      </ol>
+    </div>
+
+    <div class="card" role="tabpanel" id="pane-linux" aria-labelledby="tab-linux" hidden>
+      <h3>Linux : Omarchy, Arch et dérivées, sous Hyprland</h3>
+      <p class="note">La version la plus complète : agent, Wi-Fi et Bluetooth du PC, manette Xbox virtuelle, bureaux.</p>
+      <div class="dl">
+        <button class="btn" type="button" data-file="linux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger pour Linux</button>
+        <span class="size">.zip · 1,5 Mo</span>
+        <p class="state" aria-live="polite"></p>
+      </div>
+      <ol class="howto">
+        <li>Décompresse le dossier et ouvre un terminal dedans.</li>
+        <li>Lance <code>./install.sh</code> : il installe ce qui manque (mot de passe demandé pour pacman) et crée le service.</li>
+        <li>Le QR s’affiche à la fin. Plus tard, <code>phone-remote qr</code> le réaffiche.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <div class="step-h"><span class="step-n" aria-hidden="true">2</span><h2 id="s2">Installe l’appli sur le téléphone</h2></div>
+    <p class="step-p">Sur Android, une vraie appli. Sur iPhone et iPad, Control s’ajoute à l’écran d’accueil depuis Safari : rien à télécharger ici.</p>
+    <div class="duo">
+      <div class="card">
+        <span class="chip-os">Android 7 et plus</span>
+        <h3>Appli Control</h3>
+        <div class="dl" style="margin-top:12px">
+          <button class="btn" type="button" data-file="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger l’appli</button>
+          <span class="size">.apk · 0,8 Mo</span>
+          <p class="state" aria-live="polite"></p>
+        </div>
+        <ol class="howto">
+          <li>Ouvre le fichier téléchargé (notification ou appli Fichiers).</li>
+          <li>Autorise l’installation depuis ton navigateur si Android le demande, puis Installer.</li>
+          <li>Les versions suivantes arrivent ensuite par ton ordinateur.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="chip-os">iPhone et iPad</span>
+        <h3>Depuis Safari</h3>
+        <p class="note">Une fois le serveur lancé sur l’ordinateur :</p>
+        <ol class="howto">
+          <li>Scanne le QR de l’ordinateur avec l’appareil photo.</li>
+          <li>Control s’ouvre dans Safari : touche Partager, puis « Sur l’écran d’accueil ».</li>
+          <li>Ouvre Control depuis sa nouvelle icône : elle garde le lien avec ton ordinateur.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <div class="step-h"><span class="step-n" aria-hidden="true">3</span><h2 id="s3">Relie les deux</h2></div>
+    <p class="step-p">Téléphone et ordinateur sur le même Wi-Fi : dans l’appli Android, « Rechercher le PC » ou « Scanner le QR ». Sur iPhone, le scan de l’étape 2 suffit. Hors de chez toi, installe <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a> (gratuit) sur les deux, avec le même compte : Control marche alors en 4G et 5G, et un guide est inclus dans l’appli.</p>
+  </section>
+
+  <section aria-labelledby="s4">
+    <div class="step-h"><span class="step-n" aria-hidden="true" style="visibility:hidden">·</span><h2 id="s4">Ce que fait Control</h2></div>
+    <div class="feats">
+      <div class="feat"><b>Pavé tactile</b><span>Clics, défilement, glisser-déposer, mode précis.</span></div>
+      <div class="feat"><b>Clavier</b><span>Le texte part en direct, accents compris. Copier, coller, annuler en un toucher.</span></div>
+      <div class="feat"><b>Presse-papiers</b><span>Dans les deux sens, avec les 25 dernières copies de l’ordinateur.</span></div>
+      <div class="feat"><b>Fichiers</b><span>Du téléphone vers l’ordinateur et l’inverse, dossier « Control ».</span></div>
+      <div class="feat"><b>Écran de l’ordinateur</b><span>Aperçu en direct, zoom et rotation.</span></div>
+      <div class="feat"><b>Mode jeu</b><span>Manette plein écran : clavier + souris partout, manette Xbox virtuelle sous Linux (et Windows avec vgamepad).</span></div>
+      <div class="feat"><b>Actions et raccourcis</b><span>Fenêtres, captures, médias, volume, gestionnaire des tâches.</span></div>
+      <div class="feat"><b>Agent à la voix</b><span>Demande, il exécute sur l’ordinateur.</span><em>Linux, avec Claude Code, Codex ou Hermes installé</em></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <div class="step-h"><span class="step-n" aria-hidden="true" style="visibility:hidden">·</span><h2 id="s5">Ta clé reste à toi</h2></div>
+    <p class="safe"><b>Le QR et le lien affichés par l’ordinateur contiennent sa clé d’accès.</b> Quiconque les a peut piloter cet ordinateur : ne les montre qu’à tes propres appareils. Chaque installation crée une clé différente, et rien ne passe par un serveur extérieur : le téléphone parle directement à l’ordinateur.</p>
+  </section>
+
+  <footer><span>Développé par <b>OTlabs</b></span><span>Control 10.38</span></footer>
+</div>
+
+<script>
+(() => {
+  const FILES = {
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.38/control-serveur-windows-macos-10.38.zip', name: 'Control-serveur-Windows-macOS-10.38.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.38/control-serveur-linux-10.38.zip', name: 'Control-serveur-Linux-10.38.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.38/Control-10.38.apk', name: 'Control-10.38.apk' },
+  };
+  const ERR = {
+    declined: 'Téléchargement annulé.',
+    rate_limited: 'Une demande est déjà ouverte : réessaie dans un instant.',
+    host_unavailable: 'Cette appli ne peut pas enregistrer de fichier : ouvre la page dans un navigateur ou sur un ordinateur.',
+    too_large: 'Fichier trop gros pour cette appli : ouvre la page dans un navigateur.',
+  };
+  let cap = null;
+  const getCap = () => cap || (cap = (window.claude && window.claude.use) ? window.claude.use('downloads') : Promise.resolve(null));
+  const blobs = {};
+  const getBlob = (k) => blobs[k] || (blobs[k] = fetch(FILES[k].path).then((r) => { if (!r.ok) throw new Error('fetch'); return r.blob(); }));
+
+  document.querySelectorAll('[data-file]').forEach((btn) => {
+    const key = btn.dataset.file;
+    const state = btn.parentElement.querySelector('.state');
+    const local = !(window.claude && window.claude.use);       // page ouverte telle quelle (dossier partagé)
+    if (!local) btn.addEventListener('pointerenter', () => { getBlob(key).catch(() => {}); }, { once: true });
+    btn.addEventListener('click', async () => {
+      if (local) {                                             // simple lien vers le fichier posé à côté
+        const a = document.createElement('a');
+        a.href = FILES[key].path;
+        a.download = FILES[key].name;
+        document.body.appendChild(a); a.click(); a.remove();
+        state.className = 'state ok';
+        state.textContent = 'Téléchargement lancé.';
+        return;
+      }
+      state.className = 'state';
+      state.textContent = 'Préparation du fichier…';
+      btn.disabled = true;
+      try {
+        const [dl, blob] = await Promise.all([getCap(), getBlob(key)]);
+        if (!dl) { state.className = 'state bad'; state.textContent = 'Le téléchargement n’est pas possible dans cette vue : ouvre la page dans un navigateur.'; return; }
+        state.textContent = 'Confirme l’enregistrement…';
+        const res = await dl.save({ filename: FILES[key].name, data: blob });
+        state.className = 'state ok';
+        state.textContent = res && res.status === 'saved' ? 'Enregistré dans tes téléchargements.' : 'Fichier transmis.';
+      } catch (e) {
+        state.className = 'state bad';
+        state.textContent = (e && ERR[e.code]) || 'Téléchargement impossible pour le moment. Réessaie.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+
+  // onglets : Windows / macOS / Linux, ouverts d'office sur le système du visiteur
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function pick(id) {
+    tabs.forEach((t) => {
+      const on = t.id === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t.id));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      pick(n.id); n.focus();
+    });
+  });
+  const ua = navigator.userAgent;
+  if (/Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) && navigator.maxTouchPoints < 2) pick('tab-mac');
+  else if (/Linux/.test(ua) && !/Android/.test(ua)) pick('tab-linux');
+  else pick('tab-win');
+})();
+</script>
+
+</body>
+</html>
