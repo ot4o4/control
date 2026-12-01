@@ -12,7 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@500;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&display=swap">
 <style>
 /* Mise en page : une seule colonne étroite comme l'appli ; le mot CONTROL. et son trait de lumière en tête,
    puis trois étapes réelles (ordinateur, téléphone, relier). Look sombre unique, celui de l'appli. */
@@ -21,8 +21,8 @@
   --ink:#f4f4f6; --mist:#a7a7b3; --faint:#74747f;
   --violet:#8e7bff; --cyan:#46d6ff; --mint:#8cffc9; --ok:#5be38a; --warn:#ffb561;
   --signal:linear-gradient(100deg,var(--violet),var(--cyan) 55%,var(--mint));
-  --logo:"Turret Road","Chakra Petch",system-ui,sans-serif;     /* titres, logo, boutons : encoches en escalier */
-  --ui:"Chakra Petch",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --logo:"Oxanium",system-ui,sans-serif;                          /* titres, logo, boutons : coins coupés en octogone */
+  --ui:"Oxanium",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:dark;
 }
@@ -41,7 +41,7 @@ a{color:var(--cyan)}
 
 /* en-tête */
 .hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:56px}
-.word{font-family:var(--logo);font-weight:800;font-size:clamp(48px,12vw,92px);letter-spacing:.05em;line-height:1;margin:0}
+.word{font-family:var(--logo);font-weight:700;font-size:clamp(48px,12vw,92px);letter-spacing:.04em;line-height:1;margin:0}
 .word i{font-style:normal;background:var(--signal);-webkit-background-clip:text;background-clip:text;color:transparent}
 .streak{width:min(100%,520px);height:2px;border-radius:2px;margin:6px 0 4px;
   background:linear-gradient(90deg,transparent,var(--violet) 18%,#fff 50%,var(--cyan) 78%,transparent);
