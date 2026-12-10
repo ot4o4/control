@@ -15,14 +15,19 @@
   <img alt="Téléphone" src="https://img.shields.io/badge/t%C3%A9l%C3%A9phone-Android%20%C2%B7%20iPhone%20%C2%B7%20iPad-8b5cf6">
   <img alt="Prix" src="https://img.shields.io/badge/prix-gratuit-2ea043">
   <img alt="Compte" src="https://img.shields.io/badge/compte-aucun-2ea043">
+  <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-AGPL--3.0-blue"></a>
+  <a href="https://github.com/ot4o4/control/stargazers"><img alt="Étoiles" src="https://img.shields.io/github/stars/ot4o4/control?style=social"></a>
 </p>
 
 <p align="center">
   <a href="https://control.ot404.com/"><b>Télécharger</b></a> ·
   <a href="#installation">Installation</a> ·
   <a href="#fonctionnalités">Fonctionnalités</a> ·
-  <a href="#questions-fréquentes">Questions</a>
+  <a href="#questions-fréquentes">Questions</a> ·
+  <a href="README.en.md">English</a>
 </p>
+
+<p align="center">⭐ <b>Control vous est utile ? Une étoile sur GitHub aide énormément le projet.</b></p>
 
 <p align="center">
   <img src="media/affiches/agents-et-pc.jpg" alt="Vos agents IA et votre PC à distance" width="720">
@@ -41,6 +46,8 @@
 - [Sécurité et vie privée](#sécurité-et-vie-privée)
 - [Questions fréquentes](#questions-fréquentes)
 - [Téléchargements et versions](#téléchargements-et-versions)
+- [Code source et contribution](#code-source-et-contribution)
+- [Licence](#licence)
 
 ## Pourquoi Control
 
@@ -255,6 +262,21 @@ Rien. Control est gratuit et ne demande aucun compte.
 | `control-serveur-linux-<version>.zip` | Ordinateur Linux |
 
 Toutes les versions sont dans les [releases](https://github.com/ot4o4/control/releases). La plus simple reste la [page de téléchargement](https://control.ot404.com/).
+
+## Code source et contribution
+
+Le code des serveurs est dans [`src/`](src) :
+
+| Dossier | Contenu |
+|---|---|
+| [`src/serveur-windows-macos`](src/serveur-windows-macos) | Serveur Python Windows et macOS, interface web du téléphone |
+| [`src/serveur-linux`](src/serveur-linux) | Serveur Linux complet : agents IA, écran, appareils, Bluetooth |
+
+Bugs, idées et Pull Requests sont les bienvenus : lisez [CONTRIBUTING.md](CONTRIBUTING.md). Pour une faille de sécurité, voir [SECURITY.md](SECURITY.md).
+
+## Licence
+
+Control est un logiciel libre sous licence [GNU AGPL v3](LICENSE). Pour un usage commercial sans les obligations de l'AGPL, voir [COMMERCIAL.md](COMMERCIAL.md).
 
 ---
 

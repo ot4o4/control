@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Control">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css?v=121">
+<title>Control</title>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- Thème Verre liquide : réfraction des bords + aberration chromatique (R, V, B déplacés différemment). -->
+  <filter id="lg" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAIAAADTED8xAAACaElEQVR42u3dQY6CQBRF0adh4a4aCrTAgSlSKwAD58R0eky4ed+e9GOprzGZktJ+lmRO5mRpn3f7fJLafq7dZwscZOt+6V/C2r2f+xu7v8O/V7p07/mUjMmQ6pFyXwJAACAAEADcLYDVQ8ACgABAACAA8CUYLAAIAJxAYAHAAoAFAAsAAgAnEFgAEAA4gcACgABAACAAEAAIAAQAAgABgABAACAAODAA/98LCwACACcQWACwAGABwAKABQALABYALAAIAJxAYAFAACAAEAAIAAQAAgABgABAACAAEACc6+kRYAFAAOAEAgsAAgAnEFgAsAAgAHACgQUAAYATCCwACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAQAAgABAACAAEAAIAAYAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAgABgABAACAAEAAIAAQAAkAAIAAQAAgABAACAAGAAOCShmweAhYABAACAAGAAEAAcGX+DIoFAAGAEwgsAAgAnEBgAcACgADACQQWAAQATiCwACAAEAAIAAQAAgABgABAACAAEAAIAM4PYPUQsAAgAHACgQUACwAWACwAWACwAGABwAKAAMAJBBYABAACAAGAAEAAIAAQAAgABAACAAHAyQFUDwELAAIAJxBYABAAOIHAAoAFAAsAFgAEAE4gsAAgABAACAB8CQYLAAIAAYAAQADwT74O17uZpZzQhwAAAABJRU5ErkJggg==" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.055" xChannelSelector="R" yChannelSelector="G" result="dr"/>
+    <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.075" xChannelSelector="R" yChannelSelector="G" result="dg"/>
+    <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0.095" xChannelSelector="R" yChannelSelector="G" result="db"/>
+    <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feBlend in="r" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b" mode="screen"/>
+  </filter>
+</svg>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-pad" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 15.5h17M12 15.5v5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.8 13.2h6.4L10.5 21.5l8.7-11.3h-6.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.6 4.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12.5 5v14l-5.3-4.5H4z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12.5 5v14l-5.3-4.5H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 8.8a13 13 0 0 1 17 0M6.5 12.2a8.5 8.5 0 0 1 11 0M9.5 15.6a4 4 0 0 1 5 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bt" viewBox="0 0 24 24"><path d="M7.5 7.5 16 16l-4 4V4l4 4-8.5 8.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="3"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m7 10 3 2.5L7 15M13 15h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.5h5.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 17z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5 19.5 8.5 9 19H5v-4z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3.5 8.5h3l1.5-2h8l1.5 2h3v11h-17z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><path d="M4 12h16"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2.5"/><path d="M9 20.5h6M12 16.5v4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8"/><path d="M7 6.5a8 8 0 1 0 10 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8a1 1 0 0 0-1.5.86z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6.2v11.6a1 1 0 0 1-1.55.83L8.6 13.2a1.4 1.4 0 0 1 0-2.4l7.85-5.43A1 1 0 0 1 18 6.2z" fill="currentColor" stroke="none"/><rect x="5" y="5.5" width="2.4" height="13" rx="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6.2v11.6a1 1 0 0 0 1.55.83l7.85-5.43a1.4 1.4 0 0 0 0-2.4L7.55 5.37A1 1 0 0 0 6 6.2z" fill="currentColor" stroke="none"/><rect x="16.6" y="5.5" width="2.4" height="13" rx="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5.5 14.5 6.5-6.5 6.5 6.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 19.5h15"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M7.6 7h8.8a4.8 4.8 0 0 1 4.6 3.6l1 4.2a2.8 2.8 0 0 1-4.8 2.6L15.6 16H8.4l-1.6 1.4A2.8 2.8 0 0 1 2 14.8l1-4.2A4.8 4.8 0 0 1 7.6 7z"/><path d="M7.5 10v3.4M5.8 11.7h3.4M15.6 11h.01M17.6 13h.01"/></symbol>
+  <symbol id="i-cliphist" viewBox="0 0 24 24"><rect x="4" y="4.5" width="11.5" height="15.5" rx="2.4"/><path d="M7.6 4.5V3.3h4.3v1.2M7.6 10h4.3M7.6 13.5h2.6"/><circle cx="17" cy="16.6" r="4.3"/><path d="M17 14.6v2.1l1.4 1"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12.5" rx="2.4"/><path d="M8 21h8M9 2.8l3 2.2 3-2.2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-5v6h-4A1.5 1.5 0 0 1 4 19z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H15a4.5 4.5 0 0 1 0 9h-3"/></symbol>
+  <symbol id="i-input" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.2"/><path d="M12 8.5v5M9.5 11l2.5 2.5 2.5-2.5M8 20.5h8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.2a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h2.3"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 4.5v-.7a1.3 1.3 0 0 1 1.3-1.3h3.4A1.3 1.3 0 0 1 15 3.8v.7M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.6 15.6 18 4.5M15.4 15.6 6 4.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4 9.5h9.5a5.5 5.5 0 0 1 0 11H10"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15.5 5 20 9.5 15.5 14"/><path d="M20 9.5h-9.5a5.5 5.5 0 0 0 0 11H14"/></symbol>
+  <symbol id="i-selall" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke-dasharray="3 2.6"/><path d="m8.5 12.2 2.3 2.3 4.7-4.9"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5.5 4h10.2l3.8 3.8V18a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 4v4.5h7V4M8 20v-6h8v6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.6"/><path d="M14 14h2.6v2.6H14zM17.9 17.9h2.6v2.6h-2.6zM17.9 14h2.6M14 17.9v2.6M6.75 6.75h.01M17.25 6.75h.01M6.75 17.25h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.2h2"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3.5" y="13.5" width="4.2" height="6.5" rx="1.6"/><rect x="16.3" y="13.5" width="4.2" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14.5" r="3.2"/><path d="M12 7.2h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6-5.7-1.8L10.2 9z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19.5 5v7.5H6"/><path d="m9.5 8.5-4 4 4 4"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><circle cx="17" cy="17" r="2.6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.45 5 5.5.8-3.98 3.88.94 5.47L12 16.37l-4.91 2.58.94-5.47L4.05 9.6l5.5-.8z"/></symbol>
+  <symbol id="i-star-f" viewBox="0 0 24 24"><path d="m12 3.8 2.45 5 5.5.8-3.98 3.88.94 5.47L12 16.37l-4.91 2.58.94-5.47L4.05 9.6l5.5-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3.5v14"/><path d="M9.6 6 12 3.5 14.4 6"/><circle cx="12" cy="19" r="1.9"/><path d="M12 14.5 7.5 12V9.2"/><circle cx="7.5" cy="8" r="1.3"/><path d="M12 12.3l4.5-2.2V8.2"/><path d="M15.3 6.4h2.4v2.2h-2.4z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m4 17.5 5-4.5 4 3.5 2.5-2 4.5 3.5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5v4.6h-4.6"/><rect x="9" y="9.5" width="6" height="5" rx="1.2"/></symbol>
+  <symbol id="i-cast" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8.5 21h7"/><circle cx="12" cy="10.5" r="2.2"/><path d="M8.2 7.2a5.2 5.2 0 0 0 0 6.6M15.8 7.2a5.2 5.2 0 0 1 0 6.6"/></symbol>
+  <symbol id="i-mouse-l" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path d="M12 3.7A5.3 5.3 0 0 0 6.7 9v.4H12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mouse-r" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M6 10h12"/><path d="M12 3.7A5.3 5.3 0 0 1 17.3 9v.4H12z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 4h4M6.5 7l.9 12a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8l.9-12M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h11v2M9.5 5v14M7.5 19h4M14 12v-1.5h6V12M17 10.5V19M15.8 19h2.4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-shot" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4.5 6.5h15M4.5 11h15M4.5 15.5h9"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8.5h13l-3.5-3.5M19 15.5H6l3.5 3.5"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.6-2-.4-1.4.4-2.5 1.9-2.5h1.6a3.4 3.4 0 0 0 3.4-3.4C20.5 7.6 16.7 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.8" r="1.1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <header class="top">
+    <button class="icon-btn" id="paletteBtn" type="button" aria-label="Chercher une commande">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+    </button>
+    <button class="island" id="statusBtn" type="button" aria-live="polite">
+      <span class="orb bad" id="dot" aria-hidden="true"></span>
+      <span class="isl-via" id="islVia" aria-hidden="true"><svg><use href="#i-wifi"/></svg></span>
+      <span class="island-ic" id="islandIc" aria-hidden="true"></span>
+      <span class="island-state" id="islandState">
+        <b id="status">Hors ligne</b>
+        <span class="isl-bars" id="islBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="island-sub" id="statusSub" hidden></span>
+      </span>
+      <span class="island-msg" id="toast" role="status"></span>
+    </button>
+    <button class="icon-btn" id="tuneBtn" type="button" aria-label="Réglages">
+      <svg aria-hidden="true"><use href="#i-sliders"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="view-home" class="view on" role="tabpanel" aria-labelledby="tab-home">
+      <div class="scroll home">
+        <div class="guide" id="guide" role="note" hidden>
+          <div class="guide-h">
+            <b>Bienvenue dans Control</b>
+            <button class="ios-tip-x" id="guideX" type="button" aria-label="Masquer le guide"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <ol class="guide-steps">
+            <li><b>Connecte ton PC</b><span>Touche l’îlot en haut : il cherche le PC tout seul, ou scanne son QR.</span></li>
+            <li><b>Choisis une page</b><span>Pavé pour la souris, Clavier pour écrire, Écran pour voir le PC, Agent pour lui parler, Actions pour tout le reste.</span></li>
+            <li><b>Règle à ton goût</b><span>Le bouton Réglages (en haut à droite) : thème, texture, sensibilité, volume du téléphone.</span></li>
+          </ol>
+          <button class="go" id="guideGo" type="button">Compris</button>
+        </div>
+        <div class="ios-tip" id="iosTip" role="note">
+          <span class="ios-tip-ic" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+          <p><b id="iosTipT">Plein écran</b><small id="iosTipS">Partager › « Sur l’écran d’accueil », puis ouvre Control depuis l’icône.</small></p>
+          <button class="link-btn" id="iosTipGo" type="button">Voir</button>
+          <button class="ios-tip-x" id="iosTipX" type="button" aria-label="Masquer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <header class="hero">
+          <p class="hero-host" id="homeHost">Ton PC</p>
+          <h1 id="homeState" data-kind="bad">Hors ligne</h1>
+          <p class="hero-meta" id="homeMeta">En attente d’un PC</p>
+          <button class="go hero-find" id="heroFind" type="button" hidden>Rechercher le PC</button>
+        </header>
+
+        <section class="upd" id="updCard" hidden aria-live="polite">
+          <span class="upd-ring" aria-hidden="true"><svg><use href="#i-dl"/></svg></span>
+          <div class="upd-t"><b id="updTitle">Mise à jour disponible</b><small id="updNotes"></small></div>
+          <button class="go main" id="updGo" type="button"><span>Installer</span></button>
+          <span class="upd-bar" id="updBarWrap" hidden><i id="updBar"></i></span>
+        </section>
+
+        <section class="now" id="nowCard" hidden>
+          <span class="tile-ic" aria-hidden="true"><svg><use href="#i-win"/></svg></span>
+          <div class="now-t">
+            <small id="nowWs">Bureau</small>
+            <b id="nowTitle">Aucune fenêtre</b>
+          </div>
+        </section>
+
+        <section class="media" id="media" aria-label="Lecture sur le PC">
+          <div class="media-head">
+            <div class="media-art" id="mArt" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="media-t">
+              <b id="mTitle">Lecture sur le PC</b>
+              <small id="mArtist">Les touches média du PC</small>
+            </div>
+            <button class="icon-btn" id="mMute" type="button" aria-label="Couper le son">
+              <svg aria-hidden="true"><use href="#i-vol"/></svg>
+            </button>
+          </div>
+          <div class="media-ctl">
+            <button class="mbtn" data-media="prev" type="button" aria-label="Piste précédente"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="mbtn big" data-media="toggle" id="mPlay" type="button" aria-label="Lecture ou pause"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+            <button class="mbtn" data-media="next" type="button" aria-label="Piste suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+          <div class="vol-row" id="volRow">
+            <button class="vstep" data-vstep="-1" type="button" aria-label="Baisser le volume (maintenir pour répéter)"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <div class="eslider" id="vol" aria-label="Volume du PC"></div>
+            <output class="vol-pct" id="volPct" aria-live="off">–</output>
+            <button class="vstep" data-vstep="1" type="button" aria-label="Monter le volume (maintenir pour répéter)"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="vol-steps" id="volSteps" hidden>
+            <button class="go" data-vstep="-1" type="button">Volume −</button>
+            <button class="go" data-vstep="1" type="button">Volume +</button>
+          </div>
+        </section>
+
+        <button class="now game-card" id="gameCard" type="button">
+          <span class="tile-ic" aria-hidden="true"><svg><use href="#i-game"/></svg></span>
+          <span class="now-t"><b>Mode jeu</b><small>Manette plein écran, reconnue par tes jeux</small></span>
+          <svg class="gc-go" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+
+        <button class="now game-card dev-card" id="devCard" type="button">
+          <span class="tile-ic" aria-hidden="true"><svg><use href="#i-tv"/></svg></span>
+          <span class="now-t"><b>Télés et enceintes</b><small>Samsung, LG, Roku, Fire TV, Sonos, DLNA</small></span>
+          <svg class="gc-go" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+
+        <section class="block">
+          <header class="block-h"><h2>Favoris</h2><button class="link-btn" id="favEdit" type="button">Modifier</button></header>
+          <div class="favs" id="favs"></div>
+        </section>
+
+        <section class="block">
+          <header class="block-h"><h2>Presse-papiers</h2></header>
+          <textarea id="homeClip" rows="3" placeholder="Colle un texte ici pour l’envoyer au PC"></textarea>
+          <div class="pair-btns">
+            <button class="go" id="homeClipGet" type="button">Récupérer du PC</button>
+            <button class="go main" id="homeClipSet" type="button">Envoyer au PC</button>
+          </div>
+        </section>
+
+        <section class="block files" id="filesBlock">
+          <header class="block-h"><h2>Fichiers</h2><button class="link-btn" id="filesRefresh" type="button">Actualiser</button></header>
+          <p class="files-lede">Dossier partagé du PC : <b id="filesDir">~/Control</b>. Ce que tu envoies y arrive ; ce que le PC y dépose apparaît ici.</p>
+          <div class="pair-btns">
+            <button class="go main" id="filesSend" type="button"><svg aria-hidden="true"><use href="#i-upload"/></svg><span>Envoyer au PC</span></button>
+            <button class="go" id="filesMine" type="button"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Reçus ici</span></button>
+          </div>
+          <input type="file" id="filesInput" multiple hidden>
+          <div class="file-ups" id="fileUps"></div>
+          <div class="file-list" id="fileList"><p class="pcs-empty">Connexion au PC…</p></div>
+        </section>
+
+        <section class="block" id="recentBlock" hidden>
+          <header class="block-h"><h2>Récents</h2></header>
+          <div class="recent-list" id="homeRecent"></div>
+        </section>
+
+        <p class="signature">Control · Développé par <b>OTlabs</b></p>
+      </div>
+    </section>
+
+    <section id="view-pad" class="view" role="tabpanel" aria-labelledby="tab-pad">
+      <div class="wsbar" id="wsbar" role="group" aria-label="Bureaux du PC"></div>
+      <div class="pad-field" id="padField" hidden></div>
+      <div id="pad" aria-label="Zone tactile : glisser pour déplacer, taper pour cliquer">
+        <canvas id="dots" aria-hidden="true"></canvas>
+        <span class="beam" aria-hidden="true"></span>
+        <div class="trail" id="trail" aria-hidden="true"></div>
+        <div class="strip" id="strip" aria-hidden="true"><i></i></div>
+        <div class="pad-top">
+          <button class="pill-btn" id="precise" type="button" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#i-target"/></svg><span>Précis</span>
+          </button>
+          <button class="pill-btn" id="gameOpen" type="button" aria-label="Mode jeu : manette plein écran">
+            <svg aria-hidden="true"><use href="#i-game"/></svg><span>Jeu</span>
+          </button>
+        </div>
+        <p class="hint" id="padhint">Glisse pour déplacer, tape pour cliquer.<br>Deux doigts pour défiler, appui long pour glisser-déposer.<br>Bord droit ou molette : défilement. Trois doigts : changer de bureau.</p>
+      </div>
+      <div class="clicks" role="group" aria-label="Boutons de souris">
+        <button class="click" data-btn="l" type="button" aria-label="Clic gauche (maintenir pour glisser)"><svg aria-hidden="true"><use href="#i-mouse-l"/></svg><span>Clic gauche</span></button>
+        <button class="click wheel-btn" data-btn="m" type="button" aria-label="Molette : glisser pour défiler, toucher pour clic milieu"><span class="mwheel" aria-hidden="true"></span></button>
+        <button class="click" data-btn="r" type="button" aria-label="Clic droit (maintenir pour glisser)"><svg aria-hidden="true"><use href="#i-mouse-r"/></svg><span>Clic droit</span></button>
+      </div>
+    </section>
+
+    <section id="view-keys" class="view" role="tabpanel" aria-labelledby="tab-keys">
+      <div class="field-row">
+        <input id="text" type="text" autocomplete="off" autocorrect="on" autocapitalize="off"
+               spellcheck="false" enterkeyhint="send" placeholder="Écris ici, le texte part sur le PC">
+        <button class="field-btn" id="sendbtn" type="button" aria-label="Envoyer Entrée"><svg aria-hidden="true"><use href="#i-enter"/></svg></button>
+      </div>
+      <div class="chips">
+        <button class="chip solid" id="ftarget" type="button" hidden>Champ du PC : terminer</button>
+        <button class="chip back-pad" id="backPad" type="button" hidden><svg aria-hidden="true"><use href="#i-pad"/></svg><span>Retour au pavé</span></button>
+        <span class="chip quiet" id="combo" hidden>Aucun modificateur</span>
+      </div>
+      <div class="quick" id="quick" role="group" aria-label="Raccourcis d’édition"></div>
+      <div class="snips" id="snips" aria-label="Textes rapides"></div>
+      <div class="deck" id="deck"></div>
+    </section>
+
+    <section id="view-acts" class="view" role="tabpanel" aria-labelledby="tab-acts">
+      <div class="find">
+        <svg class="find-i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="find" type="search" autocapitalize="off" spellcheck="false" placeholder="Filtrer les commandes">
+        <button class="find-x" id="findclear" type="button" aria-label="Effacer la recherche" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="rail" id="rail" role="tablist" aria-label="Filtrer par catégorie"><span class="rail-ind" id="railInd" aria-hidden="true"></span></div>
+      <div class="acts" id="acts"></div>
+      <p class="empty" id="empty" hidden>Aucune commande ne correspond.</p>
+      <div class="outbar" id="outbar" hidden>
+        <button class="outgrip" id="outgrip" type="button" aria-expanded="false" aria-controls="out">
+          <span class="outdot" aria-hidden="true"></span><span class="outlabel">Sortie</span>
+          <span class="outlast" id="outlast">—</span>
+          <svg class="outchev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div class="out" id="out" role="log"></div>
+      </div>
+    </section>
+    <section id="view-screen" class="view" role="tabpanel" aria-labelledby="tab-screen">
+      <div class="seg two" id="shotSrc" role="radiogroup" aria-label="Que regarder">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button type="button" role="radio" data-v="screen">Écran</button>
+        <button type="button" role="radio" data-v="cam">Caméra</button>
+      </div>
+      <div class="shot-wrap" id="shotWrap">
+        <img id="shot" alt="Écran du PC en direct" draggable="false">
+        <span class="shot-tag" id="shotTag" aria-hidden="true"><i></i><span>Écran</span></span>
+        <button class="shot-zoom" id="shotZoom" type="button" hidden aria-label="Revenir à la taille normale"><span>1×</span><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+        <p class="voice-cap" id="voiceCap" hidden aria-live="polite"></p>
+        <button class="agent-orb shot-orb" id="shotOrb" type="button" data-state="idle" aria-label="Parler à l’agent : il agit sur le PC, tu le vois ici">
+          <i class="ao-glow"></i><i class="ao-ring r1"></i><i class="ao-ring r2"></i><i class="ao-ball"></i>
+          <span class="ao-eyes"><b></b><b></b></span>
+        </button>
+        <p class="shot-msg" id="shotMsg">Connexion à l’écran du PC…</p>
+        <div class="shot-cap" id="shotCap" hidden>
+          <button class="icon-btn" id="capPhoto" type="button" aria-label="Prendre une photo"><svg aria-hidden="true"><use href="#i-cam"/></svg></button>
+          <button class="icon-btn" id="capVideo" type="button" aria-pressed="false" aria-label="Enregistrer une vidéo"><svg aria-hidden="true"><use href="#i-rec"/></svg></button>
+        </div>
+      </div>
+      <div class="shot-bar">
+        <button class="pill-btn" id="shotPause" type="button" aria-pressed="false"><span>Pause</span></button>
+        <button class="icon-btn" id="shotRot" type="button" aria-label="Pivoter l’image d’un quart de tour"><svg aria-hidden="true"><use href="#i-rotate"/></svg></button>
+        <button class="icon-btn" id="shotDetach" type="button" aria-label="Détacher l’aperçu : le garder visible sur une autre page"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+        <div class="seg two" id="shotQ" role="radiogroup" aria-label="Qualité de l’aperçu">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button type="button" role="radio" data-v="720">Fluide</button>
+          <button type="button" role="radio" data-v="1440">Net</button>
+        </div>
+        <div class="fps-wrap">
+          <button class="shot-fps" id="shotFpsBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Images par seconde de l’aperçu">
+            <output id="shotFps">–</output><svg aria-hidden="true"><use href="#i-down"/></svg>
+          </button>
+          <div class="fps-menu" id="fpsMenu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-v="60">60 img/s</button>
+            <button type="button" role="menuitemradio" data-v="30">30 img/s</button>
+            <button type="button" role="menuitemradio" data-v="4">4 img/s</button>
+          </div>
+        </div>
+      </div>
+      <p class="shot-hint" id="shotHint">Pince à deux doigts pour zoomer où tu veux, glisse pour te déplacer. Double-tape : zoom ou retour. Un tape : plein écran.</p>
+    </section>
+
+    <section id="view-agent" class="view" role="tabpanel" aria-labelledby="tab-agent">
+      <header class="agent-head">
+        <button class="agent-orb" id="agentOrb" type="button" data-state="idle" aria-label="Parler à l’agent">
+          <i class="ao-glow"></i><i class="ao-ring r1"></i><i class="ao-ring r2"></i><i class="ao-ball"></i>
+          <span class="ao-eyes"><b></b><b></b></span>
+        </button>
+        <h2>Agent</h2>
+        <p class="agent-sub">Écris une demande : l’agent du PC s’en occupe et te montre chaque commande.</p>
+        <div class="agent-pick" id="agentPick" role="radiogroup" aria-label="Agent du PC"></div>
+        <div class="agent-tools">
+          <button class="pill-btn" id="agentSess" type="button" aria-label="Sessions et historiques des agents du PC">Sessions</button>
+          <button class="pill-btn" id="agentLim" type="button" aria-label="Agents et leurs limites" hidden>
+            <span class="al-bars" id="agentLimBars"></span><span>Limites</span>
+          </button>
+        </div>
+        <p class="agent-note" id="agentNote"></p>
+      </header>
+      <div class="sess-bar" id="sessBar" hidden>
+        <span id="sessName"></span>
+        <button class="link-btn" id="sessQuit" type="button">Nouvelle demande</button>
+      </div>
+      <div class="agent-log" id="agentLog" aria-live="polite"></div>
+      <div class="agent-sugg" id="agentSugg"></div>
+      <div class="agent-in">
+        <button class="icon-btn" id="agentMic" type="button" aria-label="Dicter la demande"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <input id="agentText" type="text" autocomplete="off" enterkeyhint="send" placeholder="Va sur YouTube et mets du R&amp;B">
+        <button class="field-btn" id="agentSend" type="button" aria-label="Envoyer à l’agent"><svg aria-hidden="true"><use href="#i-enter"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="fade-bottom" aria-hidden="true"><i></i><i></i></div>
+
+  <nav class="dock" role="tablist" aria-label="Sections">
+    <span class="dock-ind" id="dockInd" aria-hidden="true"></span>
+    <button class="tab on" id="tab-home" data-view="home" role="tab" aria-selected="true" type="button">
+      <svg aria-hidden="true"><use href="#i-monitor"/></svg><span>Console</span>
+    </button>
+    <button class="tab" id="tab-pad" data-view="pad" role="tab" aria-selected="false" type="button">
+      <svg aria-hidden="true"><use href="#i-pad"/></svg><span>Pavé</span>
+    </button>
+    <button class="tab" id="tab-keys" data-view="keys" role="tab" aria-selected="false" type="button">
+      <svg aria-hidden="true"><use href="#i-key"/></svg><span>Clavier</span>
+    </button>
+    <button class="tab" id="tab-screen" data-view="screen" role="tab" aria-selected="false" type="button">
+      <svg aria-hidden="true"><use href="#i-cast"/></svg><span>Écran</span>
+    </button>
+    <button class="tab" id="tab-agent" data-view="agent" role="tab" aria-selected="false" type="button">
+      <svg aria-hidden="true"><use href="#i-spark"/></svg><span>Agent</span>
+    </button>
+    <button class="tab" id="tab-acts" data-view="acts" role="tab" aria-selected="false" type="button">
+      <svg aria-hidden="true"><use href="#i-bolt"/></svg><span>Actions</span>
+    </button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Chercher une commande">
+  <div class="pal-box">
+    <div class="pal-in">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="palIn" type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Action, touche ou écran">
+      <button class="link-btn" id="palX" type="button">Fermer</button>
+    </div>
+    <div class="pal-list" id="palList" role="listbox" aria-label="Résultats"></div>
+  </div>
+</div>
+
+<div class="sheet" id="tune" role="dialog" aria-modal="true" aria-labelledby="tuneTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="tuneTitle">Réglages</h2>
+    <button class="icon-btn" id="tuneX" type="button" aria-label="Fermer les réglages"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <h3 class="group-t">Pavé</h3>
+    <div class="set">
+      <div class="set-l"><b>Vitesse du pointeur</b><output id="sensv">1,9×</output></div>
+      <div class="eslider" id="sens" aria-label="Vitesse du pointeur"></div>
+    </div>
+    <div class="set">
+      <div class="set-l"><b>Vitesse de défilement</b><output id="scrollv">1,15×</output></div>
+      <div class="eslider" id="scroll" aria-label="Vitesse de défilement"></div>
+    </div>
+    <div class="set">
+      <div class="set-l"><b>Accélération</b><span class="set-note" id="accelNote">Plus tu glisses vite, plus le pointeur va loin.</span></div>
+      <div class="seg" id="accel" role="radiogroup" aria-label="Accélération du pointeur">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button type="button" role="radio" data-v="0">Aucune</button>
+        <button type="button" role="radio" data-v="1">Douce</button>
+        <button type="button" role="radio" data-v="2">Forte</button>
+      </div>
+    </div>
+    <div class="set inline">
+      <b>Inverser le défilement</b>
+      <button class="switch" id="invert" type="button" role="switch" aria-checked="false" aria-label="Inverser le défilement"><i></i></button>
+    </div>
+    <div class="set inline">
+      <b>Vibrations</b>
+      <button class="switch" id="hap" type="button" role="switch" aria-checked="true" aria-label="Vibrations"><i></i></button>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Réponse à voix haute</b><small>Quand tu parles à l’agent, il te lit sa réponse.</small></span>
+      <button class="switch" id="speakSw" type="button" role="switch" aria-checked="true" aria-label="Réponse à voix haute"><i></i></button>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Clavier automatique</b><small>Un clic du pavé dans un champ de texte du PC ouvre le clavier.</small></span>
+      <button class="switch" id="autoKb" type="button" role="switch" aria-checked="true" aria-label="Clavier automatique"><i></i></button>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Tutoriels</b><small>Une petite aide en haut de chaque page, que tu peux fermer page par page.</small></span>
+      <button class="switch" id="tutoSw" type="button" role="switch" aria-checked="true" aria-label="Tutoriels"><i></i></button>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Revoir les tutoriels</b><small>Les rouvre sur toutes les pages.</small></span>
+      <button class="link-btn" id="tutoReset" type="button">Rouvrir</button>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Volume du téléphone → PC</b><small>Les boutons de volume du téléphone règlent le son du PC.</small></span>
+      <button class="switch" id="volKeys" type="button" role="switch" aria-checked="false" aria-label="Volume du téléphone vers le PC"><i></i></button>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Position GPS</b><small id="locOut">Le téléphone donne la position : c’est celle du PC quand tu es à côté de lui.</small></span>
+      <button class="pill-btn" id="locBtn" type="button">Localiser</button>
+    </div>
+
+    <h3 class="group-t">Connexion</h3>
+    <div class="set">
+      <div class="set-l"><b>Lien avec le PC</b><span class="set-note" id="linkNote">Automatique : le câble USB s’il est branché, sinon le Wi-Fi, le Bluetooth en secours. « Mobile » passe par Tailscale : données mobiles, sans Wi-Fi.</span></div>
+      <div class="seg four" id="linkSeg" role="radiogroup" aria-label="Lien avec le PC">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button type="button" role="radio" data-v="wifi">Wi-Fi</button>
+        <button type="button" role="radio" data-v="usb">USB</button>
+        <button type="button" role="radio" data-v="bt">Bluetooth</button>
+        <button type="button" role="radio" data-v="remote">Mobile</button>
+      </div>
+    </div>
+    <div class="set bt-pair">
+      <div class="set-l"><b>Bluetooth</b><span class="set-note" id="btPairState">Appaire le téléphone au PC pour le lien de secours.</span></div>
+      <button class="go" id="btPair" type="button"><svg aria-hidden="true"><use href="#i-bt"/></svg><span>Appairer en Bluetooth</span></button>
+    </div>
+    <div class="set to-ios">
+      <div class="set-l"><b>Sur un iPhone</b><span class="set-note">Control marche aussi sur iPhone et iPad : un code à scanner, puis « Sur l’écran d’accueil ».</span></div>
+      <button class="go ios-go" id="toIosOpen" type="button">
+        <span class="ios-go-ic" aria-hidden="true"><svg><use href="#i-qr"/></svg></span>
+        <span class="ios-go-t"><b>Afficher le code</b><small>Avec l’appareil photo de l’iPhone</small></span>
+        <svg class="ios-go-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+    </div>
+    <div class="set web-pair">
+      <div class="set-l"><b>Relier un autre appareil</b><span class="set-note">Sur l’autre iPhone ou iPad, ouvre <b class="pair-addr">nom-du-pc.local:8765</b> dans Safari, puis tape le code qui s’affiche sur le PC. Aucun autre téléphone n’est nécessaire.</span></div>
+    </div>
+    <div class="set ios-install">
+      <div class="set-l"><b>Sur l’écran d’accueil</b><span class="set-note">Installe Control comme une appli sur cet iPhone.</span></div>
+      <button class="go ios-go" id="iosOpen" type="button">
+        <span class="ios-go-ic" aria-hidden="true"><svg><use href="#i-share"/></svg></span>
+        <span class="ios-go-t"><b>Comment l’installer</b><small>Partager, puis « Sur l’écran d’accueil »</small></span>
+        <svg class="ios-go-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+    </div>
+    <div class="set ts-open">
+      <div class="set-l"><b>Hors de chez toi</b><span class="set-note">Pilote ton PC en 4G/5G ou depuis n’importe quel réseau, avec Tailscale.</span></div>
+      <button class="go" id="tsOpen" type="button"><svg aria-hidden="true"><use href="#i-globe"/></svg><span>Guide Tailscale</span></button>
+    </div>
+    <div class="set">
+      <div class="set-l"><b>Latence</b><output id="latOut">–</output><span class="set-note" id="latNote">Mesure l’aller-retour avec le PC (30 essais).</span></div>
+      <button class="go" id="latTest" type="button">Tester la latence</button>
+    </div>
+
+    <h3 class="group-t">Apparence</h3>
+    <div class="set">
+      <div class="set-l"><b>Thème</b><span class="set-note">Émeraude : anthracite, panneaux verts. Halo : graphite, anneaux irisés. Néon : noir profond, traits de lumière rouge et bleu.</span></div>
+      <div class="seg four" id="theme" role="radiogroup" aria-label="Thème">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button type="button" role="radio" data-v="signal">Signal</button>
+        <button type="button" role="radio" data-v="emerald">Émeraude</button>
+        <button type="button" role="radio" data-v="halo">Halo</button>
+        <button type="button" role="radio" data-v="neon">Néon</button>
+      </div>
+      <div class="set-l tex-head"><b>Guide de démarrage</b><span class="set-note">Revoir les trois étapes de la première utilisation.</span></div>
+      <button class="link-btn" id="guideBtn" type="button">Afficher le guide</button>
+    </div>
+    <div class="set">
+      <div class="set-l"><b>Dock</b><span class="set-note">Graphite : pilule pleine. Verre liquide : transparent, flou de ce qui passe dessous, reflets de lumière sur le bord (flou avec un vrai GPU).</span></div>
+      <div class="seg two" id="dockSeg" role="radiogroup" aria-label="Style du dock">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button type="button" role="radio" data-v="solid">Graphite</button>
+        <button type="button" role="radio" data-v="glass">Verre liquide</button>
+      </div>
+    </div>
+    <div class="set inline">
+      <span class="set-t"><b>Lueurs d’arrière-plan</b><small>Light leaks discrets aux couleurs du thème, qui dérivent lentement.</small></span>
+      <button class="switch" id="leakSw" type="button" role="switch" aria-checked="true" aria-label="Lueurs d’arrière-plan"><i></i></button>
+    </div>
+
+    <h3 class="group-t">PC enregistrés</h3>
+    <div class="pcs" id="pcs"></div>
+    <div class="set">
+      <div class="set-l"><b>Système du PC actuel</b><span class="set-note">Détecté tout seul quand le PC l’annonce. Change les raccourcis, les actions et les noms de touches.</span></div>
+      <div class="seg" id="osSeg" role="radiogroup" aria-label="Système du PC">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button type="button" role="radio" data-v="linux">Linux</button>
+        <button type="button" role="radio" data-v="windows">Windows</button>
+        <button type="button" role="radio" data-v="macos">macOS</button>
+      </div>
+    </div>
+    <button class="go" id="addPc" type="button">Ajouter un PC</button>
+
+    <div class="sheet-foot">
+      <div class="upd-set">
+        <p class="about" id="updState">Version de l’app inconnue.</p>
+        <button class="go" id="updCheck" type="button">Rechercher une mise à jour</button>
+      </div>
+      <button class="go" id="tuneReset" type="button">Réinitialiser les réglages</button>
+      <p class="about"><b class="about-sig">Control 10.63 · Développé par OTlabs.</b> Polices Oxanium, Bricolage Grotesque, Fredoka et Doto (SIL Open Font License).</p>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="favSheet" role="dialog" aria-modal="true" aria-labelledby="favTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="favTitle">Favoris</h2>
+    <button class="icon-btn" id="favX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <p class="sheet-lede">Touche une commande pour l’ajouter à la console ou l’en retirer. Dans Actions, un appui long fait la même chose.</p>
+  <div class="sheet-body" id="favPick"></div>
+</div>
+
+<div class="sheet" id="tsSheet" role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="tsTitle">Control partout</h2>
+    <button class="icon-btn" id="tsX" type="button" aria-label="Fermer le guide"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <p class="sheet-lede">Avec Tailscale, ton téléphone joint ton PC de n’importe où : en 4G/5G, au travail, en voyage. Rien à ouvrir sur ta box, la connexion est chiffrée, et c’est gratuit pour un usage perso.</p>
+  <div class="sheet-body">
+    <div class="ts-state" id="tsState"></div>
+    <ol class="ts-steps">
+      <li>
+        <b>Sur ce téléphone</b>
+        <span>Installe l’appli Tailscale et connecte-toi (compte Google, Microsoft, GitHub ou Apple).</span>
+        <button class="go main" id="tsPlay" type="button"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Tailscale sur le Play Store</span></button>
+      </li>
+      <li>
+        <b>Sur le PC</b>
+        <span>Installe Tailscale et connecte-le au <em>même compte</em>.</span>
+        <div class="ts-os">
+          <small>Omarchy</small>
+          <code id="tsCmdOmarchy">omarchy-install-service-tailscale</code>
+          <div class="ts-act"><button class="chip" data-copy="tsCmdOmarchy" type="button">Copier</button><button class="chip" data-pc="tsCmdOmarchy" type="button">Presse-papiers du PC</button></div>
+          <small>Autre Linux</small>
+          <code id="tsCmdLinux">curl -fsSL https://tailscale.com/install.sh | sh &amp;&amp; sudo tailscale up</code>
+          <div class="ts-act"><button class="chip" data-copy="tsCmdLinux" type="button">Copier</button><button class="chip" data-pc="tsCmdLinux" type="button">Presse-papiers du PC</button></div>
+          <small>Windows · macOS</small>
+          <div class="ts-act"><button class="chip" id="tsDl" type="button">tailscale.com/download</button></div>
+        </div>
+      </li>
+      <li>
+        <b>Dans Control</b>
+        <span>Connecte-toi une fois au PC chez toi (Wi-Fi ou câble) : l’appli retient son adresse Tailscale. Ensuite, dehors, elle passe toute seule par Tailscale, ou choisis « Mobile » dans Réglages › Connexion.</span>
+        <button class="go" id="tsMobile" type="button"><svg aria-hidden="true"><use href="#i-globe"/></svg><span>Essayer « Mobile » maintenant</span></button>
+      </li>
+    </ol>
+    <button class="go main" id="tsDone" type="button">C’est noté</button>
+  </div>
+</div>
+
+<div class="sheet" id="tasksSheet" role="dialog" aria-modal="true" aria-labelledby="tasksTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="tasksTitle">Tâches en cours</h2>
+    <button class="icon-btn" id="tasksX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="tasks-top">
+    <div class="seg two" id="tasksSeg" role="radiogroup" aria-label="Afficher">
+      <span class="seg-ind" aria-hidden="true"></span>
+      <button type="button" role="radio" data-v="apps">Applications</button>
+      <button type="button" role="radio" data-v="procs">Processus</button>
+    </div>
+    <div class="find tasks-find">
+      <svg class="find-i" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="tasksFind" type="search" autocapitalize="off" spellcheck="false" placeholder="Filtrer par nom">
+    </div>
+  </div>
+  <div class="sheet-body">
+    <div class="tasks" id="tasksList" aria-live="polite"></div>
+    <p class="sheet-lede tasks-help">« Fermer » demande à l’app de quitter, « Forcer » l’arrête net. Maintiens le bouton pour confirmer.</p>
+  </div>
+</div>
+
+<div class="sheet" id="wifiSheet" role="dialog" aria-modal="true" aria-labelledby="wifiTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="wifiTitle">Wi-Fi du PC</h2>
+    <button class="icon-btn" id="wifiX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <div class="task net-now" id="wifiNow" aria-live="polite"><span class="tile-ic"><svg aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="task-t"><b>Lecture du Wi-Fi du PC…</b><small></small></span></div>
+    <form class="net-pass" id="wifiPass" hidden autocomplete="off">
+      <label for="wifiPw" id="wifiPwLabel">Mot de passe</label>
+      <div class="net-pw">
+        <input id="wifiPw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="8" maxlength="63" enterkeyhint="go">
+        <button class="net-eye" id="wifiEye" type="button" aria-label="Afficher le mot de passe"><svg aria-hidden="true"><use href="#i-eye"/></svg></button>
+      </div>
+      <div class="pair-btns">
+        <button class="go" id="wifiPwNo" type="button">Annuler</button>
+        <button class="go main" id="wifiPwGo" type="submit">Se connecter</button>
+      </div>
+    </form>
+    <div class="net-head"><h3 class="group-t">Réseaux à portée du PC</h3><button class="link-btn" id="wifiScan" type="button">Actualiser</button></div>
+    <div class="tasks net-list" id="wifiList"></div>
+    <p class="sheet-lede net-note">Si ton téléphone passe par ce Wi-Fi, le lien se coupe quelques secondes pendant le changement, puis Control se reconnecte seul (par Tailscale si le PC change de réseau). Si la connexion échoue, le PC revient sur son réseau d’avant.</p>
+  </div>
+</div>
+
+<div class="sheet" id="btSheet" role="dialog" aria-modal="true" aria-labelledby="btTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="btTitle">Bluetooth du PC</h2>
+    <button class="icon-btn" id="btX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <div class="set inline">
+      <span class="set-t"><b>Bluetooth</b><small id="btPowSub">Lecture…</small></span>
+      <button class="switch" id="btPow" type="button" role="switch" aria-checked="false" aria-label="Bluetooth du PC"><i></i></button>
+    </div>
+    <h3 class="group-t">Appareils du PC</h3>
+    <div class="tasks net-list" id="btMine"></div>
+    <div class="net-head"><h3 class="group-t">À proximité</h3><button class="link-btn" id="btScan" type="button">Rechercher</button></div>
+    <div class="tasks net-list" id="btNear"><p class="pcs-empty">Touche « Rechercher » et mets l’appareil en mode appairage.</p></div>
+    <p class="sheet-lede net-note">Touche un appareil pour le connecter ou le déconnecter, un nouvel appareil pour l’appairer. La corbeille le fait oublier au PC (touche-la deux fois).</p>
+  </div>
+</div>
+
+<div class="sheet" id="iosSheet" role="dialog" aria-modal="true" aria-labelledby="iosTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="iosTitle">Installer sur l’iPhone</h2>
+    <button class="icon-btn" id="iosX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p class="sheet-lede ios-lede">Control s’ajoute à l’écran d’accueil et s’ouvre ensuite en plein écran, comme une vraie appli.</p>
+    <ol class="ts-steps">
+      <li><b>Touche « Partager »</b><span>Le bouton <svg class="ios-share" aria-hidden="true"><use href="#i-share"/></svg> en bas de Safari (en haut sur iPad).</span></li>
+      <li><b>« Sur l’écran d’accueil »</b><span>Fais défiler la liste si besoin, puis touche <em>Ajouter</em>.</span></li>
+      <li><b>Ouvre Control depuis son icône</b><span>Le lien avec ton PC est gardé dans l’icône.</span></li>
+    </ol>
+    <div class="ios-ts" id="iosTs">
+      <b>Partout, pas seulement chez toi</b>
+      <span>Installe Tailscale sur l’iPhone, connecte-le au même compte que le PC, puis ajoute Control depuis l’adresse Tailscale du PC : l’icône marchera aussi en 4G/5G.</span>
+      <div class="ts-act">
+        <button class="chip" id="iosStore" type="button">Tailscale sur l’App Store</button>
+        <button class="chip" id="iosTsGo" type="button" hidden>Ouvrir l’adresse Tailscale</button>
+      </div>
+    </div>
+    <p class="sheet-lede ios-note">Sur iPhone, pas de lien Bluetooth ni USB, ni de vibrations : Apple ne les ouvre pas aux applis web. Pavé, clavier, actions, écran, agent, fichiers et mode jeu marchent.</p>
+    <button class="go main ts-done" id="iosDone" type="button">C’est noté</button>
+  </div>
+</div>
+
+<div class="sheet" id="toIosSheet" role="dialog" aria-modal="true" aria-labelledby="toIosTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="toIosTitle">Control sur un iPhone</h2>
+    <button class="icon-btn" id="toIosX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p class="sheet-lede ios-lede">Scanne ce code avec l’appareil photo de l’iPhone : Control s’ouvre dans Safari, relié à ce PC. Il suffit ensuite de l’ajouter à l’écran d’accueil (Safari explique comment).</p>
+    <div class="ios-qr"><img id="toIosQr" alt="Code QR du lien vers le PC"></div>
+    <div class="seg two ios-addr" id="toIosSeg" role="radiogroup" aria-label="Adresse du PC" hidden>
+      <span class="seg-ind" aria-hidden="true"></span>
+      <button type="button" role="radio" data-v="ts">Tailscale</button>
+      <button type="button" role="radio" data-v="lan">Wi-Fi</button>
+    </div>
+    <p class="sheet-lede ios-note" id="toIosNote"></p>
+    <p class="sheet-lede ios-note ios-alt">Sans ce téléphone : sur l’iPhone, ouvre <b class="pair-addr">nom-du-pc.local:8765</b> dans Safari, puis tape le code qui s’affiche sur le PC.</p>
+    <p class="sheet-lede ios-note">Le code contient la clé d’accès au PC : ne le montre qu’aux appareils à qui tu confies ton PC.</p>
+  </div>
+</div>
+
+<div class="sheet" id="clipSheet" role="dialog" aria-modal="true" aria-labelledby="clipTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="clipTitle">Presse-papiers du PC</h2>
+    <button class="icon-btn" id="clipX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p class="sheet-lede clip-lede">Les derniers textes copiés sur le PC. « Coller » le colle là où tu écris sur le PC, « Copier ici » le garde sur le téléphone.</p>
+    <div class="clip-list" id="clipList" aria-live="polite"></div>
+    <div class="clip-foot"><button class="link-btn" id="clipClear" type="button">Tout effacer</button></div>
+    <p class="sheet-lede net-note">Gardés en mémoire sur le PC (25 au plus), effacés quand il redémarre. Les copies des gestionnaires de mots de passe ne sont pas gardées.</p>
+  </div>
+</div>
+
+<div class="sheet" id="limitsSheet" role="dialog" aria-modal="true" aria-labelledby="limitsTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="limitsTitle">Agents et limites</h2>
+    <button class="icon-btn" id="limitsX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <div class="lim-list" id="limList" aria-live="polite"></div>
+    <p class="sheet-lede net-note">Les chiffres viennent des agents eux-mêmes, sur le PC : une session dure quelques heures, une semaine se compte sur 7 jours glissants.</p>
+  </div>
+</div>
+
+<div class="sheet" id="sessSheet" role="dialog" aria-modal="true" aria-labelledby="sessTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="sessTitle">Sessions des agents</h2>
+    <button class="icon-btn" id="sessX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <p class="sheet-lede">Les conversations déjà ouvertes sur le PC, avec Hermes, Claude Code et Codex. Touche-en une pour la lire et lui parler directement.</p>
+    <div class="sess-list" id="sessList" aria-live="polite"></div>
+    <div class="clip-foot"><button class="link-btn" id="sessNew" type="button">Nouvelle demande</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="devSheet" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <button class="icon-btn dev-back-ic" id="devBackIc" type="button" aria-label="Retour aux appareils" hidden><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <h2 id="devTitle">Télés et enceintes</h2>
+    <button class="icon-btn tv-power" id="devPower" type="button" aria-label="Marche / arrêt" hidden><svg aria-hidden="true"><use href="#i-power"/></svg></button>
+    <button class="icon-btn" id="devScan" type="button" aria-label="Rechercher les appareils"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+    <button class="icon-btn" id="devX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <div id="devListWrap">
+      <div class="tasks net-list" id="devList" aria-live="polite"></div>
+      <details class="dev-add" id="devAddBox">
+        <summary>Ajouter par adresse IP</summary>
+        <div class="dev-add-row">
+          <input id="devIp" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.20" aria-label="Adresse de l’appareil">
+          <select id="devKind" aria-label="Type d’appareil">
+            <option value="samsung">Télé Samsung</option><option value="lg">Télé LG</option><option value="roku">Roku</option>
+            <option value="firetv">Fire TV</option><option value="androidtv">Android TV</option><option value="sonos">Sonos</option><option value="upnp">Enceinte DLNA</option>
+          </select>
+          <button class="go main" id="devAdd" type="button">Ajouter</button>
+        </div>
+      </details>
+          </div>
+    <div id="devRemote" hidden>
+      <button class="link-btn dev-back" id="devBack" type="button">‹ Appareils</button>
+      <div class="dev-head"><span class="tile-ic" id="devIc"></span><span class="task-t"><b id="devName"></b><small id="devSub"></small></span></div>
+      <p class="dev-msg" id="devMsg" hidden aria-live="polite"></p>
+      <div class="dev-pair" id="devPair" hidden>
+        <p class="dev-pair-t" id="devPairT">Un code s’affiche sur la télé : tape-le ici.</p>
+        <div class="dev-pair-row">
+          <input id="devPairCode" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 placeholder="A1B2C3" aria-label="Code affiché sur la télé">
+          <button class="go main" id="devPairGo" type="button">Relier</button>
+        </div>
+        <button class="link-btn" id="devPairAgain" type="button">Afficher un nouveau code</button>
+      </div>
+      <div class="remote tvr" id="remoteTv">
+        <div class="tvr-main">
+          <div class="tvr-side">
+            <button class="rk" data-k="chup" data-rep="1" type="button" aria-label="Chaîne suivante"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+            <span class="tvr-lab">CH</span>
+            <button class="rk" data-k="chdown" data-rep="1" type="button" aria-label="Chaîne précédente"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+          </div>
+          <div class="tvr-cross">
+            <svg class="tvr-shape" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><linearGradient id="tvrGrad" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient></defs>
+              <path d="M60 40A40 40 0 0 1 140 40A20 20 0 0 0 160 60A40 40 0 0 1 160 140A20 20 0 0 0 140 160A40 40 0 0 1 60 160A20 20 0 0 0 40 140A40 40 0 0 1 40 60A20 20 0 0 0 60 40Z" fill="url(#tvrGrad)"/>
+            </svg>
+            <button class="rk up" data-k="up" data-rep="1" type="button" aria-label="Haut"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+            <button class="rk left" data-k="left" data-rep="1" type="button" aria-label="Gauche"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="rk right" data-k="right" data-rep="1" type="button" aria-label="Droite"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+            <button class="rk down" data-k="down" data-rep="1" type="button" aria-label="Bas"><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+            <button class="rk ok" data-k="ok" type="button" aria-label="OK">OK</button>
+          </div>
+          <div class="tvr-side">
+            <button class="rk" data-k="volup" data-rep="1" type="button" aria-label="Volume plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            <button class="rk tvr-mute" data-k="mute" type="button" aria-label="Muet"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+            <button class="rk" data-k="voldown" data-rep="1" type="button" aria-label="Volume moins"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          </div>
+        </div>
+        <div class="tvr-keys">
+          <button class="rk tvr-key" data-k="back" type="button" aria-label="Retour"><span class="c"><svg aria-hidden="true"><use href="#i-back"/></svg></span><small>Retour</small></button>
+          <div class="tvr-pair">
+            <button class="rk tvr-key hl" data-k="home" type="button" aria-label="Accueil"><span class="c"><svg aria-hidden="true"><use href="#i-home"/></svg></span><small>Accueil</small></button>
+            <button class="rk tvr-key" data-k="source" type="button" aria-label="Source"><span class="c"><svg aria-hidden="true"><use href="#i-input"/></svg></span><small>Source</small></button>
+          </div>
+          <button class="rk tvr-key" data-k="menu" type="button" aria-label="Menu"><span class="c"><svg aria-hidden="true"><use href="#i-dots"/></svg></span><small>Menu</small></button>
+        </div>
+        <div class="tvr-media">
+          <button class="rk" data-k="rew" type="button" aria-label="Retour rapide"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="rk" data-k="playpause" type="button" aria-label="Lecture ou pause"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button class="rk" data-k="ff" type="button" aria-label="Avance rapide"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="tvr-seg" id="tvSeg" role="tablist" aria-label="Mode">
+          <button class="on" data-tvm="pad" type="button" role="tab" aria-selected="true"><svg aria-hidden="true"><use href="#i-pad"/></svg><span>Pavé</span></button>
+          <button data-tvm="kbd" type="button" role="tab" aria-selected="false"><svg aria-hidden="true"><use href="#i-key"/></svg><span>Clavier</span></button>
+        </div>
+        <div class="tvr-pad" id="tvPad" aria-label="Pavé : glisse pour te déplacer, touche pour valider"><span class="tvr-hint">Glisse pour te déplacer, touche pour valider</span></div>
+        <div class="tvr-kbd" id="tvKbd" hidden>
+          <div class="tvr-field">
+            <input id="tvText" type="text" enterkeyhint="send" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Texte pour la télé" aria-label="Texte à envoyer à la télé">
+            <button class="field-btn" id="tvSend" type="button" aria-label="Envoyer à la télé"><svg aria-hidden="true"><use href="#i-enter"/></svg></button>
+          </div>
+          <p class="tvr-note">Ouvre d’abord une recherche ou un champ sur la télé.</p>
+        </div>
+      </div>
+      <div class="remote" id="remoteSpk" hidden>
+        <p class="spk-title" id="spkTitle">Rien en lecture</p>
+        <div class="vol-row spk-vol">
+          <button class="vstep rk" data-k="voldown" data-rep="1" type="button" aria-label="Volume moins"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <div class="eslider" id="spkVol" aria-label="Volume de l’enceinte"></div>
+          <output class="vol-pct" id="spkPct">–</output>
+          <button class="vstep rk" data-k="volup" data-rep="1" type="button" aria-label="Volume plus"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <div class="r-media">
+          <button class="rk" data-k="prev" type="button" aria-label="Piste précédente"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="rk play" data-k="playpause" type="button" aria-label="Lecture ou pause" id="spkPlay"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button class="rk" data-k="next" type="button" aria-label="Piste suivante"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button class="rk" data-k="mute" type="button" aria-label="Muet" id="spkMute"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+        </div>
+      </div>
+      <button class="link-btn dev-forget" id="devForget" type="button">Oublier cet appareil</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="snipSheet" role="dialog" aria-modal="true" aria-labelledby="snipTitle">
+  <span class="sheet-grab" aria-hidden="true"></span>
+  <header class="sheet-h">
+    <h2 id="snipTitle">Texte rapide</h2>
+    <button class="icon-btn" id="snipX" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="sheet-body">
+    <textarea id="snipText" rows="4" placeholder="Une adresse, une commande, une phrase que tu tapes souvent"></textarea>
+    <div class="set inline">
+      <b>Valider avec Entrée</b>
+      <button class="switch" id="snipEnter" type="button" role="switch" aria-checked="false" aria-label="Valider avec Entrée"><i></i></button>
+    </div>
+    <div class="pair-btns">
+      <button class="go danger" id="snipDel" type="button" hidden>Supprimer</button>
+      <button class="go main" id="snipSave" type="button">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="pin" id="pin">
+  <div class="pin-in">
+    <div class="pin-orb" id="pinOrb" aria-hidden="true"><i></i><b></b></div>
+    <h1>Prends la main sur ton PC</h1>
+    <p class="pin-lede">Le téléphone et le PC doivent être sur le même Wi‑Fi. Le lien reste enregistré sur ce téléphone.</p>
+
+    <button class="go main" id="findbtn" type="button">Rechercher le PC</button>
+
+    <ol class="track" id="track" hidden aria-live="polite" aria-label="Étapes de connexion">
+      <li data-step="net"><span class="tk" aria-hidden="true"></span><span class="tt"><b>Réseau du téléphone</b><small></small></span></li>
+      <li data-step="pc"><span class="tk" aria-hidden="true"></span><span class="tt"><b>PC sur le réseau</b><small></small></span></li>
+      <li data-step="key"><span class="tk" aria-hidden="true"></span><span class="tt"><b>Clé acceptée</b><small></small></span></li>
+    </ol>
+
+    <div class="viewfinder" id="vf">
+      <video id="cam" playsinline muted></video>
+      <div class="vf-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="vf-line" aria-hidden="true"></div>
+      <p class="vf-note" id="vfn">Sur le PC, lance <code>phone-remote qr</code> puis scanne le code.</p>
+    </div>
+    <button class="go" id="scanbtn" type="button">Scanner le QR code</button>
+
+    <div class="manual">
+      <input id="link" type="url" autocapitalize="off" spellcheck="false" placeholder="http://adresse:8765/?k=…">
+      <button class="go" id="connectbtn" type="button">Connecter</button>
+    </div>
+
+    <div class="pin-pcs" id="pinPcsWrap" hidden>
+      <h3 class="group-t">Tes PC</h3>
+      <div class="pcs" id="pinPcs"></div>
+    </div>
+
+    <div class="pin-foot">
+      <button class="link-btn" id="forget" type="button">Oublier ce PC</button>
+      <button class="link-btn" id="pinClose" type="button" hidden>Retour</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="game" id="game" hidden role="application" aria-label="Mode jeu : manette">
+  <div class="g-top">
+    <div class="g-sh-group">
+      <button class="g-sh t" data-g="lt" data-kb="Clic droit" type="button" aria-label="Gâchette gauche">LT</button>
+      <button class="g-sh" data-g="lb" data-kb="G" type="button" aria-label="Bouton gauche">LB</button>
+    </div>
+    <div class="g-bar">
+      <button class="g-x" id="gameX" type="button" aria-label="Quitter le mode jeu"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <span class="g-chip" id="gameChip" data-k="wait"><i></i><b id="gameState">Branchement…</b><small id="gameLat"></small></span>
+      <div class="g-seg" id="gameSeg" role="radiogroup" aria-label="Type de manette">
+        <button type="button" role="radio" data-v="pad">Manette</button>
+        <button type="button" role="radio" data-v="kbd">Clavier</button>
+      </div>
+    </div>
+    <div class="g-sh-group r">
+      <button class="g-sh" data-g="rb" data-kb="F" type="button" aria-label="Bouton droit">RB</button>
+      <button class="g-sh t" data-g="rt" data-kb="Clic gauche" type="button" aria-label="Gâchette droite">RT</button>
+    </div>
+  </div>
+  <div class="g-stick l" data-stick="l" data-kb="ZQSD" aria-label="Stick gauche"><span class="g-base"><i class="g-knob"></i></span></div>
+  <div class="g-dpad" data-dpad data-kb="Flèches" aria-label="Croix directionnelle"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i></div>
+  <div class="g-mid">
+    <button class="g-sm" data-g="back" data-kb="Tab" type="button" aria-label="Affichage"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="9" rx="2"/><path d="M9 18h9a2 2 0 0 0 2-2V10"/></svg></button>
+    <button class="g-home" data-g="guide" type="button" aria-label="Bouton central"><svg aria-hidden="true"><use href="#i-spark"/></svg></button>
+    <button class="g-sm" data-g="start" data-kb="Échap" type="button" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7.5h14M5 12h14M5 16.5h14"/></svg></button>
+  </div>
+  <div class="g-face">
+    <button class="g-fb y" data-g="y" data-kb="R" type="button">Y</button>
+    <button class="g-fb x" data-g="x" data-kb="E" type="button">X</button>
+    <button class="g-fb b" data-g="b" data-kb="C" type="button">B</button>
+    <button class="g-fb a" data-g="a" data-kb="Espace" type="button">A</button>
+  </div>
+  <div class="g-stick r" data-stick="r" data-kb="Souris" aria-label="Stick droit"><span class="g-base"><i class="g-knob"></i></span></div>
+  <button class="g-th l" data-g="ls" data-kb="Maj" type="button" aria-label="Clic du stick gauche">L3</button>
+  <button class="g-th r" data-g="rs" data-kb="V" type="button" aria-label="Clic du stick droit">R3</button>
+  <p class="g-turn"><svg aria-hidden="true"><use href="#i-rotate"/></svg>Tourne ton téléphone</p>
+</div>
+
+<div class="tuto" id="tuto" role="note" hidden>
+  <div class="tuto-h">
+    <b id="tutoT"></b>
+    <button class="ios-tip-x" id="tutoX" type="button" aria-label="Fermer ce tutoriel"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <ul class="tuto-l" id="tutoL"></ul>
+  <div class="tuto-f">
+    <button class="link-btn" id="tutoOff" type="button">Ne plus afficher</button>
+    <button class="go" id="tutoGo" type="button">Compris</button>
+  </div>
+</div>
+
+<div class="pip" id="pip" hidden>
+  <img id="pipShot" alt="Aperçu du PC" draggable="false">
+  <button class="pip-b" id="pipBig" type="button" aria-label="Agrandir ou réduire l’aperçu flottant"><svg aria-hidden="true"><use href="#i-expand"/></svg></button>
+  <button class="pip-x" id="pipX" type="button" aria-label="Fermer l’aperçu flottant"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+</div>
+
+<script src="app.js?v=119"></script>
+</body>
+</html>
