@@ -50,6 +50,9 @@ body{margin:0;color:var(--white);font:400 17px/1.6 var(--ui);-webkit-font-smooth
 img,svg,video{display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--white);outline-offset:3px;border-radius:10px}
+/* pas de flash bleu au toucher (Android) : les onglets et boutons ont leur propre retour visuel */
+a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transparent}
+.tabs button,.menu a,.btn{touch-action:manipulation}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .skip-link{position:absolute;left:12px;top:-64px;z-index:120;padding:12px 18px;border-radius:999px;background:var(--white);color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;transition:top .18s}
 .skip-link:focus{top:12px}
