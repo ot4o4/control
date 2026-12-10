@@ -25,7 +25,7 @@
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap">
 <style>
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
    champ bleu continu, titres blancs très gras avec une pastille marine, cartes lavande flottantes.
@@ -37,7 +37,7 @@
   --navy:#10111e; --navy-2:#1a1c2e;
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
-  --ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -85,7 +85,7 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
   border-bottom:1px solid rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
 .top.scrolled{background:rgba(16,98,224,.97);box-shadow:0 12px 30px -18px rgba(4,16,70,.7)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none}
 .brand-mark{width:27px;height:27px;flex:0 0 auto;border-radius:6px;transition:transform .6s var(--ease)}
 .brand:hover .brand-mark{transform:scale(1.08) rotate(-4deg)}
 .menu{display:flex;gap:4px}
@@ -96,17 +96,17 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.005em;text-wrap:balance}
 .pill{position:relative;z-index:0;display:inline-block;white-space:nowrap;color:var(--white);padding:.04em .34em .1em;margin:0 .04em}
 .pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--navy);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);clip-path:inset(0 0 0 0 round 999px)}
 .slab{display:inline-block;background:var(--navy);border-radius:.36em;padding:.16em .42em .22em;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.06),0 30px 60px -28px rgba(5,10,45,.8)}
-.light{font-weight:300;letter-spacing:-.01em;color:var(--white)}
+.light{font-weight:300;letter-spacing:0;color:var(--white)}
 
 /* ---------- cartes lavande ---------- */
 .chip{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:18px;
-  background:linear-gradient(180deg,var(--lilac-hi),var(--lilac) 70%);color:var(--navy);font-weight:700;font-size:clamp(14px,1.45vw,19px);letter-spacing:-.02em;white-space:nowrap;
+  background:linear-gradient(180deg,var(--lilac-hi),var(--lilac) 70%);color:var(--navy);font-weight:700;font-size:clamp(14px,1.45vw,19px);letter-spacing:0;white-space:nowrap;
   border:1px solid rgba(255,255,255,.6);transform:rotate(var(--rot,0deg));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -4px 0 rgba(118,78,190,.22),0 26px 44px -18px rgba(8,22,90,.6)}
 .chip svg{width:21px;height:21px}
@@ -177,7 +177,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .feats .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--white);transition:transform .35s var(--ease),background .25s}
 .feats li:hover .ic{transform:rotate(-8deg) scale(1.06);background:#1c1e38}
 .feats .ic svg{width:21px;height:21px}
-.feats b{display:block;font-weight:700;font-size:17px;letter-spacing:-.015em}
+.feats b{display:block;font-weight:700;font-size:17px;letter-spacing:0}
 .feats span{display:block;color:var(--mist);font-size:15.5px;line-height:1.5}
 .feats li > div{padding-top:8px}
 .chip.kbd{gap:16px}
@@ -189,7 +189,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .more .light{margin:14px auto 0;max-width:640px;font-size:clamp(18px,1.9vw,22px)}
 .marquee{margin-top:36px;display:grid;gap:12px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0}
-.track li{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 15px;border-radius:999px;background:var(--navy);font-weight:600;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.track li{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 15px;border-radius:999px;background:var(--navy);font-weight:600;font-size:16px;letter-spacing:0;white-space:nowrap}
 .track li:nth-child(4n+2){background:var(--lilac);color:var(--navy)}
 .track li:nth-child(4n+2) svg{color:var(--navy)}
 .track svg{width:20px;height:20px;color:var(--lilac)}
@@ -206,7 +206,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .step{border-radius:28px;background:var(--navy-2);border:1px solid rgba(255,255,255,.07);padding:clamp(20px,2.8vw,32px)}
 .step-head{display:flex;align-items:center;gap:14px}
 .step-n{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--lilac);color:var(--navy);font-weight:800;font-size:18px}
-.step h3{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.03em;line-height:1.2}
+.step h3{font-size:clamp(21px,2.2vw,27px);letter-spacing:-.005em;line-height:1.2}
 .step .sub{margin:12px 0 0;color:#c4c8de;max-width:760px}
 .step .sub a{color:var(--lilac);text-underline-offset:3px}
 .step-body{margin-top:20px}
@@ -218,7 +218,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .panel{margin-top:14px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding:clamp(18px,2.4vw,26px)}
 .panel.swap{animation:panelIn .45s var(--ease)}
 @keyframes panelIn{from{opacity:0;transform:translateY(10px)}}
-.panel h4{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.panel h4{margin:0;font-size:18px;font-weight:700;letter-spacing:0}
 .panel .note{margin:6px 0 0;color:#aeb3cc;font-size:15px}
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:16px}
 .size{color:#aeb3cc;font-size:14px}
@@ -242,7 +242,7 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 .qs{display:grid;gap:12px}
 .q{border-radius:22px;background:var(--white);color:var(--navy);box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 .q:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
-.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-weight:700;font-size:17.5px;letter-spacing:-.02em;border-radius:22px}
+.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-weight:700;font-size:17.5px;letter-spacing:0;border-radius:22px}
 .q summary::-webkit-details-marker{display:none}
 .q summary::after{content:"";flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") no-repeat center/15px;transition:transform .35s var(--ease),background-color .25s}
 .q[open] summary::after{transform:rotate(135deg);background-color:#5b3fa0}
