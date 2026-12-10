@@ -22,7 +22,7 @@
 <body>
 <title>Control par OTlabs : vos agents IA et votre PC, pilotés depuis le téléphone</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
@@ -114,15 +114,10 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 /* ---------- téléphone : la vraie interface (film) dans un cadre ---------- */
 .stage{position:relative}
 .tilt{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));will-change:transform}
-.phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:412/866;border-radius:15.5% / 7.4%;padding:3.1%;
-  background:linear-gradient(150deg,#2c2e34,#08090b 22%,#050507 60%,#1d1f24);
-  box-shadow:inset 0 0 0 1.5px #6a6d76,inset 0 0 0 3.5px #17181c,
-    calc(var(--dx,8px)) 10px 0 -1px #0b0c10,0 50px 80px -34px rgba(3,14,70,.8),0 24px 40px -24px rgba(3,14,70,.6);
-  container-type:inline-size}
-.phone::before,.phone::after{content:"";position:absolute;width:1.3%;border-radius:2px;background:#3a3c43}
-.phone::before{left:-.9%;top:19%;height:7%;box-shadow:0 calc(var(--pw,300px) * .2) 0 #3a3c43}
-.phone::after{right:-.9%;top:26%;height:12%}
-.scr{position:relative;width:100%;height:100%;border-radius:12.8% / 5.9%;overflow:hidden;background:#000;isolation:isolate}
+.phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:947/1907;container-type:inline-size;
+  background:url(img/phone/frame.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 38px 40px rgba(3,14,70,.45)) drop-shadow(0 12px 14px rgba(3,14,70,.35))}
+.scr{position:absolute;left:2.64%;top:1.63%;width:94.72%;height:96.75%;border-radius:5.9% / 2.95%;overflow:hidden;background:#000;isolation:isolate}
 .scr::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,0) 32%)}
 .sbar{position:absolute;left:0;right:0;top:0;height:5.3%;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 10%;
   color:#fff;font:700 4.3cqw/1 var(--ui);letter-spacing:-.01em}
@@ -269,6 +264,12 @@ footer{border-top:1px solid rgba(255,255,255,.16);background:rgba(8,40,140,.25)}
 .foot-brand .brand-mark{width:20px;height:20px}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .foot-links a{color:var(--white);text-underline-offset:3px}
+.motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.5);background:transparent;color:var(--white);font:600 13.5px var(--ui);cursor:pointer;
+  transition:background .2s,border-color .2s}
+.motion-toggle:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8)}
+.motion-toggle .dot{width:8px;height:8px;border-radius:50%;background:#8dffb0;box-shadow:0 0 0 3px rgba(141,255,176,.3)}
+.motion-toggle[aria-pressed="false"] .dot{background:rgba(255,255,255,.55);box-shadow:none}
 
 /* =====================================================================
    MOUVEMENT — seulement avec html.motion (absent si « réduire les animations »)
@@ -800,6 +801,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>Version 10.66</span>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
 </footer>
@@ -926,12 +928,13 @@ html.motion .stage.rv.in{transform:none}
 
   // films de la vraie appli : ne tournent que visibles (et jamais si « réduire les animations »)
   const vids = [...document.querySelectorAll('video.app')];
-  if (!motion || !IO) vids.forEach((v) => v.remove());
+  const canPlay = () => document.documentElement.classList.contains('motion');
+  if (!IO) vids.forEach((v) => v.remove());
   else {
     const vio = new IntersectionObserver((es) => {
       for (const e of es) {
         const v = e.target;
-        if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        if (e.isIntersecting && canPlay()) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
         else v.pause();
       }
     }, { threshold: 0.25 });
@@ -965,7 +968,7 @@ html.motion .stage.rv.in{transform:none}
 
   // compteur « 60 images par seconde »
   const counts = [...document.querySelectorAll('[data-count]')];
-  if (motion && IO) {
+  if (IO) {
     const cio = new IntersectionObserver((es) => {
       for (const e of es) {
         if (!e.isIntersecting) continue;
@@ -1054,6 +1057,24 @@ html.motion .stage.rv.in{transform:none}
   // un reflet passe une fois sur le bouton de téléchargement, une fois la page posée
   const heroDl = document.getElementById('hero-dl');
   if (motion && heroDl) setTimeout(() => { heroDl.classList.add('shine'); setTimeout(() => heroDl.classList.remove('shine'), 900); }, 2300);
+
+  // interrupteur : le système décide au départ, l'utilisateur peut forcer
+  const tgl = document.getElementById('motion-toggle');
+  if (tgl) {
+    const sync = () => tgl.setAttribute('aria-pressed', String(document.documentElement.classList.contains('motion')));
+    sync();
+    tgl.addEventListener('click', () => {
+      const on = !document.documentElement.classList.contains('motion');
+      document.documentElement.classList.toggle('motion', on);
+      try { localStorage.setItem('control-motion', on ? '1' : '0'); } catch (e) {}
+      document.querySelectorAll('video.app').forEach((v) => {
+        if (on) { v.style.opacity = '0'; v.play().catch(() => {}); } else v.pause();
+      });
+      if (on && heroDl) { heroDl.classList.remove('shine'); void heroDl.offsetWidth; setTimeout(() => { heroDl.classList.add('shine'); setTimeout(() => heroDl.classList.remove('shine'), 900); }, 400); }
+      sync();
+      ask();
+    });
+  }
 })();
 </script>
 
