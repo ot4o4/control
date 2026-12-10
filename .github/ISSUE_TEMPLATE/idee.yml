@@ -1,0 +1,11 @@
+name: 💡 Idée / nouvelle fonction
+description: Proposer une amélioration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Votre idée
+      description: Qu'aimeriez-vous pouvoir faire avec Control, et pourquoi ?
+    validations:
+      required: true

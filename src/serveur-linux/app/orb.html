@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Orb</title>
+<!-- Bouton vocal de l'agent, sur le bureau du PC : clic = parler, clic = envoyer ; clic droit = changer d'agent.
+     L'enregistrement se fait côté PC (pw-record), la transcription par le serveur faster-whisper local,
+     puis la demande part à l'agent par le même canal que l'appli Control. -->
+<style>
+:root{
+  --iri:conic-gradient(from 210deg,#8e7bff,#46d6ff 30%,#8cffc9 52%,#46d6ff 76%,#8e7bff);
+  --violet:#8e7bff;--cyan:#46d6ff;--mint:#8cffc9;--coral:#ff6e7f;
+  --spring:cubic-bezier(.3,1.35,.45,1);--out:cubic-bezier(.2,.8,.2,1);
+}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:default}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:500 11px/1.3 system-ui,"Bricolage Grotesque",sans-serif;color:#a6a6b1}
+.orb{
+  --s:88px;--lx:0px;--ly:0px;position:relative;width:var(--s);height:var(--s);border:0;padding:0;border-radius:50%;
+  background:transparent;display:grid;place-items:center;cursor:pointer;transition:transform .4s var(--spring);outline:none;
+}
+.orb:active{transform:scale(.93)}
+.orb > i{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.orb::after{content:"";position:absolute;inset:-60%;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side,rgba(70,214,255,.16),rgba(142,123,255,.07) 55%,transparent)}
+.glow{inset:-7%!important;background:var(--iri);filter:blur(14px);opacity:.42;
+  -webkit-mask:radial-gradient(closest-side,transparent 58%,#000 74%,#000 88%,transparent 100%)}
+.ring{background:var(--iri);-webkit-mask:radial-gradient(closest-side,transparent 74%,#000 80%,#000 93%,transparent 100%)}
+.ring.r1{filter:blur(2.5px)}
+.ring.r2{inset:-3%!important;filter:blur(6px);opacity:.6;transform:rotate(140deg) scale(1,.94)}
+.ball{inset:13%!important;
+  background:radial-gradient(70% 45% at 38% 22%,rgba(255,255,255,.22),transparent 70%),
+             radial-gradient(90% 90% at 50% 60%,#0f2a25,#030706 78%);
+  box-shadow:inset 0 -10px 22px rgba(0,0,0,.55),inset 0 4px 10px rgba(255,255,255,.06)}
+.eyes{position:relative;z-index:1;display:flex;gap:calc(var(--s) * .12);transform:translate(var(--lx),var(--ly));transition:transform .7s var(--spring)}
+.eyes b{display:block;width:calc(var(--s) * .065);height:calc(var(--s) * .16);border-radius:99px;background:#fff;
+  box-shadow:0 0 8px rgba(255,255,255,.75);transform-origin:50% 60%;transition:height .3s var(--spring)}
+.glow{animation:spin 9s linear infinite}
+.ring.r1{animation:spin 5.5s linear infinite}
+.ring.r2{animation:wob 8s ease-in-out infinite}
+.eyes b{animation:blink 4.6s infinite}
+.eyes b + b{animation-delay:.04s}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes wob{0%{transform:rotate(140deg) scale(1,.94)}33%{transform:rotate(260deg) scale(.95,1.03)}66%{transform:rotate(380deg) scale(1.03,.95)}100%{transform:rotate(500deg) scale(1,.94)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+/* écoute : il respire, anneau vif, grands yeux */
+.orb[data-state="listen"]{animation:breath 1.3s ease-in-out infinite}
+.orb[data-state="listen"] .glow{opacity:.9}
+.orb[data-state="listen"] .eyes b{height:calc(var(--s) * .19)}
+@keyframes breath{50%{transform:scale(1.06)}}
+/* transcription / agent au travail : yeux plissés, anneau rapide */
+.orb[data-state="think"] .eyes b{height:calc(var(--s) * .065)}
+.orb[data-state="think"] .ring.r1{animation-duration:1.5s}
+.orb[data-state="think"] .ring.r2{animation-duration:2.4s}
+.orb[data-state="think"] .glow{animation-duration:3s;opacity:.75}
+/* fait / raté */
+.orb[data-state="ok"]{animation:hop .6s var(--spring)}
+.orb[data-state="ok"] .glow{opacity:.95}
+@keyframes hop{40%{transform:translateY(-7px) scale(1.04)}}
+.orb[data-state="bad"] .eyes b{height:calc(var(--s) * .035)}
+.orb[data-state="bad"] .ring,.orb[data-state="bad"] .glow{background:conic-gradient(var(--coral),#ffb3bd,var(--coral))}
+.orb[data-state="bad"]{animation:shake .5s var(--out)}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.orb.nod .eyes{animation:nod .45s var(--spring)}
+@keyframes nod{40%{transform:translate(var(--lx),calc(var(--ly) + 4px))}}
+.lbl{max-width:136px;min-height:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s}
+.lbl.on{opacity:1}
+</style>
+</head>
+<body>
+<button class="orb" id="orb" data-state="idle" title="Clic : parler à l’agent · re-clic : envoyer · clic droit : changer d’agent · Échap : annuler">
+  <i class="glow"></i><i class="ring r1"></i><i class="ring r2"></i><i class="ball"></i>
+  <span class="eyes"><b></b><b></b></span>
+</button>
+<div class="lbl" id="lbl"></div>
+<script>
+'use strict';
+const TOKEN = new URLSearchParams(location.search).get('k') || '';
+const orb = document.getElementById('orb'), lbl = document.getElementById('lbl');
+let ws = null, ready = false, agents = [{ id: 'claude', label: 'Claude Code' }], run = null, back = null, lblT = null, autoStop = null;
+let agentId = localStorage.getItem('orb_agent') || 'claude';
+
+function say(t, ms) {
+  clearTimeout(lblT);
+  lbl.textContent = t || '';
+  lbl.classList.toggle('on', !!t);
+  if (t && ms) lblT = setTimeout(() => lbl.classList.remove('on'), ms);
+}
+function state(s, ms) {
+  clearTimeout(back);
+  orb.dataset.state = s;
+  if (ms) back = setTimeout(() => { orb.dataset.state = run ? 'think' : 'idle'; }, ms);
+}
+function nod() { orb.classList.remove('nod'); void orb.offsetWidth; orb.classList.add('nod'); }
+function label() { const a = agents.find((x) => x.id === agentId); return a ? a.label : 'Agent'; }
+
+function connect() {
+  ws = new WebSocket(`ws://${location.host}/ws?k=${encodeURIComponent(TOKEN)}`);
+  ws.onopen = () => { ready = true; ws.send(JSON.stringify({ t: 'info' })); };
+  ws.onclose = () => { ready = false; setTimeout(connect, 1500); };
+  ws.onmessage = (e) => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.t === 'info' && Array.isArray(m.agents) && m.agents.length) {
+      agents = m.agents;
+      if (!agents.some((a) => a.id === agentId)) agentId = agents[0].id;
+    }
+    if (!run || m.id !== run) return;
+    if (m.t === 'agent-step') nod();
+    else if (m.t === 'agent-done') {
+      run = null;
+      state(m.ok ? 'ok' : 'bad', 2200);
+      say(String(m.text || (m.ok ? 'C’est fait.' : 'Échec.')).replace(/\*\*|__|`|^\s*#{1,6}\s*/gm, ''), 6000);
+    }
+  };
+}
+connect();
+
+async function rec(on) {
+  const r = await fetch(`/orb/rec?on=${on ? 1 : 0}&k=${encodeURIComponent(TOKEN)}`, { method: 'POST' });
+  return r.json();
+}
+async function start() {
+  if (!ready) { state('bad', 1500); say('PC injoignable', 2500); return; }
+  try {
+    const r = await rec(true);
+    if (!r.ok) throw new Error(r.error || 'micro');
+    state('listen'); say('J’écoute… (clic : envoyer)');
+    clearTimeout(autoStop); autoStop = setTimeout(stop, 15000);
+  } catch (e) { state('bad', 1800); say('Micro indisponible', 3000); }
+}
+async function stop(cancel) {
+  clearTimeout(autoStop);
+  state(cancel ? 'idle' : 'think'); say(cancel ? '' : 'Je transcris…');
+  let r = { ok: false, text: '' };
+  try { r = await rec(false); } catch {}
+  if (cancel) return;
+  const text = (r.text || '').trim();
+  if (!text) { state('bad', 1800); say('Rien entendu', 3000); return; }
+  run = 'o' + Date.now().toString(36);
+  say('« ' + text + ' »');
+  ws.send(JSON.stringify({ t: 'ask', text, uid: run, agent: agentId, src: 'orb' }));
+  setTimeout(() => { if (run) say(label() + ' au travail…'); }, 2500);
+}
+orb.addEventListener('click', () => {
+  const s = orb.dataset.state;
+  if (s === 'listen') stop(false);
+  else if (s !== 'think' || !run) { if (s !== 'think') start(); }
+});
+orb.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  if (run || orb.dataset.state === 'listen') return;
+  const i = agents.findIndex((a) => a.id === agentId);
+  agentId = agents[(i + 1) % agents.length].id;
+  localStorage.setItem('orb_agent', agentId);
+  nod(); say(label(), 1800);
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && orb.dataset.state === 'listen') stop(true); });
+// le regard bouge par petites touches
+setInterval(() => {
+  const busy = orb.dataset.state === 'think';
+  orb.style.setProperty('--lx', ((Math.random() * 2 - 1) * (busy ? 8 : 6)).toFixed(1) + 'px');
+  orb.style.setProperty('--ly', (busy ? -3 : (Math.random() * 2 - 1) * 4).toFixed(1) + 'px');
+}, 2600);
+</script>
+</body>
+</html>

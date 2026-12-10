@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+# phone-remote — pavé tactile et clavier du PC depuis le téléphone.
+# Affiche le lien d'accès (et un QR à scanner) ou pilote le service.
+set -euo pipefail
+
+CONF="${XDG_DATA_HOME:-$HOME/.local/share}/phone-remote/config.json"
+PORT="${PR_PORT:-8765}"
+UNIT=phone-remote.service
+
+token() {
+  [ -f "$CONF" ] || { echo "pas encore de token (démarre le service) : systemctl --user start $UNIT" >&2; exit 1; }
+  python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['token'])" "$CONF"
+}
+
+ip() {
+  local all dev
+  all="$(command ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1)"
+  # L'adresse source de la route par défaut est celle que le réseau actuel voit.
+  # (La « première adresse de l'interface » peut être une adresse fixe d'un ancien
+  # partage de connexion, injoignable : le point d'accès Android change de plage.)
+  local src
+  src="$(command ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<NF;i++) if($i=="src"){print $(i+1); exit}}')"
+  [ -n "$src" ] && { echo "$src"; return 0; }
+  dev="$(command ip route show default 2>/dev/null | awk '{print $5; exit}')"
+  if [ -n "$dev" ]; then
+    command ip -4 -o addr show dev "$dev" scope global 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | head -n1
+    return 0
+  fi
+  echo "$all" | head -n1
+}
+
+url() {
+  local h; h="$(ip)"
+  [ -n "$h" ] || { echo "aucune adresse LAN" >&2; exit 1; }
+  echo "http://$h:$PORT/?k=$(token)"
+}
+
+case "${1:-status}" in
+  url)    url ;;
+  token)  token ;;
+  qr)
+    u="$(url)"
+    CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/phone-remote"
+    mkdir -p "$CACHE"
+    PNG="$CACHE/pair.png"
+    qrencode -s 12 -m 4 -o "$PNG" "$u"
+    echo
+    echo "  QR affiché en grand (imv). Scanne-le avec le téléphone :"
+    echo
+    if command -v imv >/dev/null; then setsid imv -f "$PNG" >/dev/null 2>&1 & else qrencode -t ANSIUTF8 -m 1 "$u"; fi
+    echo "  $u"
+    echo
+    echo "  Si le scan échoue : copie ce lien dans « Changer de pc » → champ lien."
+    echo "  Android : appli Control > « Scanner le QR ». iPhone / iPad : appareil photo, puis Partager > « Sur l'écran d'accueil »."
+    echo
+    ;;
+  bt)
+    BTJ="$(dirname "$CONF")/bt.json"
+    if [ -f "$BTJ" ] && systemctl --user is-active --quiet "$UNIT"; then
+      LINK="$(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print('bt://%s/%d' % (d['mac'], d['ch']))" "$BTJ")?k=$(token)"
+      echo
+      echo "  Le service tient déjà le pont Bluetooth. Jumelle ce PC depuis le téléphone, puis scanne :"
+      echo
+      qrencode -t ANSIUTF8 -m 1 "$LINK" 2>/dev/null || true
+      echo "  $LINK"
+      echo
+      exit 0
+    fi
+    MAC="$(bluetoothctl list | awk '/^Controller/{print $2; exit}')"
+    [ -n "$MAC" ] || { echo "aucun adaptateur bluetooth" >&2; exit 1; }
+    CH="$(/usr/bin/python3 - <<'PICK'
+import socket
+for ch in range(4, 16):
+    s = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
+    try:
+        s.bind(("00:00:00:00:00:00", ch)); print(ch); break
+    except OSError:
+        pass
+    finally:
+        s.close()
+PICK
+)"
+    LINK="bt://$MAC/$CH?k=$(token)"
+    echo
+    echo "  Jumelle ce pc depuis le téléphone (réglages Bluetooth), puis scanne :"
+    echo
+    qrencode -t ANSIUTF8 -m 1 "$LINK" 2>/dev/null || true
+    echo "  $LINK"
+    echo
+    exec /usr/bin/python3 "${XDG_DATA_HOME:-$HOME/.local/share}/phone-remote/app/bt_bridge.py" "$CH"
+    ;;
+  orb)
+    # bouton vocal de l'agent, toujours visible en bas à droite du bureau
+    ORBDIR="$(dirname "$CONF")/orb-profile"
+    setorb() { python3 - "$CONF" "$1" <<'PYORB'
+import json, sys
+p, v = sys.argv[1], sys.argv[2] == "on"
+try:
+    d = json.load(open(p))
+except Exception:
+    d = {}
+d["orb"] = v
+json.dump(d, open(p, "w"))
+PYORB
+    }
+    case "${2:-}" in
+      off) setorb off; pkill -f "phone-remote/orb-profile" 2>/dev/null || true
+           echo "bouton du bureau coupé (phone-remote orb on pour le remettre)"; exit 0 ;;
+      on)  setorb on ;;
+    esac
+    hyprctl eval 'hl.window_rule({ name = "control-orb", match = { class = "^chrome-127.0.0.1__orb" }, float = true, pin = true, size = { 150, 170 }, move = { "(monitor_w-window_w-28)", "(monitor_h-window_h-96)" }, border_size = 0, rounding = 20, no_shadow = true })' >/dev/null 2>&1 || true
+    if pgrep -f "phone-remote/orb-profile" >/dev/null 2>&1; then echo "bouton du bureau déjà ouvert"; exit 0; fi
+    nohup chromium --app="http://127.0.0.1:$PORT/orb?k=$(token)" --user-data-dir="$ORBDIR" \
+      --no-first-run --no-default-browser-check --disable-features=Translate --window-size=150,170 \
+      >/dev/null 2>&1 &
+    # la fenêtre change d'identité après son ouverture : on la place nous-mêmes dès qu'elle est là
+    ADDR=""
+    for _ in $(seq 1 40); do
+      ADDR="$(hyprctl clients -j 2>/dev/null | python3 -c 'import json,sys
+for c in json.load(sys.stdin):
+    if (c.get("class") or "").startswith("chrome-127.0.0.1__orb"): print(c["address"]); break' 2>/dev/null || true)"
+      [ -n "$ADDR" ] && break
+      sleep 0.25
+    done
+    if [ -n "$ADDR" ]; then
+      W="address:$ADDR"
+      read -r MX MY MW MH <<< "$(hyprctl monitors -j | python3 -c 'import json,sys
+ms=json.load(sys.stdin); m=next((m for m in ms if m["focused"]), ms[0]); s=m["scale"] or 1
+print(m["x"], m["y"], int(m["width"]/s), int(m["height"]/s))')"
+      hyprctl dispatch "hl.dsp.window.float({ action = \"on\", window = \"$W\" })" >/dev/null 2>&1 || true
+      hyprctl dispatch "hl.dsp.window.resize({ x = 150, y = 170, window = \"$W\" })" >/dev/null 2>&1 || true
+      hyprctl dispatch "hl.dsp.window.move({ x = $((MX+MW-178)), y = $((MY+MH-266)), window = \"$W\" })" >/dev/null 2>&1 || true
+      hyprctl clients -j | grep -A30 "\"$ADDR\"" | grep -q '"pinned": true' || \
+        hyprctl dispatch "hl.dsp.window.pin({ window = \"$W\" })" >/dev/null 2>&1 || true
+    fi
+    echo "bouton du bureau ouvert (clic : parler à l'agent ; clic droit : changer d'agent)"
+    ;;
+  send)   shift; [ $# -gt 0 ] || { echo "usage: phone-remote send FICHIER..."; exit 1; }
+          mkdir -p "$HOME/Control"
+          for f in "$@"; do cp -- "$f" "$HOME/Control/" && echo "→ téléphone : $(basename -- "$f")"; done ;;
+  on)     systemctl --user start "$UNIT"; sleep 1; systemctl --user is-active "$UNIT" ;;
+  off)    systemctl --user stop "$UNIT"; echo arrêté ;;
+  status)
+    systemctl --user --no-pager -l status "$UNIT" | head -n 12 || true
+    echo
+    echo "lien : $(url || true)"
+    ;;
+  logs)   journalctl --user -u "$UNIT" -f ;;
+  *)      sed -n '2,3p' "$0"; echo "usage: phone-remote [qr|bt|url|token|send FICHIER...|orb [on|off]|on|off|status|logs]" ;;
+esac

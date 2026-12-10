@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Control">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Control · relier ce téléphone</title>
+<style>
+@font-face{font-family:"Oxanium";src:url("fonts/Oxanium.ttf") format("truetype");font-weight:200 800;font-display:swap}
+:root{--ink:#f4f4f7;--mist:#9a9aa6;--edge:rgba(255,255,255,.1);--edge-2:rgba(255,255,255,.18);--glass:rgba(255,255,255,.055);
+  --violet:#8e7bff;--cyan:#46d6ff;--mint:#8cffc9;--coral:#ff6e7f;--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000;color:var(--ink)}
+body{font-family:"Oxanium",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:calc(28px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;min-height:100vh;-webkit-user-select:none;user-select:none}
+main{width:100%;max-width:400px;display:flex;flex-direction:column;gap:18px;flex:1}
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;margin:14px 0 8px}
+.brand b{font-size:30px;font-weight:700;letter-spacing:.06em}
+.brand b i{font-style:normal;color:var(--cyan)}
+.brand small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(100deg,var(--violet),var(--cyan) 55%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:6px 0 0;font-size:24px;font-weight:700;letter-spacing:-.01em;text-align:center}
+.lede{margin:0;text-align:center;color:var(--mist);font-size:14.5px;line-height:1.5}
+.card{padding:18px;border-radius:24px;background:var(--glass);border:1px solid var(--edge);display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;line-height:1.45}
+.step i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;
+  background:rgba(255,255,255,.08);color:var(--ink)}
+.step.done i{background:var(--cyan);color:#000}
+button{font:inherit;border:0;cursor:pointer}
+.go{height:54px;border-radius:18px;background:var(--ink);color:#000;font-size:16px;font-weight:700;letter-spacing:.01em;
+  transition:transform .25s var(--out),opacity .2s}
+.go:active{transform:scale(.97)}
+.go:disabled{opacity:.45}
+.go.ghost{background:transparent;color:var(--ink);border:1px solid var(--edge-2);height:46px;font-size:14.5px;font-weight:600}
+.code{width:100%;height:68px;border-radius:20px;border:1px solid var(--edge-2);background:rgba(0,0,0,.45);color:var(--ink);
+  font:inherit;font-size:34px;font-weight:700;letter-spacing:.45em;text-align:center;padding:0 0 0 .45em;outline:none;
+  -webkit-user-select:text;user-select:text;font-variant-numeric:tabular-nums}
+.code:focus{border-color:color-mix(in srgb,var(--cyan) 70%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 18%,transparent)}
+.code::placeholder{color:rgba(255,255,255,.18);letter-spacing:.3em}
+.msg{min-height:20px;margin:0;text-align:center;font-size:13.5px;color:var(--mist)}
+.msg.bad{color:var(--coral)}
+.msg.ok{color:var(--mint)}
+.addr{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mist)}
+.addr div{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--edge)}
+.addr div span{font-size:12px}
+.addr b{color:var(--ink);font-weight:600;font-size:14.5px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.hidden{display:none!important}
+footer{margin-top:18px;font-size:12px;color:var(--mist);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><b>CONTROL<i>.</i></b><small>OTlabs</small></div>
+  <h1>Relier ce téléphone</h1>
+  <p class="lede">Ce téléphone pilotera <b id="pcName">ce PC</b> : pavé, clavier, écran, actions.</p>
+
+  <section class="card">
+    <div class="step" id="s1"><i>1</i><span>Touche le bouton : un code à 6 chiffres s’affiche en notification sur l’écran du PC.</span></div>
+    <button class="go" id="ask" type="button">Afficher un code sur le PC</button>
+    <div class="step" id="s2"><i>2</i><span>Tape ce code ici.</span></div>
+    <input class="code" id="code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="7"
+           placeholder="••••••" aria-label="Code affiché sur le PC" disabled>
+    <button class="go" id="check" type="button" disabled>Relier</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card addr hidden" id="addrs">
+    <span>Pour rouvrir Control ou relier un autre appareil, ouvre dans Safari :</span>
+    <div id="aLocal"><span>Chez toi</span><b></b></div>
+    <div id="aTs" class="hidden"><span>Partout (Tailscale)</span><b></b></div>
+  </section>
+
+  <footer>Ensuite, pour l’avoir comme une appli : Partager › « Sur l’écran d’accueil ».</footer>
+</main>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const ask = $('#ask'), code = $('#code'), check = $('#check'), msg = $('#msg');
+  let timer = null, left = 0;
+  const say = (t, kind) => { msg.textContent = t; msg.className = 'msg' + (kind ? ' ' + kind : ''); };
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}), credentials: 'same-origin' })
+    .then((r) => r.json().catch(() => ({ ok: false, msg: 'Réponse inattendue du PC.' })));
+
+  fetch('pair/info', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+    if (d.pc) $('#pcName').textContent = d.pc;
+    if (d.local) { $('#aLocal b').textContent = d.local; $('#addrs').classList.remove('hidden'); }
+    if (d.ts) { $('#aTs b').textContent = d.ts; $('#aTs').classList.remove('hidden'); }
+  }).catch(() => {});
+
+  function tick() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      left -= 1;
+      if (left <= 0) { clearInterval(timer); say('Code expiré : demande un nouveau code.', 'bad'); ask.disabled = false; ask.textContent = 'Afficher un nouveau code'; return; }
+      if (!msg.classList.contains('bad') || msg.textContent.startsWith('Code valable')) say('Code valable encore ' + left + ' s');
+    }, 1000);
+  }
+  ask.addEventListener('click', () => {
+    ask.disabled = true;
+    say('Envoi du code au PC…');
+    post('pair/start').then((d) => {
+      if (!d.ok) { say(d.msg || 'Le PC n’a pas pu afficher de code.', 'bad'); ask.disabled = false; return; }
+      $('#s1').classList.add('done');
+      code.disabled = false; check.disabled = false;
+      ask.textContent = 'Afficher le code à nouveau';
+      setTimeout(() => { ask.disabled = false; }, 4000);
+      left = d.secs || 120;
+      say('Regarde l’écran du PC. Code valable encore ' + left + ' s');
+      tick();
+      code.focus();
+    }).catch(() => { say('Le PC ne répond pas.', 'bad'); ask.disabled = false; });
+  });
+  function send() {
+    const v = code.value.replace(/\D/g, '');
+    if (v.length !== 6) { say('Le code a 6 chiffres.', 'bad'); return; }
+    check.disabled = true;
+    post('pair/check', { code: v }).then((d) => {
+      if (d.ok && d.url) {
+        clearInterval(timer);
+        $('#s2').classList.add('done');
+        say('C’est relié !', 'ok');
+        setTimeout(() => location.replace(d.url), 500);
+        return;
+      }
+      check.disabled = false;
+      say(d.msg || 'Code incorrect.', 'bad');
+      code.select();
+    }).catch(() => { check.disabled = false; say('Le PC ne répond pas.', 'bad'); });
+  }
+  check.addEventListener('click', send);
+  code.addEventListener('input', () => {
+    const v = code.value.replace(/\D/g, '').slice(0, 6);
+    if (code.value !== v) code.value = v;
+    if (v.length === 6) send();
+  });
+  code.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+})();
+</script>
+</body>
+</html>
