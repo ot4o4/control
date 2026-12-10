@@ -69,7 +69,6 @@ Tout reste entre vos appareils : pas de compte à créer, pas d'abonnement, pas 
 - Claude Code, Codex, Hermes et les autres agents en ligne de commande installés sur le PC
 - Demandes à la voix
 - Suivi des **sessions en cours** et des **limites d'utilisation** de chaque agent
-- Envoi de fichiers à l'agent
 
 <br clear="right">
 
@@ -205,7 +204,7 @@ Installez [Tailscale](https://tailscale.com/) (gratuit) sur le téléphone et su
 
 - **Connexion directe** : le téléphone parle directement à l'ordinateur. Rien ne transite par un serveur extérieur.
 - **Une clé par ordinateur** : chaque installation crée sa propre clé d'accès.
-- **Aucun compte** : pas d'inscription, pas d'e‑mail, pas de suivi.
+- **Aucun compte** : pas d'inscription, pas d'e‑mail.
 
 > [!WARNING]
 > Le QR code et le lien de connexion contiennent la clé d'accès de l'ordinateur. Quiconque les possède peut le piloter : ne les montrez qu'à vos propres appareils.
