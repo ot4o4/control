@@ -16,7 +16,13 @@
 </p>
 
 <p align="center">
-  <img src="share.jpg" alt="Control : le téléphone pilote l'ordinateur" width="720">
+  <img src="media/affiches/agents-et-pc.jpg" alt="Vos agents IA et votre PC à distance" width="720">
+</p>
+
+<p align="center">
+  <img src="media/affiches/agents.jpg" alt="Pilotez vos agents IA à distance" width="260">
+  <img src="media/affiches/poche.jpg" alt="Votre PC dans votre poche" width="260">
+  <img src="media/affiches/partout.jpg" alt="Contrôlez tout, partout" width="260">
 </p>
 
 ## Ce que fait Control
