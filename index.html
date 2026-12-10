@@ -86,8 +86,8 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .top.scrolled{background:rgba(16,98,224,.97);box-shadow:0 12px 30px -18px rgba(4,16,70,.7)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none}
-.brand-mark{width:24px;height:24px;flex:0 0 auto;transition:transform .6s var(--ease)}
-.brand:hover .brand-mark{transform:rotate(90deg)}
+.brand-mark{width:27px;height:27px;flex:0 0 auto;border-radius:6px;transition:transform .6s var(--ease)}
+.brand:hover .brand-mark{transform:scale(1.08) rotate(-4deg)}
 .menu{display:flex;gap:4px}
 .menu a{position:relative;padding:9px 14px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;color:var(--white);opacity:.86;transition:background .2s,opacity .2s}
 .menu a:hover{opacity:1;background:rgba(255,255,255,.12)}
@@ -179,6 +179,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
 .feats .ic svg{width:21px;height:21px}
 .feats b{display:block;font-weight:700;font-size:17px;letter-spacing:-.015em}
 .feats span{display:block;color:var(--mist);font-size:15.5px;line-height:1.5}
+.feats li > div{padding-top:8px}
 .chip.kbd{gap:16px}
 .chip.kbd span{display:inline-flex;align-items:center;gap:8px}
 
@@ -264,7 +265,7 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 footer{border-top:1px solid rgba(255,255,255,.16);background:rgba(8,40,140,.25)}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:26px 0;font-size:14.5px}
 .foot-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700}
-.foot-brand .brand-mark{width:20px;height:20px}
+.foot-brand .brand-mark{width:22px;height:22px;border-radius:5px}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .foot-links a{color:var(--white);text-underline-offset:3px}
 .motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;
@@ -299,6 +300,19 @@ html.motion .pop{animation:popIn .7s cubic-bezier(.3,1.5,.5,1) backwards var(--p
 /* vie continue (en pause hors écran : .off) */
 html.motion .bob{animation:bob 7s ease-in-out infinite}
 html.motion .obj{animation:drift var(--dur,8s) ease-in-out infinite var(--dl,0s)}
+/* le bot quitte son coin et tourne autour du téléphone, l'air curieux */
+html.motion .obj.bot-orbit{animation:botOrbit 26s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes botOrbit{
+  0%,100%{transform:translate3d(0,0,0) rotate(-7deg) scale(1)}
+  10%{transform:translate3d(calc(var(--pw,300px)*-.14),calc(var(--pw,300px)*-.03),0) rotate(-4deg) scale(1)}
+  24%{transform:translate3d(calc(var(--pw,300px)*-.36),0,0) rotate(2deg) scale(1.01)}
+  36%{transform:translate3d(calc(var(--pw,300px)*-.56),calc(var(--pw,300px)*.06),0) rotate(7deg) scale(1.03)}
+  46%{transform:translate3d(calc(var(--pw,300px)*-.66),calc(var(--pw,300px)*.08),0) rotate(10deg) scale(1.05)}
+  54%{transform:translate3d(calc(var(--pw,300px)*-.68),calc(var(--pw,300px)*.10),0) rotate(11deg) scale(1.05)}
+  62%{transform:translate3d(calc(var(--pw,300px)*-.60),calc(var(--pw,300px)*.15),0) rotate(7deg) scale(1.02)}
+  74%{transform:translate3d(calc(var(--pw,300px)*-.40),calc(var(--pw,300px)*.13),0) rotate(1deg) scale(1.01)}
+  86%{transform:translate3d(calc(var(--pw,300px)*-.16),calc(var(--pw,300px)*.10),0) rotate(-4deg) scale(1)}
+}
 html.motion .chip.f{animation:chipFloat var(--dur,6s) ease-in-out infinite var(--dl,0s)}
 html.motion .live::after{animation:ping 1.8s ease-out infinite}
 html.motion .glow{animation:breathe 7s ease-in-out infinite}
@@ -372,12 +386,7 @@ html.motion .stage.rv.in{transform:none}
   <div class="wrap top-in">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <a class="brand" href="#contenu" aria-label="Control par OTlabs, retour en haut">
-      <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="8.4" y="2.2" width="7.2" height="7.2" rx="1.8"/>
-        <rect x="8.4" y="14.6" width="7.2" height="7.2" rx="1.8"/>
-        <rect x="2.2" y="8.4" width="7.2" height="7.2" rx="1.8"/>
-        <rect x="14.6" y="8.4" width="7.2" height="7.2" rx="1.8"/>
-      </svg>
+      <img class="brand-mark" src="img/logo.webp" alt="" width="96" height="96">
       <span>Control</span>
     </a>
     <nav class="menu" aria-label="Sections de la page">
@@ -443,7 +452,7 @@ html.motion .stage.rv.in{transform:none}
             </figure>
           </div>
         </div>
-        <span class="par" data-speed="-.18" style="right:-2%;top:2%"><span class="pop" style="--pd:1.15s"><img class="obj" src="img/3d/bot.webp" alt="" width="349" height="360" style="--s:128px;--dur:7s;--r0:-6deg;--r1:5deg;--y1:-22px"></span></span>
+        <span class="par" data-speed="-.18" style="right:-2%;top:2%"><span class="pop" style="--pd:1.15s"><img class="obj bot-orbit" src="img/3d/bot.webp" alt="" width="349" height="360" style="--s:128px;--dur:7s;--r0:-6deg;--r1:5deg;--y1:-22px"></span></span>
         <span class="par" data-speed=".14" style="left:-8%;bottom:2%"><span class="pop" style="--pd:1.3s"><img class="obj" src="img/3d/remote.webp" alt="" width="360" height="360" style="--s:160px;--dur:9s;--dl:-2s;--r0:-10deg;--r1:-2deg"></span></span>
         <span class="par" data-speed="-.08" style="left:-3%;top:20%"><span class="pop" style="--pd:1s"><span class="chip f" style="--rot:-4deg;--dur:6s"><i class="live" aria-hidden="true"></i>En direct · <b data-ms>4</b> ms</span></span></span>
         <span class="par" data-speed=".1" style="right:-4%;top:62%"><span class="pop" style="--pd:1.45s"><span class="chip f" style="--rot:3deg;--dur:7s;--dl:-1.5s">
@@ -792,12 +801,7 @@ html.motion .stage.rv.in{transform:none}
 <footer>
   <div class="wrap foot-in">
     <span class="foot-brand">
-      <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="8.4" y="2.2" width="7.2" height="7.2" rx="1.8"/>
-        <rect x="8.4" y="14.6" width="7.2" height="7.2" rx="1.8"/>
-        <rect x="2.2" y="8.4" width="7.2" height="7.2" rx="1.8"/>
-        <rect x="14.6" y="8.4" width="7.2" height="7.2" rx="1.8"/>
-      </svg>
+      <img class="brand-mark" src="img/logo.webp" alt="" width="96" height="96">
       Control par OTlabs
     </span>
     <span class="foot-links">
