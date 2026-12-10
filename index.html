@@ -4,238 +4,966 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Control par OTlabs : ton téléphone devient le pavé, le clavier et la télécommande de ton ordinateur. Windows, macOS, Linux, Android, iPhone.">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#0d0d0d">
 <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
-<title>Control par OTlabs</title>
+<title>Control par OTlabs — ton téléphone devient le pavé de ton ordinateur</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@500;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Mise en page : une seule colonne étroite comme l'appli ; le mot CONTROL. et son trait de lumière en tête,
-   puis trois étapes réelles (ordinateur, téléphone, relier). Look sombre unique, celui de l'appli. */
+/* Page de téléchargement de Control, habillée comme la maquette de référence :
+   fond noir, accent lime, typographie Inter Tight, cartes arrondies, badges étoilés.
+   Le contenu (téléchargements, étapes Windows/macOS/Linux, sécurité) reste réel. */
 :root{
-  --ground:#07070a; --panel:#101016; --panel-2:#16161e; --line:rgba(255,255,255,.085); --line-2:rgba(255,255,255,.15);
-  --ink:#f4f4f6; --mist:#a7a7b3; --faint:#74747f;
-  --violet:#8e7bff; --cyan:#46d6ff; --mint:#8cffc9; --ok:#5be38a; --warn:#ffb561;
-  --signal:linear-gradient(100deg,var(--violet),var(--cyan) 55%,var(--mint));
-  --logo:"Turret Road","Chakra Petch",system-ui,sans-serif;     /* titres, logo, boutons : encoches en escalier */
-  --ui:"Chakra Petch",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --bg:#0d0d0d; --card:#141415; --card-2:#18181a; --panel:#0d0d0f;
+  --line:rgba(255,255,255,.06); --line-2:rgba(255,255,255,.11);
+  --ink:#f4f4f5; --ink-2:#d3d3d6; --muted:#8b8b90; --faint:#68686d; --dim:#45454a;
+  --lime:#dcff00; --lime-deep:#c9ea00;
+  --violet:#8b5cf6; --sky:#2f6bff; --mint:#9ff3c6;
+  --display:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --text:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{
-  background:var(--ground);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--text);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- en-tête ---------- */
+.top{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(13,13,13,.94),rgba(13,13,13,.62) 62%,rgba(13,13,13,0));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.015em;color:#fff}
+.brand-mark{width:21px;height:21px;flex:0 0 auto;color:#fff}
+.nav{display:flex;align-items:center;gap:1px;padding:5px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.nav a{padding:8px 15px;border-radius:999px;font-size:12.5px;color:#9a9a9f;transition:color .18s,background .18s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.btn-ghost{display:inline-flex;align-items:center;height:38px;padding:0 17px;border-radius:999px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.035);font-size:12.5px;color:#ededf0;transition:border-color .2s,background .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+
+/* ---------- héros ---------- */
+.hero{position:relative;padding:clamp(54px,7vw,86px) 0 0;text-align:center}
+.hero-inner{position:relative;max-width:1240px;margin-inline:auto}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(38px,5.5vw,66px);line-height:1.04;letter-spacing:-.042em;
+  color:#fdfdfd;margin:0 auto;max-width:15ch;text-wrap:balance}
+.hero h1 span{color:#cfcfd2}
+.hero-sub{margin:24px auto 0;max-width:560px;color:#8e8e93;font-size:15.5px;line-height:1.66;text-wrap:pretty}
+
+/* champ + bouton lime */
+.cta{position:relative;display:flex;align-items:center;gap:6px;width:min(470px,100%);margin:34px auto 0;padding:5px;
+  border-radius:999px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 34px 70px -40px #000}
+.cta select{flex:1;min-width:0;height:48px;padding:0 34px 0 18px;border:0;border-radius:999px;background:transparent;
+  color:#a3a3a8;font:500 14px var(--text);cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777780' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:15px}
+.cta select option{background:#151517;color:#f0f0f2}
+.cta-note{margin:14px 0 0;font-size:12px;color:#5f5f64}
+.cta-state{margin:10px 0 0;font-size:12.5px;color:#9a9a9f}
+.cta-state:empty{display:none}
+.cta-state.ok{color:#b9e36a}
+.cta-state.bad{color:#ffb561}
+
+.btn-lime{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border:0;border-radius:999px;
+  background:var(--lime);color:#0b0b00;font:600 14px/1 var(--text);cursor:pointer;white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(220,255,0,.4) inset,0 10px 28px -10px rgba(220,255,0,.75),0 0 54px rgba(220,255,0,.22);
+  transition:transform .16s ease,box-shadow .22s ease,background .22s}
+.btn-lime:hover{background:#e6ff33;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(220,255,0,.5) inset,0 14px 34px -10px rgba(220,255,0,.9),0 0 72px rgba(220,255,0,.3)}
+.btn-lime:active{transform:scale(.985)}
+.btn-lime[disabled]{opacity:.65;cursor:progress;transform:none}
+.btn-lime svg{width:16px;height:16px}
+
+/* visuels flottants */
+.hero-art{position:absolute;top:146px;z-index:1;pointer-events:none;width:210px;text-align:left}
+.hero-art.left{left:-6px}
+.hero-art.right{right:-6px;width:212px}
+.art-frame{position:relative;display:inline-block}
+
+/* téléphone */
+.phone{position:relative;width:190px;padding:7px;border-radius:30px;
+  background:linear-gradient(165deg,#26262a,#121214 40%,#0c0c0e);border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 0 76px -6px rgba(120,255,205,.26),0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.12)}
+.phone-screen{position:relative;border-radius:24px;background:#0a0a0c;padding:11px 11px 12px;overflow:hidden}
+.ph-status{display:flex;justify-content:space-between;align-items:center;font-size:7px;letter-spacing:.04em;color:#8f8f96}
+.ph-batt{width:12px;height:5px;border-radius:1.5px;background:#5f5f66;position:relative}
+.ph-batt::before{content:"";position:absolute;inset:1px 3px 1px 1px;background:#0a0a0c;border-radius:1px}
+.ph-hello{margin:10px 0 0;font-family:var(--display);font-size:12.5px;line-height:1.25;font-weight:600;color:#f2f2f4;letter-spacing:-.01em}
+.ph-hint{margin:4px 0 0;font-size:6.5px;line-height:1.4;color:#8a8a90}
+.ph-pad{position:relative;margin-top:9px;height:88px;border-radius:12px;overflow:hidden;display:flex;align-items:flex-end;
+  padding:9px;background:linear-gradient(135deg,#c9b8ff,#a6d4ff 48%,#c8f7c0)}
+.ph-pad::before{content:"";position:absolute;inset:-40% -20% auto;height:150%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,.15) 55%,transparent 72%);filter:blur(14px)}
+.ph-pad-label{position:relative;font-size:7.5px;font-weight:600;color:#171728}
+.ph-dot{position:absolute;left:9px;top:9px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ph-keys{display:flex;gap:5px;margin-top:8px}
+.ph-keys i{flex:1;height:20px;border-radius:6px;background:#151518;border:1px solid rgba(255,255,255,.05)}
+.ph-keys i:first-child{background:rgba(220,255,0,.1);border-color:rgba(220,255,0,.18)}
+.art-cap{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;font-size:10px;color:#6b6b71;letter-spacing:.01em}
+.art-cap i{display:block;width:56px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent)}
+.art-underline{width:186px;height:1px;margin-top:2px;background:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 70%,transparent)}
+
+/* pastille de curseur (comme les curseurs partagés de la maquette) */
+.cursor-chip{position:absolute;display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;
+  font-size:10.5px;font-weight:600;letter-spacing:.01em;color:#0b1d12;white-space:nowrap;
+  background:linear-gradient(150deg,#d3f8d9,#9fe3b4);box-shadow:0 0 0 3px rgba(190,240,205,.14),0 14px 30px -12px rgba(0,0,0,.9)}
+.cursor-chip::after{content:"";position:absolute;right:-6px;top:-7px;width:11px;height:11px;
+  background:linear-gradient(150deg,#d3f8d9,#9fe3b4);clip-path:polygon(0 0,100% 62%,52% 70%,34% 100%)}
+.hero-art.left .cursor-chip{right:-52px;bottom:44px}
+.hero-art.right .cursor-chip{left:-56px;top:14px;color:#e9eeff;background:linear-gradient(150deg,#3f74ff,#1f47c8);
+  box-shadow:0 0 0 3px rgba(70,110,255,.16),0 14px 30px -12px rgba(0,0,0,.9)}
+.hero-art.right .cursor-chip::after{background:linear-gradient(150deg,#3f74ff,#1f47c8);right:auto;left:-6px;transform:scaleX(-1)}
+
+/* petite fenêtre « ordinateur » */
+.screen{position:relative;width:210px;border-radius:16px;overflow:hidden;background:#0b0b0d;
+  border:1px solid rgba(255,255,255,.13);box-shadow:0 0 64px -8px rgba(139,92,246,.3),0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+.screen-bar{display:flex;align-items:center;gap:5px;padding:7px 9px;background:#151518;border-bottom:1px solid rgba(255,255,255,.05)}
+.screen-bar i{width:4.5px;height:4.5px;border-radius:50%;background:#3a3a41}
+.screen-bar i:first-child{background:#54545c}
+.screen-bar span{margin-left:auto;font-size:6.5px;color:#77777e;letter-spacing:.02em}
+.screen-body{padding:12px 12px 14px;background:radial-gradient(120% 90% at 50% 0%,#151519,#09090b 70%)}
+.sc-k{font-size:6.5px;letter-spacing:.14em;text-transform:uppercase;color:#7d7d84}
+.sc-host{margin:4px 0 9px;font-family:var(--display);font-size:11px;font-weight:600;color:#f0f0f3;letter-spacing:-.01em}
+.sc-row{display:flex;align-items:center;gap:9px}
+.sc-qr{width:46px;height:46px;border-radius:8px;background:#f4f4f2;padding:4px;flex:0 0 auto}
+.sc-code{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:12.5px;letter-spacing:.14em;color:var(--lime);line-height:1.1}
+.sc-hint{margin-top:5px;font-size:6.5px;color:#7c7c83;line-height:1.5}
+.sc-ok{display:inline-flex;align-items:center;gap:4px;margin-top:9px;padding:3px 7px;border-radius:99px;
+  background:rgba(220,255,0,.09);border:1px solid rgba(220,255,0,.2);font-size:6.5px;color:#d6f56a;letter-spacing:.04em}
+.sc-ok b{width:4px;height:4px;border-radius:50%;background:var(--lime);animation:pulse 2.4s ease-in-out infinite}
+
+/* rangée de captures */
+.shots{position:relative;display:grid;grid-template-columns:1fr 1.07fr 1fr;gap:26px;align-items:start;
+  margin:clamp(48px,5.5vw,72px) auto 0;max-width:1180px;padding:0 4px;z-index:2}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#0b0b0d;
+  border:1px solid rgba(255,255,255,.06);box-shadow:0 50px 90px -40px #000,0 0 60px -20px rgba(0,0,0,.9);
+  transform:translateY(var(--y,0))}
+.shots .shot:nth-child(1){--y:0}
+.shots .shot:nth-child(2){--y:16px}
+.shots .shot:nth-child(3){--y:-4px}
+.shot svg{width:100%;height:auto}
+.shots::before,.shots::after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:3;pointer-events:none}
+.shots::before{left:-1px;background:linear-gradient(90deg,var(--bg),transparent)}
+.shots::after{right:-1px;background:linear-gradient(270deg,var(--bg),transparent)}
+
+/* ---------- bandeau compatibilité ---------- */
+.aboard{margin-top:clamp(56px,7vw,86px);text-align:center}
+.aboard p{margin:0;font-size:12px;color:#6b6b70;letter-spacing:.01em}
+.aboard-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(22px,4.6vw,58px);
+  margin-top:26px;color:#3f3f45}
+.wordmark{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1;
+  opacity:.95;white-space:nowrap;transition:color .2s}
+.wordmark:hover{color:#5c5c63}
+.wordmark.em{font-family:var(--text);font-weight:600;letter-spacing:.02em;font-size:17px}
+.wordmark.caps{font-size:15px;letter-spacing:.16em;font-weight:500}
+
+/* ---------- section générique ---------- */
+section[id]{scroll-margin-top:88px}
+.sec{margin-top:clamp(92px,11vw,150px)}
+.sec-head{max-width:760px;margin-inline:auto;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:10.5px;font-weight:600;
+  letter-spacing:.17em;text-transform:uppercase}
+.badge svg{width:14px;height:14px;flex:0 0 auto}
+.sec-head h2{font-family:var(--display);font-size:clamp(28px,3.6vw,38px);line-height:1.2;letter-spacing:-.034em;
+  font-weight:600;margin:16px 0 0;text-wrap:balance}
+.sec-head h2 .dim{color:#75757b}
+.sec-head .lede{margin:16px auto 0;max-width:52ch;color:#8a8a90;font-size:14.5px}
+
+/* déclaration */
+.statement{max-width:760px;margin:clamp(84px,10vw,132px) auto 0;text-align:center}
+.statement p{margin:20px 0 0;font-family:var(--display);font-weight:500;letter-spacing:-.024em;
+  font-size:clamp(21px,2.5vw,31px);line-height:1.44;color:#efeff1;text-wrap:pretty}
+.statement .dim{color:#6a6a70}
+.statement .blk{display:block;margin-top:.5em}
+
+/* ---------- trois cartes ---------- */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(36px,4.6vw,54px)}
+.card{position:relative;display:flex;flex-direction:column;padding:14px;border-radius:26px;
+  background:linear-gradient(180deg,#161617,#101011);border:1px solid rgba(255,255,255,.05);
+  box-shadow:0 40px 70px -50px #000,inset 0 1px 0 rgba(255,255,255,.03);overflow:hidden}
+.card .art{position:relative;flex:1;min-height:262px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,#131316,#0c0c0e 70%);border:1px solid rgba(255,255,255,.045);
+  display:grid;place-items:center}
+.card--bare .art{justify-items:stretch}
+.card h3{font-family:var(--display);font-size:20.5px;font-weight:600;letter-spacing:-.022em;margin:14px 6px 0}
+.card p{margin:6px 6px 8px;font-size:14px;line-height:1.6;color:#88888e}
+.card--bare .art{flex:0 0 auto;min-height:0;height:auto;background:none;border:0;display:flex;padding:12px 10px 4px;justify-content:center;align-items:flex-start}
+.card--bare{padding:16px}
+.card--bare .spacer{flex:1}
+.mini-chart{position:relative;width:100%;max-width:318px;padding:12px 12px 10px;border-radius:16px;background:#0b0b0d;border:1px solid rgba(255,255,255,.055);
+  box-shadow:0 30px 60px -30px #000}
+.mini-chart b{display:block;font-size:11px;font-weight:500;color:var(--lime);letter-spacing:.01em;margin:0 0 6px}
+.card--bare .hint{margin:14px 2px 0;font-size:11.5px;color:#5b5b61;line-height:1.5}
+
+/* notification */
+.notif{position:relative;width:min(94%,330px)}
+.notif-ghost{position:absolute;left:16px;right:16px;top:56px;bottom:-16px;border-radius:16px;z-index:0;
+  background:linear-gradient(180deg,#191a1d,#101113);border:1px solid rgba(255,255,255,.045);opacity:.7}
+.notif-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:-8px;padding:0 6px}
+.notif-chip{padding:3px 8px;border-radius:99px;background:#1d1d21;border:1px solid rgba(255,255,255,.06);
+  font-size:7.5px;letter-spacing:.08em;color:#8d8d94;text-transform:uppercase}
+.notif-top span{font-size:7.5px;color:#5f5f66}
+.notif-card{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:11px;border-radius:16px;
+  background:linear-gradient(180deg,#1c1c20,#141417);border:1px solid rgba(255,255,255,.075);
+  box-shadow:0 26px 50px -24px #000}
+.notif-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--lime);color:#0b0b00;box-shadow:0 0 26px rgba(220,255,0,.28)}
+.notif-ic svg{width:17px;height:17px}
+.notif-new{display:flex;align-items:center;gap:5px;font-size:7.5px;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
+.notif-new i{width:4px;height:4px;border-radius:50%;background:var(--lime)}
+.notif-card b{display:block;margin:3px 0 1px;font-size:12.5px;font-weight:600;color:#f0f0f3;letter-spacing:-.01em}
+.notif-card small{font-size:8.5px;color:#76767d}
+
+/* ---------- deux grandes cartes ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.wide{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;
+  padding:clamp(20px,2.4vw,28px);border-radius:26px;min-height:176px;
+  background:linear-gradient(180deg,#161617,#0f0f10);border:1px solid rgba(255,255,255,.05)}
+.wide h3{font-family:var(--display);font-size:clamp(19px,1.9vw,23px);line-height:1.18;font-weight:600;
+  letter-spacing:-.026em;margin:0;max-width:13ch}
+.wide p{margin:9px 0 0;max-width:26ch;font-size:13px;line-height:1.55;color:#87878d}
+.cluster{position:relative;width:186px;height:120px;flex:0 0 auto}
+.cluster .o{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#1b1b1f;
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 34px -18px #000}
+.cluster .o svg{width:22px;height:22px}
+.cluster .o:nth-child(1){left:6px;top:0}
+.cluster .o:nth-child(2){left:70px;top:-6px}
+.cluster .o:nth-child(3){left:134px;top:2px}
+.cluster .o:nth-child(4){left:26px;top:64px}
+.cluster .o:nth-child(5){left:92px;top:70px}
+.rings{position:relative;display:flex;align-items:center;padding-left:18px}
+.ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-left:-11px;position:relative;
+  background:#101013;border:2px solid var(--c);box-shadow:0 0 0 4px #111112,0 0 28px -8px var(--c)}
+.ring svg{width:20px;height:20px;color:#e6e6ea;opacity:.9}
+.ring.toi{border-color:var(--lime);box-shadow:0 0 0 4px #111112,0 0 34px -6px rgba(220,255,0,.55)}
+.toi-chip{position:absolute;right:-8px;bottom:-10px;padding:5px 11px;border-radius:999px;background:var(--lime);
+  color:#0b0b00;font-size:10.5px;font-weight:600;box-shadow:0 10px 24px -10px rgba(220,255,0,.85)}
+.toi-chip::after{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;background:var(--lime);
+  clip-path:polygon(0 0,100% 62%,52% 70%,34% 100%)}
+
+/* ---------- pastilles de fonctions ---------- */
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(36px,4.4vw,54px);
+  max-width:860px;margin-inline:auto}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
+  background:#151516;border:1px solid rgba(255,255,255,.055);font-size:12.5px;color:#c6c6cb;white-space:nowrap}
+.tag svg{width:13px;height:13px;color:var(--lime);flex:0 0 auto}
+
+/* ---------- installation ---------- */
+.steps{display:grid;gap:14px;margin-top:clamp(36px,4.4vw,50px)}
+.step{border-radius:26px;background:linear-gradient(180deg,#141415,#0f0f10);border:1px solid rgba(255,255,255,.05);
+  padding:clamp(18px,2.3vw,26px)}
+.step-head{display:flex;align-items:center;gap:13px}
+.step-n{width:28px;height:28px;border-radius:50%;background:var(--lime);color:#0b0b00;display:grid;place-items:center;
+  font-size:12.5px;font-weight:700;flex:0 0 auto}
+.step h3{font-family:var(--display);font-size:clamp(18px,1.9vw,21px);font-weight:600;letter-spacing:-.022em;margin:0}
+.step .sub{margin:9px 0 0 41px;max-width:70ch;color:#85858b;font-size:14px}
+.step-body{margin-top:16px}
+
+.tabs{display:inline-flex;flex-wrap:wrap;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07)}
+.tabs button{font:500 12.5px var(--text);color:#9a9a9f;background:none;border:0;border-radius:999px;
+  padding:8px 15px;cursor:pointer;transition:color .18s,background .18s}
+.tabs button[aria-selected="true"]{background:#f3f3f4;color:#0b0b0c}
+.panel{margin-top:14px;padding:18px 20px 20px;border-radius:18px;background:#0c0c0e;border:1px solid rgba(255,255,255,.05)}
+.panel h4{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:-.015em;margin:0}
+.panel .note{margin:4px 0 0;color:#82828a;font-size:13px}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:15px}
+.size{font-size:12px;color:#64646a;font-variant-numeric:tabular-nums}
+.state{flex-basis:100%;min-height:1.2em;margin:0;font-size:12.5px;color:#8a8a90}
+.state.ok{color:#b9e36a}
+.state.bad{color:#ffb561}
+.howto{margin:16px 0 0;padding-left:18px;display:grid;gap:7px;color:#d8d8dc;font-size:13.5px;line-height:1.6}
+.howto li{padding-left:3px}
+.howto li::marker{color:#5a5a61;font-variant-numeric:tabular-nums}
+.howto b{color:#f0f0f2;font-weight:600}
+.panel code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.06);
+  font:400 12.5px ui-monospace,"SFMono-Regular",Menlo,monospace;white-space:nowrap}
+.panel a{color:#d5f26a;text-decoration:underline;text-decoration-color:rgba(220,255,0,.35);text-underline-offset:3px}
+
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo2 .panel{margin-top:0}
+.chip-os{display:inline-block;margin-bottom:7px;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#66666d}
+
+.keynote{display:flex;gap:13px;align-items:flex-start;margin-top:14px;padding:18px 20px;border-radius:20px;
+  border:1px solid rgba(220,255,0,.16);background:linear-gradient(180deg,rgba(220,255,0,.055),rgba(220,255,0,.012));
+  color:#b6b6ac;font-size:13px;line-height:1.65}
+.keynote svg{width:17px;height:17px;color:var(--lime);flex:0 0 auto;margin-top:2px}
+.keynote b{color:var(--lime);font-weight:600}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:10px;margin-top:clamp(34px,4vw,46px);max-width:840px;margin-inline:auto}
+details.q{border-radius:18px;background:#121213;border:1px solid rgba(255,255,255,.055);padding:0 20px;
+  transition:border-color .2s,background .2s}
+details.q:hover{border-color:rgba(255,255,255,.1)}
+details.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:17px 0;font-size:14.5px;font-weight:500;color:#ececef}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";color:var(--lime);font-size:17px;line-height:1;font-weight:400}
+details.q[open] summary::after{content:"–"}
+details.q p{margin:0 0 18px;max-width:70ch;color:#89898f;font-size:13.5px;line-height:1.7}
+details.q[open]{background:#141415;border-color:rgba(255,255,255,.09)}
+
+/* ---------- pied ---------- */
+footer{margin-top:clamp(76px,9vw,118px);padding:24px 0 44px;border-top:1px solid rgba(255,255,255,.06)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  color:#66666c;font-size:12.5px}
+.foot-brand{display:inline-flex;align-items:center;gap:9px;color:#d8d8dc;font-family:var(--display);font-weight:600}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a{color:#7c7c83;transition:color .2s}
+.foot-links a:hover{color:#e8e8ec}
+
+/* ---------- animation ---------- */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(220,255,0,.5)}50%{opacity:.55;box-shadow:0 0 0 3px rgba(220,255,0,0)}}
+.hero-art.left .art-frame{animation:floaty 9s ease-in-out infinite}
+.hero-art.right .art-frame{animation:floaty 11s ease-in-out infinite .8s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .hero-art{width:170px;top:130px}
+  .hero-art.right{width:182px}
+  .phone{width:160px}
+  .screen{width:184px}
+  .hero h1{max-width:14ch}
 }
-body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;z-index:0;pointer-events:none;
-  background:radial-gradient(40% 50% at 18% 30%,color-mix(in srgb,var(--violet) 16%,transparent),transparent 70%),
-             radial-gradient(35% 45% at 85% 20%,color-mix(in srgb,var(--cyan) 11%,transparent),transparent 70%)}
-.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-block:56px 72px;
-  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-a{color:var(--cyan)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
-
-/* en-tête */
-.hero{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:56px}
-.word{font-family:var(--logo);font-weight:800;font-size:clamp(48px,12vw,92px);letter-spacing:.05em;line-height:1;margin:0}
-.lockup{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px}
-.by{margin:0;font-family:var(--logo);font-weight:800;font-size:clamp(15px,3.2vw,22px);letter-spacing:.18em;line-height:1;
-  margin-right:.1em;background:var(--signal);-webkit-background-clip:text;background-clip:text;color:transparent}
-.word i{font-style:normal;background:var(--signal);-webkit-background-clip:text;background-clip:text;color:transparent}
-.streak{width:min(100%,520px);height:2px;border-radius:2px;margin:6px 0 4px;
-  background:linear-gradient(90deg,transparent,var(--violet) 18%,#fff 50%,var(--cyan) 78%,transparent);
-  box-shadow:0 8px 28px color-mix(in srgb,var(--cyan) 35%,transparent),0 -4px 18px color-mix(in srgb,var(--violet) 25%,transparent)}
-.lede{font-size:clamp(19px,3.4vw,23px);line-height:1.4;max-width:30ch;margin:0;text-wrap:balance}
-.sub{color:var(--mist);max-width:58ch;margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.tag{font-family:var(--logo);font-weight:700;letter-spacing:.03em;font-size:13px;color:var(--mist);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
-
-/* étapes */
-section{margin-top:48px}
-.step-h{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
-.step-n{font-family:var(--logo);font-weight:800;font-size:16px;width:30px;height:30px;flex:0 0 auto;border-radius:50%;
-  display:grid;place-items:center;color:#000;background:var(--signal);transform:translateY(-3px)}
-h2{font-family:var(--logo);font-size:clamp(23px,4vw,29px);line-height:1.2;margin:0;font-weight:800;letter-spacing:.02em;text-wrap:balance}
-.step-p{color:var(--mist);margin:0 0 18px 42px;max-width:58ch}
-
-/* onglets systèmes */
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin:0 0 14px 42px;flex-wrap:wrap}
-.tabs button{font:inherit;font-family:var(--logo);font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--mist);background:none;border:0;border-radius:10px;padding:8px 16px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#000}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;margin-left:42px}
-.card + .card{margin-top:12px}
-.card h3{font-family:var(--logo);font-size:18px;margin:0 0 4px;font-weight:800;letter-spacing:.02em}
-.card .note{color:var(--mist);font-size:14.5px;margin:0 0 14px}
-ol.howto{margin:14px 0 0;padding-left:20px;display:grid;gap:7px;color:var(--ink)}
-ol.howto li{padding-left:4px}
-ol.howto li::marker{color:var(--faint);font-variant-numeric:tabular-nums}
-code{font-family:var(--mono);font-size:.88em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid var(--line);white-space:nowrap}
-.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.btn{font:inherit;font-family:var(--logo);font-weight:800;font-size:15.5px;letter-spacing:.03em;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:14px;
-  border:0;cursor:pointer;color:#000;background:var(--ink);transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
-.btn:active{transform:scale(.97)}
-.btn svg{width:18px;height:18px;flex:0 0 auto}
-.btn[disabled]{opacity:.6;cursor:progress}
-.size{font-size:13.5px;color:var(--faint);font-variant-numeric:tabular-nums}
-.state{flex-basis:100%;font-size:14px;color:var(--mist);min-height:1.2em;margin:0}
-.state.ok{color:var(--ok)}.state.bad{color:var(--warn)}
-
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-left:42px}
-.duo .card{margin-left:0;margin-top:0}
-.chip-os{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
-
-/* fonctions */
-.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-left:42px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--line)}
-.feat{background:var(--panel);padding:14px 16px;min-width:0}
-.feat b{display:block;font-family:var(--logo);font-size:16px;font-weight:800;letter-spacing:.02em;margin-bottom:2px}
-.feat span{font-size:14px;color:var(--mist)}
-.feat em{font-style:normal;font-size:12px;color:var(--faint);display:block;margin-top:4px}
-
-.safe{margin-left:42px;padding:16px 18px;border-radius:18px;border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);
-  background:color-mix(in srgb,var(--warn) 7%,var(--panel));color:var(--ink);font-size:15px}
-.safe b{color:var(--warn)}
-footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--faint);font-size:14px}
-footer b{font-family:var(--logo);font-weight:800;letter-spacing:.04em;color:var(--ink);font-size:16px}
-
-@media (max-width:620px){
-  .step-p,.tabs,.card,.duo,.feats,.safe{margin-left:0}
+@media (max-width:980px){
+  .hero-art{top:auto;position:relative;left:auto;right:auto;margin:34px auto 0;width:max-content;
+    display:block;text-align:center}
+  .hero-art.right{display:none}
+  .phone{width:200px}
+  .hero-art .art-frame{display:block}
+  .hero-art .art-cap{display:flex;justify-content:center}
+  .hero-art .art-underline{display:none}
+  .hero-art .cursor-chip{display:none}
+  .hero{padding-top:40px}
+  .hero h1{max-width:16ch;font-size:clamp(34px,7vw,52px)}
+  .cards3{grid-template-columns:1fr;gap:14px;max-width:560px;margin-inline:auto}
+  .card .art{min-height:240px}
   .duo{grid-template-columns:1fr}
-  .feats{grid-template-columns:1fr}
-  .wrap{padding-block:36px 56px}
+  .duo2{grid-template-columns:1fr}
+  .steps{margin-top:32px}
+  .shots{grid-template-columns:1fr 1fr;max-width:720px}
+  .shots .shot:nth-child(3){display:none}
+  .steps .sub{margin-left:0}
+  .step-body{margin-top:14px}
 }
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (max-width:720px){
+  .nav{display:none}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .top-in{padding:12px 0}
+  .hero h1{font-size:clamp(31px,8.6vw,40px);letter-spacing:-.035em}
+  .hero-sub{font-size:14px}
+  .cta{flex-direction:column;padding:6px;border-radius:26px;gap:6px}
+  .cta select{width:100%;height:46px;text-align:center;background-position:right 16px center}
+  .cta .btn-lime{width:100%}
+  .shots{grid-template-columns:1fr;max-width:420px}
+  .shots .shot:nth-child(2){display:none}
+  .aboard-row{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:14px 10px}
+  .aboard p{font-size:11px;letter-spacing:.02em}
+  .wordmark{font-size:14px}
+  .wordmark.caps{font-size:12px}
+  .statement p{font-size:20px}
+  .card{padding:12px;border-radius:22px}
+  .card .art{min-height:210px}
+  .wide{flex-direction:column;align-items:flex-start;min-height:0}
+  .cluster{align-self:center}
+  .rings{align-self:center}
+  .toi-chip{right:0}
+  .step{border-radius:22px}
+  .panel{padding:16px}
+  .dl{gap:8px}
+  .btn-lime{width:100%;box-shadow:0 0 0 1px rgba(220,255,0,.35) inset,0 8px 22px -12px rgba(220,255,0,.7)}
+  .step .dl .btn-lime{width:auto}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-art .art-frame{animation:none}
+  .sc-ok b{animation:none}
+  .btn-lime{transition:none}
+}
 </style>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="lockup">
-      <h1 class="word">CONTROL<i>.</i></h1>
-      <p class="by">OTlabs</p>
-    </div>
-    <div class="streak" aria-hidden="true"></div>
-    <p class="lede">Ton téléphone devient le pavé, le clavier et la télécommande de ton ordinateur.</p>
-    <p class="sub">Une appli sur le téléphone, un petit serveur sur l’ordinateur. Ils se trouvent tout seuls sur le même Wi-Fi, et chaque ordinateur garde sa propre clé d’accès.</p>
-    <div class="meta"><span class="tag">Version 10.66</span><span class="tag">Android · iPhone · iPad</span><span class="tag">Windows · macOS · Linux</span></div>
-  </header>
-
-  <section aria-labelledby="s1">
-    <div class="step-h"><span class="step-n" aria-hidden="true">1</span><h2 id="s1">Installe le serveur sur l’ordinateur</h2></div>
-    <p class="step-p">C’est lui qui reçoit les gestes du téléphone. Il affiche ensuite un code QR à scanner.</p>
-    <div class="tabs" role="tablist" aria-label="Système de l’ordinateur">
-      <button type="button" role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
-      <button type="button" role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false">macOS</button>
-      <button type="button" role="tab" id="tab-linux" aria-controls="pane-linux" aria-selected="false">Linux</button>
-    </div>
-
-    <div class="card" role="tabpanel" id="pane-win" aria-labelledby="tab-win">
-      <h3>Windows 10 et 11</h3>
-      <p class="note">Il faut Python 3.10 ou plus récent, gratuit sur python.org.</p>
-      <div class="dl">
-        <button class="btn" type="button" data-file="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.66 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger pour Windows</button>
-        <span class="size">.zip · 1,4 Mo</span>
-        <p class="state" aria-live="polite"></p>
-      </div>
-      <ol class="howto">
-        <li>Installe <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> en cochant « Add python.exe to PATH ».</li>
-        <li>Décompresse le dossier, puis double-clique « Lancer Control (Windows).bat ».</li>
-        <li>Accepte la demande du pare-feu pour les réseaux privés. Le QR s’affiche dans la fenêtre.</li>
-      </ol>
-    </div>
-
-    <div class="card" role="tabpanel" id="pane-mac" aria-labelledby="tab-mac" hidden>
-      <h3>macOS 12 et plus récent</h3>
-      <p class="note">Il faut Python 3.10 ou plus récent, gratuit sur python.org.</p>
-      <div class="dl">
-        <button class="btn" type="button" data-file="desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.66 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger pour macOS</button>
-        <span class="size">.zip · 1,4 Mo</span>
-        <p class="state" aria-live="polite"></p>
-      </div>
-      <ol class="howto">
-        <li>Installe <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>, puis décompresse le dossier.</li>
-        <li>Clic droit sur « Lancer Control (macOS).command », puis Ouvrir (la première fois seulement).</li>
-        <li>Dans Réglages Système › Confidentialité et sécurité, autorise le Terminal pour <b>Accessibilité</b> et <b>Enregistrement de l’écran</b>.</li>
-      </ol>
-    </div>
-
-    <div class="card" role="tabpanel" id="pane-linux" aria-labelledby="tab-linux" hidden>
-      <h3>Linux : Omarchy, Arch et dérivées, sous Hyprland</h3>
-      <p class="note">La version la plus complète : agent, Wi-Fi et Bluetooth du PC, manette Xbox virtuelle, bureaux.</p>
-      <div class="dl">
-        <button class="btn" type="button" data-file="linux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.66 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger pour Linux</button>
-        <span class="size">.zip · 1,5 Mo</span>
-        <p class="state" aria-live="polite"></p>
-      </div>
-      <ol class="howto">
-        <li>Décompresse le dossier et ouvre un terminal dedans.</li>
-        <li>Lance <code>./install.sh</code> : il installe ce qui manque (mot de passe demandé pour pacman) et crée le service.</li>
-        <li>Le QR s’affiche à la fin. Plus tard, <code>phone-remote qr</code> le réaffiche.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section aria-labelledby="s2">
-    <div class="step-h"><span class="step-n" aria-hidden="true">2</span><h2 id="s2">Installe l’appli sur le téléphone</h2></div>
-    <p class="step-p">Sur Android, une vraie appli. Sur iPhone et iPad, Control s’ajoute à l’écran d’accueil depuis Safari : rien à télécharger ici.</p>
-    <div class="duo">
-      <div class="card">
-        <span class="chip-os">Android 7 et plus</span>
-        <h3>Appli Control</h3>
-        <div class="dl" style="margin-top:12px">
-          <button class="btn" type="button" data-file="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.66 12 15l4.5-4.5M5 19.5h14"/></svg>Télécharger l’appli</button>
-          <span class="size">.apk · 0,8 Mo</span>
-          <p class="state" aria-live="polite"></p>
-        </div>
-        <ol class="howto">
-          <li>Ouvre le fichier téléchargé (notification ou appli Fichiers).</li>
-          <li>Autorise l’installation depuis ton navigateur si Android le demande, puis Installer.</li>
-          <li>Les versions suivantes arrivent ensuite par ton ordinateur.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <span class="chip-os">iPhone et iPad</span>
-        <h3>Depuis Safari</h3>
-        <p class="note">Une fois le serveur lancé sur l’ordinateur :</p>
-        <ol class="howto">
-          <li>Dans Safari, ouvre l’adresse de l’ordinateur (<code>nom-du-pc.local:8765</code>) et tape le code à 6 chiffres qu’il affiche. Ou scanne son QR avec l’appareil photo.</li>
-          <li>Control s’ouvre dans Safari : touche Partager, puis « Sur l’écran d’accueil ».</li>
-          <li>Ouvre Control depuis sa nouvelle icône : elle garde le lien avec ton ordinateur.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="s3">
-    <div class="step-h"><span class="step-n" aria-hidden="true">3</span><h2 id="s3">Relie les deux</h2></div>
-    <p class="step-p">Téléphone et ordinateur sur le même Wi-Fi : dans l’appli Android, « Rechercher le PC » ou « Scanner le QR ». Sur iPhone : ouvre dans Safari l’adresse de l’ordinateur (son nom suivi de .local:8765, par exemple monpc.local:8765), puis tape le code à 6 chiffres qui s’affiche sur l’ordinateur. Pas besoin d’autre téléphone ni de QR. Hors de chez toi, installe <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a> (gratuit) sur les deux, avec le même compte : Control marche alors en 4G et 5G, et un guide est inclus dans l’appli.</p>
-  </section>
-
-  <section aria-labelledby="s4">
-    <div class="step-h"><span class="step-n" aria-hidden="true" style="visibility:hidden">·</span><h2 id="s4">Ce que fait Control</h2></div>
-    <div class="feats">
-      <div class="feat"><b>Pavé tactile</b><span>Clics, défilement, glisser-déposer, mode précis.</span></div>
-      <div class="feat"><b>Clavier</b><span>Le texte part en direct, accents compris. Copier, coller, annuler en un toucher.</span></div>
-      <div class="feat"><b>Presse-papiers</b><span>Dans les deux sens, avec les 25 dernières copies de l’ordinateur.</span></div>
-      <div class="feat"><b>Fichiers</b><span>Du téléphone vers l’ordinateur et l’inverse, dossier « Control ».</span></div>
-      <div class="feat"><b>Écran de l’ordinateur</b><span>Aperçu en direct jusqu’à 60 images/s, zoom et rotation.</span></div>
-      <div class="feat"><b>Mode jeu</b><span>Manette plein écran : clavier + souris partout, manette Xbox virtuelle sous Linux (et Windows avec vgamepad).</span></div>
-      <div class="feat"><b>Actions et raccourcis</b><span>Fenêtres, captures, médias, volume, gestionnaire des tâches.</span></div>
-      <div class="feat"><b>Télés et enceintes</b><span>Samsung, LG, Roku, Fire TV, Sonos et DLNA : télécommande et volume depuis le téléphone.</span><em>Linux, sur le même Wi-Fi que les appareils</em></div>
-      <div class="feat"><b>Wi-Fi et Bluetooth du PC</b><span>Choisir le réseau, connecter un casque ou une enceinte Bluetooth.</span><em>Linux</em></div>
-      <div class="feat"><b>Agent à la voix</b><span>Demande, il exécute sur l’ordinateur.</span><em>Linux, avec Claude Code, Codex ou Hermes installé</em></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="s5">
-    <div class="step-h"><span class="step-n" aria-hidden="true" style="visibility:hidden">·</span><h2 id="s5">Ta clé reste à toi</h2></div>
-    <p class="safe"><b>Le QR et le lien affichés par l’ordinateur contiennent sa clé d’accès.</b> Quiconque les a peut piloter cet ordinateur : ne les montre qu’à tes propres appareils. Chaque installation crée une clé différente, et rien ne passe par un serveur extérieur : le téléphone parle directement à l’ordinateur.</p>
-  </section>
-
-  <footer><span>Développé par <b>OTlabs</b></span><span>Control 10.66</span></footer>
+<div class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Control par OTlabs, retour en haut">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="8.4" y="2.2" width="7.2" height="7.2" rx="1.8"/>
+        <rect x="8.4" y="14.6" width="7.2" height="7.2" rx="1.8"/>
+        <rect x="2.2" y="8.4" width="7.2" height="7.2" rx="1.8"/>
+        <rect x="14.6" y="8.4" width="7.2" height="7.2" rx="1.8"/>
+      </svg>
+      <span>Control</span>
+    </a>
+    <nav class="nav" aria-label="Sections de la page">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#installation">Installation</a>
+      <a href="#compat">Compatibilité</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn-ghost" href="#installation">Télécharger</a>
+  </div>
 </div>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- ===== héros ===== -->
+    <section class="hero" aria-labelledby="h">
+      <div class="hero-inner">
+        <h1 id="h">Pilote ton ordinateur, <span>du bout des doigts.</span></h1>
+        <p class="hero-sub">Control transforme ton téléphone en pavé tactile, en clavier et en télécommande. Une appli, un petit serveur sur l’ordinateur — et tes deux appareils se trouvent tout seuls.</p>
+
+        <form class="cta" id="hero-form" novalidate>
+          <label class="sr-only" for="hero-os">Ton appareil</label>
+          <select id="hero-os" name="os">
+            <option value="win">Windows 10 et 11</option>
+            <option value="mac">macOS 12 et plus</option>
+            <option value="linux">Linux (Omarchy, Arch)</option>
+            <option value="android">Android 7 et plus</option>
+          </select>
+          <button class="btn-lime" id="hero-dl" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+            Télécharger
+          </button>
+        </form>
+        <p class="cta-state" id="hero-state" aria-live="polite"></p>
+        <p class="cta-note">Version 10.66 · installation en deux minutes · aucun compte</p>
+
+        <!-- visuels flottants -->
+        <div class="hero-art left" aria-hidden="true">
+          <div class="art-frame">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="ph-status"><span>9:41</span><span class="ph-batt"></span></div>
+                <p class="ph-hello">Bonsoir,<br>Amina</p>
+                <p class="ph-hint">Téléphone connecté à monpc</p>
+                <div class="ph-pad"><span class="ph-dot"></span><span class="ph-pad-label">Pavé tactile</span></div>
+                <div class="ph-keys"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <span class="cursor-chip">Amina</span>
+          </div>
+          <p class="art-cap"><span>Ton téléphone</span><i></i></p>
+        </div>
+
+        <div class="hero-art right" aria-hidden="true">
+          <div class="art-frame">
+            <div class="screen">
+              <div class="screen-bar"><i></i><i></i><i></i><span>Control · ce PC</span></div>
+              <div class="screen-body">
+                <p class="sc-k">Ordinateur trouvé</p>
+                <p class="sc-host">monpc.local:8765</p>
+                <div class="sc-row">
+                  <div class="sc-qr">
+                    <svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect width="33" height="33" fill="#f4f4f2"/>
+                      <g fill="#0b0b0d">
+                        <rect x="2" y="2" width="9" height="9"/><rect x="4" y="4" width="5" height="5" fill="#f4f4f2"/><rect x="5" y="5" width="3" height="3"/>
+                        <rect x="22" y="2" width="9" height="9"/><rect x="24" y="4" width="5" height="5" fill="#f4f4f2"/><rect x="25" y="5" width="3" height="3"/>
+                        <rect x="2" y="22" width="9" height="9"/><rect x="4" y="24" width="5" height="5" fill="#f4f4f2"/><rect x="5" y="25" width="3" height="3"/>
+                        <rect x="13" y="2" width="2" height="2"/><rect x="17" y="4" width="2" height="2"/><rect x="13" y="7" width="2" height="2"/><rect x="19" y="8" width="2" height="2"/>
+                        <rect x="2" y="13" width="2" height="2"/><rect x="6" y="14" width="2" height="2"/><rect x="9" y="12" width="2" height="2"/>
+                        <rect x="13" y="13" width="3" height="3"/><rect x="18" y="13" width="2" height="2"/><rect x="22" y="13" width="2" height="2"/><rect x="27" y="14" width="2" height="2"/><rect x="30" y="12" width="2" height="2"/>
+                        <rect x="13" y="18" width="2" height="2"/><rect x="16" y="20" width="4" height="4"/><rect x="22" y="19" width="2" height="2"/><rect x="26" y="21" width="2" height="2"/><rect x="30" y="19" width="2" height="2"/>
+                        <rect x="13" y="25" width="2" height="2"/><rect x="17" y="27" width="2" height="2"/><rect x="21" y="25" width="2" height="2"/><rect x="24" y="29" width="2" height="2"/><rect x="28" y="26" width="2" height="2"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="sc-code">482 913</div>
+                    <p class="sc-hint">Scanne le QR ou tape<br>le code sur le téléphone</p>
+                  </div>
+                </div>
+                <span class="sc-ok"><b></b>Prêt à recevoir</span>
+              </div>
+            </div>
+            <span class="cursor-chip">PC</span>
+          </div>
+          <p class="art-cap"><span>Ton ordinateur</span><i></i></p>
+          <div class="art-underline"></div>
+        </div>
+
+        <!-- captures -->
+        <div class="shots" aria-hidden="true">
+          <div class="shot">
+            <svg viewBox="0 0 320 200" font-family="Inter,system-ui,sans-serif">
+              <rect width="320" height="200" fill="#0a0a0c"/>
+              <rect x="10" y="10" width="68" height="180" rx="10" fill="#101013"/>
+              <rect x="18" y="18" width="9" height="9" rx="2.5" fill="#dcff00"/>
+              <rect x="31" y="20" width="27" height="5" rx="2.5" fill="#2a2a30"/>
+              <rect x="18" y="44" width="52" height="7" rx="3.5" fill="#dcff00" opacity=".85"/>
+              <g fill="#1f1f25">
+                <rect x="18" y="59" width="42" height="7" rx="3.5"/>
+                <rect x="18" y="73" width="48" height="7" rx="3.5"/>
+                <rect x="18" y="87" width="36" height="7" rx="3.5"/>
+              </g>
+              <circle cx="24" cy="176" r="6" fill="#2a2a31"/>
+              <text x="88" y="28" fill="#67676e" font-size="7" letter-spacing=".06em">APPLICATION</text>
+              <text x="88" y="46" fill="#f0f0f3" font-size="11.5" font-weight="600">Session ouverte</text>
+              <g transform="translate(268,62)">
+                <circle r="18" fill="none" stroke="#232329" stroke-width="5"/>
+                <circle r="18" fill="none" stroke="#dcff00" stroke-width="5" stroke-linecap="round" stroke-dasharray="84 113" transform="rotate(-90)"/>
+                <text y="3.5" text-anchor="middle" fill="#ececef" font-size="8" font-weight="600">38°</text>
+              </g>
+              <rect x="88" y="62" width="126" height="52" rx="9" fill="#131317" stroke="#ffffff0a"/>
+              <text x="99" y="77" fill="#6f6f76" font-size="6.5">Latence</text>
+              <text x="99" y="94" fill="#f2f2f5" font-size="15" font-weight="600">18 ms</text>
+              <path d="M99 105 l14 -5 12 3 13 -7 12 4 13 -9 14 3 12 -5 14 2" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+              <g font-size="6.5">
+                <text x="88" y="134" fill="#6f6f76">Souris</text>
+                <text x="214" y="134" fill="#9c9ca2" text-anchor="end">connectée</text>
+                <text x="88" y="152" fill="#6f6f76">Clavier</text>
+                <text x="214" y="152" fill="#9c9ca2" text-anchor="end">AZERTY</text>
+                <text x="88" y="170" fill="#6f6f76">Presse-papiers</text>
+                <text x="214" y="170" fill="#d5f26a" text-anchor="end">3 éléments</text>
+              </g>
+              <g fill="#1c1c22">
+                <rect x="88" y="137" width="126" height="1"/>
+                <rect x="88" y="155" width="126" height="1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="shot">
+            <svg viewBox="0 0 320 200" font-family="Inter,system-ui,sans-serif">
+              <defs>
+                <linearGradient id="sgArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8b5cf6" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="#0a0a0c"/>
+              <rect x="34" y="20" width="252" height="160" rx="14" fill="#121216" stroke="#ffffff0d"/>
+              <text x="50" y="40" fill="#74747b" font-size="6.5" letter-spacing=".06em">LATENCE MOYENNE</text>
+              <text x="50" y="66" fill="#f6f6f8" font-size="24" font-weight="600" letter-spacing="-.02em">18 ms</text>
+              <rect x="216" y="38" width="52" height="17" rx="8.5" fill="#1b1b20"/>
+              <text x="242" y="49.5" text-anchor="middle" fill="#d5f26a" font-size="7">+ 0,4 s</text>
+              <path d="M50 122 L50 92 C74 86 84 100 100 96 C116 92 124 78 140 80 C156 82 164 96 180 92 C196 88 204 74 220 72 C236 70 248 82 268 78 L268 122 Z" fill="url(#sgArea)"/>
+              <path d="M50 92 C74 86 84 100 100 96 C116 92 124 78 140 80 C156 82 164 96 180 92 C196 88 204 74 220 72 C236 70 248 82 268 78" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="220" cy="72" r="2.6" fill="#f4f4f5"/>
+              <g fill="#1a1a1f">
+                <rect x="50" y="134" width="100" height="30" rx="8"/>
+                <rect x="160" y="134" width="108" height="30" rx="8"/>
+              </g>
+              <text x="60" y="147" fill="#6f6f76" font-size="6.5">Débit</text>
+              <text x="60" y="158" fill="#e9e9ec" font-size="9" font-weight="600">99,9 %</text>
+              <text x="170" y="147" fill="#6f6f76" font-size="6.5">Compression</text>
+              <text x="170" y="158" fill="#e9e9ec" font-size="9" font-weight="600">4 ms</text>
+            </svg>
+          </div>
+          <div class="shot">
+            <svg viewBox="0 0 320 200" font-family="Inter,system-ui,sans-serif">
+              <defs>
+                <radialGradient id="sgGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/>
+                  <stop offset=".55" stop-color="#5b21b6" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="#0a0a0c" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="sgArc" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#dcff00"/>
+                  <stop offset=".45" stop-color="#a78bfa"/>
+                  <stop offset="1" stop-color="#f5f3ff"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="200" fill="#0a0a0c"/>
+              <circle cx="242" cy="118" r="88" fill="url(#sgGlow)"/>
+              <g transform="translate(242,118)">
+                <circle r="54" fill="none" stroke="#241b3d" stroke-width="1"/>
+                <circle r="54" fill="none" stroke="url(#sgArc)" stroke-width="2" stroke-linecap="round" stroke-dasharray="252 88" transform="rotate(-58)"/>
+                <circle r="43" fill="none" stroke="#2a2140" stroke-width="6" stroke-dasharray="1 7" opacity=".9"/>
+              </g>
+              <text x="40" y="34" fill="#6f6f76" font-size="6.5" letter-spacing=".06em">CLÉ D’ACCÈS</text>
+              <text x="40" y="52" fill="#ececef" font-size="11" font-weight="600">Cette installation</text>
+              <text x="40" y="66" fill="#77777e" font-size="7">monpc · créée le 12 nov.</text>
+              <text x="242" y="114" text-anchor="middle" fill="#f7f7f9" font-size="12" font-weight="600">Accès local</text>
+              <text x="242" y="128" text-anchor="middle" fill="#9a9aa2" font-size="6.5">aucun serveur extérieur</text>
+              <rect x="224" y="140" width="36" height="15" rx="7.5" fill="#1c1c22" stroke="#ffffff12"/>
+              <text x="242" y="150.5" text-anchor="middle" fill="#dcdce0" font-size="6.5">Copier</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- compatibilité -->
+        <div class="aboard" id="compat">
+          <p>Déjà compatible avec tes appareils</p>
+          <div class="aboard-row">
+            <span class="wordmark em">windows</span>
+            <span class="wordmark">macOS</span>
+            <span class="wordmark caps">LINUX</span>
+            <span class="wordmark em">android</span>
+            <span class="wordmark">iPhone</span>
+            <span class="wordmark caps">TAILSCALE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== déclaration ===== -->
+    <section class="statement" aria-labelledby="intro">
+      <span class="badge" id="intro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#0d0d0d"/></svg>
+        Control, en deux mots
+      </span>
+      <p>
+        <span>Ton ordinateur est à un mètre. Ton téléphone est dans ta main.</span>
+        <span class="dim">Changer de fenêtre, taper un paragraphe, lancer une vidéo : il faut se lever, viser, cliquer — ou revenir au clavier.</span>
+        <span class="blk">C’est exactement là que Control entre en jeu.</span>
+      </p>
+    </section>
+
+    <!-- ===== ce que tu obtiens ===== -->
+    <section class="sec" id="features" aria-labelledby="what">
+      <div class="sec-head">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#0d0d0d"/></svg>
+          Ce que tu obtiens
+        </span>
+        <h2 id="what">Pavé, clavier, écran :<br><span class="dim">tout passe par le téléphone.</span></h2>
+      </div>
+
+      <div class="cards3">
+        <article class="card card--bare" aria-label="Précision du curseur">
+          <div class="art">
+            <div class="mini-chart">
+              <b>Précision</b>
+              <svg viewBox="0 0 214 132" aria-hidden="true">
+                <defs>
+                  <linearGradient id="barLime" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#8fb800"/>
+                    <stop offset="1" stop-color="#e6ff4d"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="#ffffff12" stroke-width=".6">
+                  <path d="M6 118h202M6 88h202M6 58h202M6 28h202"/>
+                </g>
+                <g fill="url(#barLime)">
+                  <rect x="14" y="86" width="7" height="22" rx="3.5"/>
+                  <rect x="30" y="72" width="7" height="36" rx="3.5"/>
+                  <rect x="46" y="92" width="7" height="16" rx="3.5"/>
+                  <rect x="62" y="58" width="7" height="50" rx="3.5"/>
+                  <rect x="78" y="76" width="7" height="32" rx="3.5"/>
+                  <rect x="94" y="44" width="7" height="64" rx="3.5"/>
+                  <rect x="110" y="66" width="7" height="42" rx="3.5"/>
+                  <rect x="126" y="52" width="7" height="56" rx="3.5"/>
+                  <rect x="142" y="34" width="7" height="74" rx="3.5"/>
+                  <rect x="158" y="60" width="7" height="48" rx="3.5"/>
+                  <rect x="174" y="42" width="7" height="66" rx="3.5"/>
+                  <rect x="190" y="70" width="7" height="38" rx="3.5"/>
+                </g>
+                <g stroke="#ffffff20" stroke-width=".7">
+                  <path d="M17.5 84v-6M33.5 70v-7M49.5 90v-5M65.5 56v-8M81.5 74v-6M97.5 42v-9M113.5 64v-6M129.5 50v-8M145.5 32v-9M161.5 58v-6M177.5 40v-8M193.5 68v-6"/>
+                </g>
+                <g fill="#5e5e64" font-size="5.5" font-family="Inter">
+                  <text x="14" y="129">20:48</text>
+                  <text x="88" y="129">21:12</text>
+                  <text x="176" y="129">21:36</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="spacer"></div>
+        </article>
+
+        <article class="card">
+          <div class="art">
+            <div class="notif">
+              <div class="notif-ghost" aria-hidden="true"></div>
+              <div class="notif-top">
+                <span class="notif-chip">ce soir</span>
+              </div>
+              <div class="notif-card">
+                <div class="notif-ic">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+                </div>
+                <div>
+                  <span class="notif-new"><i></i>Nouveau</span>
+                  <b>Ordinateur trouvé</b>
+                  <small>aujourd’hui, 11:50</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h3>Connecté en un geste</h3>
+          <p>Le téléphone trouve l’ordinateur sur le même Wi‑Fi. Un QR code, un code à six chiffres, et c’est parti.</p>
+        </article>
+
+        <article class="card">
+          <div class="art">
+            <svg viewBox="0 0 300 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="lineLime" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#9dbb00"/>
+                  <stop offset=".6" stop-color="#dcff00"/>
+                  <stop offset="1" stop-color="#f4ff9c"/>
+                </linearGradient>
+                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="6"/>
+                </filter>
+              </defs>
+              <circle cx="232" cy="152" r="26" fill="rgba(220,255,0,.16)" filter="url(#softGlow)"/>
+              <g stroke="#ffffff10" stroke-width=".7">
+                <path d="M30 190h250M30 150h250M30 110h250M30 70h250"/>
+                <path d="M70 40v165M150 40v165M230 40v165"/>
+              </g>
+              <path d="M12 214C70 210 92 196 118 186c22-9 30 6 52 4 20-2 26-20 44-30 16-9 30-8 44-14 14-6 22-18 30-32" fill="none" stroke="#2b2b31" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M12 214C60 208 88 200 112 184c20-13 22-34 40-38 20-4 24 26 42 30 16 4 24-10 38-24" fill="none" stroke="url(#lineLime)" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="232" cy="152" r="5" fill="#dcff00"/>
+              <circle cx="232" cy="152" r="11" fill="none" stroke="rgba(220,255,0,.35)" stroke-width="1.2"/>
+              <g fill="#5e5e64" font-size="6" font-family="Inter">
+                <text x="34" y="46">10:00</text>
+                <text x="34" y="226">11:30</text>
+                <text x="262" y="226">12:00</text>
+              </g>
+            </svg>
+          </div>
+          <h3>Direct, sans détour</h3>
+          <p>Chaque ordinateur garde sa clé : le téléphone lui parle directement, sans serveur intermédiaire.</p>
+        </article>
+      </div>
+
+      <div class="duo">
+        <article class="wide">
+          <div>
+            <h3>Sur tous tes systèmes</h3>
+            <p>Windows, macOS, Linux, Android, iPhone et iPad : la même appli, le même geste.</p>
+          </div>
+          <div class="cluster" aria-hidden="true">
+            <span class="o" style="color:#4cc2ff">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 11 4.4v7.1H3zM12.4 4.2 21 3v8.5h-8.6zM3 12.7h8v7.1L3 18.7zM12.4 12.7H21V21l-8.6-1.2z"/></svg>
+            </span>
+            <span class="o" style="color:#f2f2f5">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.9c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.6 2.7-.4 6.7 1.1 8.9.7 1.1 1.6 2.2 2.7 2.2s1.5-.7 2.9-.7 1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.5-1-2.5-3.4zM14.3 6.1c.6-.8 1-1.8.9-2.9-.9 0-2 .6-2.7 1.4-.6.7-1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3z"/></svg>
+            </span>
+            <span class="o" style="color:#f2c14e">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c-2.4 0-3.2 1.5-3.2 3.1 0 1.1.3 2 .3 3.2-.6.1-1.3-.3-2.2-.9-2.3-1.6-4.2-.4-4.2 1.6 0 1.5 1.3 2.3 2.2 3-.9.7-1.6 1.6-1.6 2.8 0 1.9 1.6 2.9 3.2 3.4 1.2.4 2.4.6 3.3 1.3.6.5 1.4 1.3 2.2 1.3s1.6-.8 2.2-1.3c.9-.7 2.1-.9 3.3-1.3 1.6-.5 3.2-1.5 3.2-3.4 0-1.2-.7-2.1-1.6-2.8.9-.7 2.2-1.5 2.2-3 0-2-1.9-3.2-4.2-1.6-.9.6-1.6 1-2.2.9 0-1.2.3-2.1.3-3.2 0-1.6-.8-3.1-3.2-3.1z"/></svg>
+            </span>
+            <span class="o" style="color:#3ddc84">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.4 8.6a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm9.2 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zM6.2 10.4h11.6a1 1 0 0 1 1 1v4.4a1 1 0 0 1-1 1H6.2a1 1 0 0 1-1-1v-4.4a1 1 0 0 1 1-1zm1.4 8.1v3.1a.9.9 0 0 0 1.8 0v-3.1H7.6zm7.4 0v3.1a.9.9 0 0 0 1.8 0v-3.1h-1.8z"/><path d="M3.6 11.4a.9.9 0 0 1 .9.9v4.2a.9.9 0 0 1-1.8 0v-4.2a.9.9 0 0 1 .9-.9zm16.8 0a.9.9 0 0 1 .9.9v4.2a.9.9 0 0 1-1.8 0v-4.2a.9.9 0 0 1 .9-.9z"/><path d="M12 3.2c-2.9 0-5.2 2.4-5.2 5.3v.4h10.4v-.4c0-2.9-2.3-5.3-5.2-5.3z" opacity=".85"/></svg>
+            </span>
+            <span class="o" style="color:#e8e8ec">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.2 12a8.8 8.8 0 1 0 17.6 0A8.8 8.8 0 0 0 3.2 12zm4.4-1.6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm3.2 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm3.2 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm3.2 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+            </span>
+          </div>
+        </article>
+
+        <article class="wide">
+          <div>
+            <h3>Rien ne sort de chez toi</h3>
+            <p>Le téléphone parle directement à l’ordinateur, sur ton réseau. Aucun compte, aucune donnée ailleurs.</p>
+          </div>
+          <div class="rings" aria-hidden="true" style="--c:#a855f7">
+            <span class="ring" style="--c:#a855f7">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg>
+            </span>
+            <span class="ring" style="--c:#22d3ee">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.6" y="4.4" width="15.2" height="10.4" rx="1.8"/><path d="M7.4 19h6.2M10.5 15v4"/></svg>
+            </span>
+            <span class="ring" style="--c:#dcff00">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.2" y="2.6" width="15.6" height="18.8" rx="2.4"/><path d="M9 19h6"/></svg>
+            </span>
+            <span class="ring" style="--c:#4b4b52">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 10V7.6a5.5 5.5 0 0 1 11 0V10"/><rect x="4.4" y="10" width="15.2" height="10.4" rx="2.4"/></svg>
+            </span>
+            <span class="toi-chip">toi</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="tags">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Pavé précis</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Clavier et accents</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Presse-papiers</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Transfert de fichiers</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Écran en direct</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Mode jeu</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Télécommandes TV</span>
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#151516"/></svg>Agent vocal</span>
+      </div>
+    </section>
+
+    <!-- ===== installation ===== -->
+    <section class="sec" id="installation" aria-labelledby="inst">
+      <div class="sec-head">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#0d0d0d"/></svg>
+          Installation
+        </span>
+        <h2 id="inst">Trois étapes,<br><span class="dim">deux minutes.</span></h2>
+        <p class="lede">Le téléphone et l’ordinateur se trouvent tout seuls sur le même Wi‑Fi. Pas de compte, pas de serveur à louer.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step" aria-labelledby="e1">
+          <div class="step-head"><span class="step-n" aria-hidden="true">1</span><h3 id="e1">Installe le serveur sur l’ordinateur</h3></div>
+          <p class="sub">C’est lui qui reçoit les gestes du téléphone. Il affiche ensuite un QR code à scanner.</p>
+          <div class="step-body">
+            <div class="tabs" role="tablist" aria-label="Système de l’ordinateur">
+              <button type="button" role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
+              <button type="button" role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false" tabindex="-1">macOS</button>
+              <button type="button" role="tab" id="tab-linux" aria-controls="pane-linux" aria-selected="false" tabindex="-1">Linux</button>
+            </div>
+
+            <div class="panel" role="tabpanel" id="pane-win" aria-labelledby="tab-win">
+              <h4>Windows 10 et 11</h4>
+              <p class="note">Il faut Python 3.10 ou plus récent, gratuit sur python.org.</p>
+              <div class="dl">
+                <button class="btn-lime" type="button" data-file="desk">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                  Télécharger pour Windows
+                </button>
+                <span class="size">.zip · 1,4 Mo</span>
+              </div>
+              <p class="state" aria-live="polite"></p>
+              <ol class="howto">
+                <li>Installe <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a> en cochant « Add python.exe to PATH ».</li>
+                <li>Décompresse le dossier, puis double-clique « Lancer Control (Windows).bat ».</li>
+                <li>Accepte la demande du pare-feu pour les réseaux privés. Le QR s’affiche dans la fenêtre.</li>
+              </ol>
+            </div>
+
+            <div class="panel" role="tabpanel" id="pane-mac" aria-labelledby="tab-mac" hidden>
+              <h4>macOS 12 et plus récent</h4>
+              <p class="note">Il faut Python 3.10 ou plus récent, gratuit sur python.org.</p>
+              <div class="dl">
+                <button class="btn-lime" type="button" data-file="desk">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                  Télécharger pour macOS
+                </button>
+                <span class="size">.zip · 1,4 Mo</span>
+              </div>
+              <p class="state" aria-live="polite"></p>
+              <ol class="howto">
+                <li>Installe <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python</a>, puis décompresse le dossier.</li>
+                <li>Clic droit sur « Lancer Control (macOS).command », puis Ouvrir (la première fois seulement).</li>
+                <li>Dans Réglages Système › Confidentialité et sécurité, autorise le Terminal pour <b>Accessibilité</b> et <b>Enregistrement de l’écran</b>.</li>
+              </ol>
+            </div>
+
+            <div class="panel" role="tabpanel" id="pane-linux" aria-labelledby="tab-linux" hidden>
+              <h4>Linux : Omarchy, Arch et dérivées, sous Hyprland</h4>
+              <p class="note">La version la plus complète : agent, Wi‑Fi et Bluetooth du PC, manette Xbox virtuelle, bureaux.</p>
+              <div class="dl">
+                <button class="btn-lime" type="button" data-file="linux">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                  Télécharger pour Linux
+                </button>
+                <span class="size">.zip · 1,5 Mo</span>
+              </div>
+              <p class="state" aria-live="polite"></p>
+              <ol class="howto">
+                <li>Décompresse le dossier et ouvre un terminal dedans.</li>
+                <li>Lance <code>./install.sh</code> : il installe ce qui manque (mot de passe demandé pour pacman) et crée le service.</li>
+                <li>Le QR s’affiche à la fin. Plus tard, <code>phone-remote qr</code> le réaffiche.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" aria-labelledby="e2">
+          <div class="step-head"><span class="step-n" aria-hidden="true">2</span><h3 id="e2">Installe l’appli sur le téléphone</h3></div>
+          <p class="sub">Sur Android, une vraie appli. Sur iPhone et iPad, Control s’ajoute à l’écran d’accueil depuis Safari&nbsp;: rien à télécharger ici.</p>
+          <div class="step-body duo2">
+            <div class="panel">
+              <span class="chip-os">Android 7 et plus</span>
+              <h4>Appli Control</h4>
+              <div class="dl">
+                <button class="btn-lime" type="button" data-file="android">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                  Télécharger l’appli
+                </button>
+                <span class="size">.apk · 0,8 Mo</span>
+              </div>
+              <p class="state" aria-live="polite"></p>
+              <ol class="howto">
+                <li>Ouvre le fichier téléchargé (notification ou appli Fichiers).</li>
+                <li>Autorise l’installation depuis ton navigateur si Android le demande, puis Installer.</li>
+                <li>Les versions suivantes arrivent ensuite par ton ordinateur.</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <span class="chip-os">iPhone et iPad</span>
+              <h4>Depuis Safari</h4>
+              <p class="note" style="margin-top:6px">Une fois le serveur lancé sur l’ordinateur :</p>
+              <ol class="howto">
+                <li>Dans Safari, ouvre l’adresse de l’ordinateur (<code>nom-du-pc.local:8765</code>) et tape le code à 6 chiffres qu’il affiche. Ou scanne son QR avec l’appareil photo.</li>
+                <li>Control s’ouvre dans Safari : touche Partager, puis « Sur l’écran d’accueil ».</li>
+                <li>Ouvre Control depuis sa nouvelle icône : elle garde le lien avec ton ordinateur.</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" aria-labelledby="e3">
+          <div class="step-head"><span class="step-n" aria-hidden="true">3</span><h3 id="e3">Relie les deux</h3></div>
+          <p class="sub">Téléphone et ordinateur sur le même Wi‑Fi : dans l’appli Android, « Rechercher le PC » ou « Scanner le QR ». Sur iPhone, ouvre dans Safari l’adresse de l’ordinateur puis tape le code à 6 chiffres. Hors de chez toi, installe <a href="https://tailscale.com/download" target="_blank" rel="noopener" style="color:#d5f26a;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(220,255,0,.35)">Tailscale</a> (gratuit) sur les deux appareils, avec le même compte : Control marche alors en 4G et 5G, et un guide est inclus dans l’appli.</p>
+          <div class="keynote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.4 3.2 7.6 7.5 9 4.3-1.4 7.5-4.6 7.5-9V6z"/><path d="M9.2 12.2l2 2 3.6-4"/></svg>
+            <p><b>Le QR et le lien contiennent la clé d’accès de l’ordinateur.</b> Quiconque les a peut le piloter : ne les montre qu’à tes propres appareils. Chaque installation crée une clé différente, et rien ne passe par un serveur extérieur.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="sec" id="faq" aria-labelledby="fq">
+      <div class="sec-head">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 4.6l1.9 5.5 5.5 1.9-5.5 1.9L12 19.4l-1.9-5.5L4.6 12l5.5-1.9z" fill="#0d0d0d"/></svg>
+          Questions fréquentes
+        </span>
+        <h2 id="fq">Tout ce qu’on nous demande<br><span class="dim">avant d’essayer.</span></h2>
+      </div>
+      <div class="faq">
+        <details class="q">
+          <summary>Ça marche sans Internet ?</summary>
+          <p>Oui, chez toi : le téléphone et l’ordinateur se parlent directement sur le même Wi‑Fi. Hors de chez toi, installe Tailscale (gratuit) sur les deux appareils avec le même compte, et Control fonctionne en 4G et 5G.</p>
+        </details>
+        <details class="q">
+          <summary>Quels appareils sont compatibles ?</summary>
+          <p>Android 7 et plus ; iPhone et iPad via Safari (« Sur l’écran d’accueil ») ; Windows 10 et 11 ; macOS 12 et plus ; Linux, notamment Omarchy et Arch sous Hyprland.</p>
+        </details>
+        <details class="q">
+          <summary>Où passent mes données ?</summary>
+          <p>Nulle part ailleurs : le téléphone parle directement à l’ordinateur. Chaque installation crée sa propre clé d’accès, et rien ne transite par un serveur extérieur.</p>
+        </details>
+        <details class="q">
+          <summary>Il faut installer quoi sur l’ordinateur ?</summary>
+          <p>Python 3.10 ou plus récent (gratuit, sur python.org), puis le dossier Control : sur Windows et macOS, un double-clic suffit ; sur Linux, <code>./install.sh</code> s’occupe du reste.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-in">
+        <span class="foot-brand">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="8.4" y="2.2" width="7.2" height="7.2" rx="1.8"/>
+            <rect x="8.4" y="14.6" width="7.2" height="7.2" rx="1.8"/>
+            <rect x="2.2" y="8.4" width="7.2" height="7.2" rx="1.8"/>
+            <rect x="14.6" y="8.4" width="7.2" height="7.2" rx="1.8"/>
+          </svg>
+          Control par OTlabs
+        </span>
+        <span class="foot-links">
+          <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
+          <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
+          <span>Version 10.66</span>
+        </span>
+      </div>
+    </footer>
+
+  </div>
+</main>
 
 <script>
 (() => {
@@ -255,39 +983,57 @@ footer b{font-family:var(--logo);font-weight:800;letter-spacing:.04em;color:var(
   const blobs = {};
   const getBlob = (k) => blobs[k] || (blobs[k] = fetch(FILES[k].path).then((r) => { if (!r.ok) throw new Error('fetch'); return r.blob(); }));
 
+  async function runDownload(key, btn, state) {
+    const local = !(window.claude && window.claude.use);       // page ouverte telle quelle (dossier partagé)
+    state.className = 'state';
+    state.textContent = '';
+    if (local) {                                               // simple lien vers le fichier posé à côté
+      const a = document.createElement('a');
+      a.href = FILES[key].path;
+      a.download = FILES[key].name;
+      document.body.appendChild(a); a.click(); a.remove();
+      state.className = 'state ok';
+      state.textContent = 'Téléchargement lancé.';
+      return;
+    }
+    state.textContent = 'Préparation du fichier…';
+    btn.disabled = true;
+    try {
+      const [dl, blob] = await Promise.all([getCap(), getBlob(key)]);
+      if (!dl) { state.className = 'state bad'; state.textContent = 'Le téléchargement n’est pas possible dans cette vue : ouvre la page dans un navigateur.'; return; }
+      state.textContent = 'Confirme l’enregistrement…';
+      const res = await dl.save({ filename: FILES[key].name, data: blob });
+      state.className = 'state ok';
+      state.textContent = res && res.status === 'saved' ? 'Enregistré dans tes téléchargements.' : 'Fichier transmis.';
+    } catch (e) {
+      state.className = 'state bad';
+      state.textContent = (e && ERR[e.code]) || 'Téléchargement impossible pour le moment. Réessaie.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   document.querySelectorAll('[data-file]').forEach((btn) => {
     const key = btn.dataset.file;
-    const state = btn.parentElement.querySelector('.state');
-    const local = !(window.claude && window.claude.use);       // page ouverte telle quelle (dossier partagé)
+    const state = btn.closest('.panel').querySelector('.state');
+    const local = !(window.claude && window.claude.use);
     if (!local) btn.addEventListener('pointerenter', () => { getBlob(key).catch(() => {}); }, { once: true });
-    btn.addEventListener('click', async () => {
-      if (local) {                                             // simple lien vers le fichier posé à côté
-        const a = document.createElement('a');
-        a.href = FILES[key].path;
-        a.download = FILES[key].name;
-        document.body.appendChild(a); a.click(); a.remove();
-        state.className = 'state ok';
-        state.textContent = 'Téléchargement lancé.';
-        return;
-      }
-      state.className = 'state';
-      state.textContent = 'Préparation du fichier…';
-      btn.disabled = true;
-      try {
-        const [dl, blob] = await Promise.all([getCap(), getBlob(key)]);
-        if (!dl) { state.className = 'state bad'; state.textContent = 'Le téléchargement n’est pas possible dans cette vue : ouvre la page dans un navigateur.'; return; }
-        state.textContent = 'Confirme l’enregistrement…';
-        const res = await dl.save({ filename: FILES[key].name, data: blob });
-        state.className = 'state ok';
-        state.textContent = res && res.status === 'saved' ? 'Enregistré dans tes téléchargements.' : 'Fichier transmis.';
-      } catch (e) {
-        state.className = 'state bad';
-        state.textContent = (e && ERR[e.code]) || 'Téléchargement impossible pour le moment. Réessaie.';
-      } finally {
-        btn.disabled = false;
-      }
-    });
+    btn.addEventListener('click', () => runDownload(key, btn, state));
   });
+
+  // champ du héros : le choix de l'appareil lance le bon fichier
+  const form = document.getElementById('hero-form');
+  const sel = document.getElementById('hero-os');
+  const heroBtn = document.getElementById('hero-dl');
+  const heroState = document.getElementById('hero-state');
+  const MAP = { win: 'desk', mac: 'desk', linux: 'linux', android: 'android' };
+  if (form && sel && heroBtn) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      heroState.className = 'cta-state';
+      runDownload(MAP[sel.value] || 'desk', heroBtn, heroState);
+    });
+  }
 
   // onglets : Windows / macOS / Linux, ouverts d'office sur le système du visiteur
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -308,9 +1054,9 @@ footer b{font-family:var(--logo);font-weight:800;letter-spacing:.04em;color:var(
     });
   });
   const ua = navigator.userAgent;
-  if (/Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) && navigator.maxTouchPoints < 2) pick('tab-mac');
-  else if (/Linux/.test(ua) && !/Android/.test(ua)) pick('tab-linux');
-  else pick('tab-win');
+  if (/Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) && navigator.maxTouchPoints < 2) { pick('tab-mac'); if (sel) sel.value = 'mac'; }
+  else if (/Linux/.test(ua) && !/Android/.test(ua)) { pick('tab-linux'); if (sel) sel.value = 'linux'; }
+  else { pick('tab-win'); if (sel) sel.value = /Android/.test(ua) ? 'android' : 'win'; }
 })();
 </script>
 
