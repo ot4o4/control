@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="glass/dist/islands.css">
 <style>
 @font-face{font-family:"Departure Mono";src:url("fonts/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
@@ -169,6 +170,9 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .cta{margin:30px 0 0;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;padding:10px;border-radius:999px;
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);
   box-shadow:0 26px 50px -26px rgba(6,20,70,.75)}
+.glass-slot{display:inline-flex;align-items:center}
+.glass-slot a{text-decoration:none}
+.cta .glass-slot{display:block}
 .cta label{padding-left:8px;color:#eef4ff;font-size:14px;font-weight:600;white-space:nowrap}
 .cta select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;
   padding:0 34px 0 6px;min-height:48px;color:#fff;font:700 16px var(--ui);cursor:pointer;border-radius:999px}
@@ -212,20 +216,27 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .more h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06}
 .more .light{margin:14px auto 0;max-width:640px;font-size:clamp(18px,1.9vw,22px)}
 /* ---------- bio OTlabs ---------- */
-.bio{padding:clamp(56px,8vw,110px) 0}
-.bio-grid{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(26px,4vw,64px);align-items:center}
-.bio-fig{position:relative;margin:0;border-radius:24px;overflow:hidden;background:var(--navy);box-shadow:0 34px 64px -34px rgba(6,20,70,.75)}
-.bio-fig img{width:100%;height:auto;display:block}
-.bio-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mist);background:linear-gradient(0deg,rgba(16,17,30,.9),rgba(16,17,30,0))}
-.bio-kicker{margin:0 0 8px;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-hi)}
-.bio-copy h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06}
-.bio-lede{margin:16px 0 0;font-size:clamp(18px,1.9vw,22px);font-weight:500;line-height:1.38;max-width:32ch}
-.bio-text{margin:14px 0 0;max-width:52ch;color:var(--mist);font-size:16.5px}
-.bio-sign{margin:20px 0 0;font-family:var(--display);font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.bio{padding:clamp(56px,8vw,110px) 0;position:relative}
+.bio-grid{display:grid;grid-template-columns:minmax(250px,360px) 1fr;gap:clamp(28px,4vw,68px);align-items:start}
+.bio-fig{margin:0;padding:14px 14px 0;border-radius:22px;background:#fbfbf7;box-shadow:0 40px 70px -36px rgba(4,20,80,.8)}
+.bio-fig img{width:100%;height:auto;display:block;border-radius:12px}
+.bio-fig figcaption{padding:13px 6px 15px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3a3f55}
+.bio-copy{max-width:56ch}
+.bio-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-hi)}
+.bio-kicker::before{content:"";width:34px;height:2px;background:currentColor;opacity:.85}
+.bio-copy h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.005em}
+.bio-lede{margin:18px 0 0;font-size:clamp(18px,1.9vw,22px);font-weight:500;line-height:1.4}
+.bio-text{margin:14px 0 0;color:var(--mist);font-size:16.5px;line-height:1.65}
+.bio-sign{margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.22);font-family:var(--display);font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--white)}
 .bio-sign span{display:block;margin-top:6px;font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--mist);opacity:.8}
-.bio-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
-.bio-tags li{display:inline-flex;align-items:center;min-height:34px;padding:0 15px;border-radius:999px;background:rgba(16,17,30,.55);font-size:14px;font-weight:600;color:var(--white)}
-@media (max-width:760px){.bio-grid{grid-template-columns:1fr}.bio-fig{max-width:330px}}
+.bio-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.bio-tags li{display:inline-flex;align-items:center;min-height:34px;padding:0 15px;border-radius:999px;background:rgba(10,20,60,.45);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600;color:var(--white)}
+@media (max-width:760px){
+  .bio-grid{grid-template-columns:1fr;gap:26px}
+  .bio-fig{max-width:360px;margin-inline:auto}
+  .bio-copy{max-width:none}
+  .bio-lede{max-width:none}
+}
 .marquee{margin-top:36px;display:grid;gap:12px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0}
 .track li{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 15px;border-radius:999px;background:var(--navy);font-weight:600;font-size:16px;letter-spacing:0;white-space:nowrap}
@@ -431,7 +442,8 @@ html.motion .stage.rv.in{transform:none}
       <a href="#installation">Installation</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn-white" href="#installation">Télécharger</a>
+    <div class="glass-slot" id="glass-top"><a class="btn btn-white" href="#installation">Télécharger</a>
+    </div>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
@@ -465,10 +477,7 @@ html.motion .stage.rv.in{transform:none}
             <option value="linux">Linux (Omarchy, Arch)</option>
             <option value="android">Android 7 et plus</option>
           </select>
-          <button class="btn btn-navy" id="hero-dl" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
-            Télécharger
-          </button>
+          <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
         <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
@@ -1149,6 +1158,7 @@ html.motion .stage.rv.in{transform:none}
   });
 
 </script>
+<script type="module" src="glass/dist/islands.js"></script>
 
 </body>
 </html>
