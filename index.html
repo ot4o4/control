@@ -1375,6 +1375,36 @@ html.motion .stage.rv.in{transform:none}
     sync();
     close(false);
   })();
+
+  // aligne optiquement le mot « Control » sur l'icône : le centre des lettres, pas celui de la boîte de ligne,
+  // qui dépend des métriques de la police (elles changent d'un moteur à l'autre)
+  (() => {
+    const brand = document.querySelector('.brand');
+    const word = brand && brand.querySelector('.brand-word');
+    const mark = brand && brand.querySelector('.brand-mark');
+    if (!word || !mark) return;
+    const align = () => {
+      const cs = getComputedStyle(word);
+      const c = document.createElement('canvas').getContext('2d');
+      if (!c) return;
+      c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const m = c.measureText(word.textContent.trim().toUpperCase());
+      const asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent || 0;
+      if (!asc) return;
+      const probe = document.createElement('span');
+      probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      word.appendChild(probe);
+      const baseline = probe.getBoundingClientRect().top;
+      probe.remove();
+      const inkCenter = baseline - (asc - desc) / 2;
+      const r = mark.getBoundingClientRect();
+      const shift = r.top + r.height / 2 - inkCenter;
+      word.style.transform = Math.abs(shift) < 0.5 ? '' : `translateY(${shift.toFixed(2)}px)`;
+    };
+    align();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    addEventListener('load', align);
+  })();
 </script>
 <script type="module" src="glass/dist/islands.js"></script>
 
