@@ -26,7 +26,8 @@
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="glass/dist/islands.css">
 <style>
 @font-face{font-family:"Departure Mono";src:url("fonts/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
@@ -40,7 +41,7 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Oxanium","Plus Jakarta Sans",ui-monospace,monospace;
+  --display:"Pixelify Sans","Oxanium",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -84,9 +85,16 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .btn-navy:focus-visible{outline-color:var(--navy);box-shadow:0 0 0 3px var(--white)}
 
 /* ---------- en-tête ---------- */
-.top{position:sticky;top:0;z-index:60;background:rgba(20,109,235,.94);
-  border-bottom:1px solid rgba(255,255,255,.12);transition:background .3s,box-shadow .3s}
-.top.scrolled{background:rgba(16,98,224,.97);box-shadow:0 12px 30px -18px rgba(4,16,70,.7)}
+.top{position:sticky;top:0;z-index:60;background:rgba(20,109,235,.55);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06);
+  transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(14,84,205,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 30px -18px rgba(4,16,70,.7)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top{background:rgba(20,109,235,.94)}
+  .top.scrolled{background:rgba(16,98,224,.97)}
+}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none}
 .brand-mark{width:27px;height:27px;flex:0 0 auto;border-radius:6px;transition:transform .6s var(--ease)}
@@ -114,7 +122,7 @@ html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.008em;line-height:1.05;text-wrap:balance}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:.005em;line-height:1.1;text-transform:uppercase;text-wrap:balance;font-synthesis:none;-webkit-text-stroke:.55px currentColor;paint-order:stroke fill}
 @media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.3px currentColor}}
 #s1 .pill{margin-left:-.3em}
 a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
@@ -168,6 +176,10 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .hero-sub{margin:18px 0 0;max-width:560px;font-size:clamp(16px,1.5vw,18px);text-wrap:pretty}
 .cta{margin:30px 0 0;display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:6px;border-radius:999px;background:var(--white);
   box-shadow:0 26px 50px -24px rgba(6,20,70,.7)}
+.glass-slot{display:inline-flex;align-items:center}
+.glass-slot a{text-decoration:none}
+#glass-top a{text-decoration:none}
+.cta .glass-slot{display:block}
 .cta label{padding-left:18px;color:#4a4f6a;font-size:14px;font-weight:600;white-space:nowrap}
 /* sélecteur d'appareil : bouton + liste, plus la liste native du système */
 .os-picker{position:relative;display:inline-flex;align-items:center}
@@ -188,6 +200,8 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .os-menu li:focus-visible{outline:2px solid var(--lilac-hi);outline-offset:-2px;background:rgba(205,171,245,.14)}
 .os-menu li[aria-selected="true"]{color:#fff;background:rgba(205,171,245,.2)}
 .os-menu li[aria-selected="true"]::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lilac-hi);box-shadow:0 0 0 4px rgba(205,171,245,.18)}
+/* la liste sort du rognage de la section : position fixe, coordonnées calculées à l'ouverture */
+.os-menu.os-float{position:fixed;right:auto;bottom:auto;margin:0;transform:none}
 .cta-state{min-height:1.5em;margin:12px 0 0;font-size:14.5px;font-weight:600}
 .cta-note{margin:2px 0 0;font-size:14.5px}
 .state.ok,.cta-state.ok{color:var(--white)}
@@ -453,7 +467,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="#installation">Installation</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn-white" href="#installation">Télécharger</a>
+    <div class="glass-slot" id="glass-top"><a class="btn btn-white" href="#installation">Télécharger</a></div>
     </div>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
@@ -500,10 +514,7 @@ html.motion .stage.rv.in{transform:none}
               <option value="android">Android 7 et plus</option>
             </select>
           </div>
-          <button class="btn btn-navy" id="hero-dl" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
-            Télécharger
-          </button>
+          <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
         <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
@@ -838,7 +849,7 @@ html.motion .stage.rv.in{transform:none}
 
   <section class="faq" id="faq" aria-labelledby="fq">
     <div class="wrap faq-in">
-      <h2 id="fq" class="rv">Ce qu’on nous demande avant d’essayer</h2>
+      <h2 id="fq" class="rv">Ce que vous nous demandez avant d’essayer</h2>
       <div class="qs">
         <details class="q rv">
           <summary>Quels agents IA puis-je piloter ?</summary>
@@ -1197,9 +1208,33 @@ html.motion .stage.rv.in{transform:none}
       label.textContent = cur.textContent.trim();
       opts.forEach((o) => o.setAttribute('aria-selected', String(o === cur)));
     };
+    const place = () => {
+      if (!isOpen()) return;
+      menu.classList.add('os-float');
+      const prev = menu.style.animation;
+      menu.style.animation = 'none';                 // mesurer la liste, pas son entrée animée
+      const t = trigger.getBoundingClientRect();
+      const box = menu.getBoundingClientRect();
+      // le viewport réel : innerHeight/innerWidth, bornés par le client du document
+      const vw = Math.min(innerWidth, document.documentElement.clientWidth || innerWidth);
+      const vh = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight);
+      const gap = 12, pad = 10;
+      let top = t.bottom + gap;
+      if (top + box.height > vh - pad) {              // pas la place en bas : on ouvre au-dessus
+        const above = t.top - gap - box.height;
+        top = above >= pad ? above : Math.max(pad, vh - pad - box.height);
+      }
+      let left = t.left;
+      if (left + box.width > vw - pad) left = vw - pad - box.width;
+      if (left < pad) left = pad;
+      menu.style.left = Math.round(left) + 'px';
+      menu.style.top = Math.round(Math.max(pad, top)) + 'px';
+      menu.style.animation = prev;
+    };
     const open = () => {
       menu.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
+      place();
       const cur = opts.find((o) => o.getAttribute('aria-selected') === 'true') || opts[0];
       if (cur) cur.focus();
     };
@@ -1230,10 +1265,15 @@ html.motion .stage.rv.in{transform:none}
     });
     document.addEventListener('click', (e) => { if (isOpen() && !picker.contains(e.target)) close(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(true); });
+    const reposition = () => { if (isOpen()) place(); };
+    addEventListener('scroll', reposition, { passive: true, capture: true });
+    addEventListener('resize', reposition);
     native.addEventListener('change', sync);
     sync();
     close(false);
   })();
 </script>
+<script type="module" src="glass/dist/islands.js"></script>
+
 </body>
 </html>
