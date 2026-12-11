@@ -163,6 +163,11 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 /* objets 3D et cartes flottants autour des téléphones */
 .par{position:absolute;z-index:5;will-change:transform}
 .par.back{z-index:-1;pointer-events:none}
+/* les objets flottants du héros se placent depuis le téléphone, pas depuis la colonne :
+   en une seule colonne la colonne est bien plus large que l'appareil, et ils partaient au loin */
+.hero .stage .par-bot{left:calc(50% + var(--pw) * .42)}
+.hero .stage .par-env{right:calc(50% + var(--pw) * .18)}
+.hero .stage .par-cmd{left:calc(50% - var(--pw) * .16)}
 .obj{width:var(--s,110px);height:auto;filter:drop-shadow(0 22px 26px rgba(4,20,90,.38))}
 
 /* ---------- héros ---------- */
@@ -437,6 +442,10 @@ html.motion .stage.rv.in{transform:none}
   .cta label{padding:8px 0 0;text-align:center}
   .os-pop{left:50%;transform:translateX(-50%);min-width:min(86vw,300px)}
   .hero .stage{--pw:min(268px,70vw)}
+  /* écran étroit : la colonne fait la largeur du téléphone, on revient aux pourcentages de la colonne */
+  .hero .stage .par-env{left:-3%;right:auto}
+  .hero .stage .par-cmd{left:auto;right:-4%}
+  .hero .stage .par-bot{left:auto;right:-2%}
   .show .stage{--pw:min(250px,66vw);padding:24px 0}
   .chip{padding:9px 13px;border-radius:13px;font-size:13.5px;gap:7px}
   .chip svg{width:17px;height:17px}
@@ -541,9 +550,9 @@ html.motion .stage.rv.in{transform:none}
             </figure>
           </div>
         </div>
-        <span class="par" data-speed="-.18" style="right:-2%;top:2%"><span class="pop" style="--pd:1.15s"><img class="obj bot-orbit" src="img/3d/bot.webp" alt="" width="349" height="360" style="--s:128px;--dur:7s;--r0:-6deg;--r1:5deg;--y1:-22px"></span></span>
-        <span class="par" data-speed="-.08" style="left:-3%;top:20%"><span class="pop" style="--pd:1s"><span class="chip f" style="--rot:-4deg;--dur:6s"><i class="live" aria-hidden="true"></i>En direct · <b data-ms>4</b> ms</span></span></span>
-        <span class="par" data-speed=".1" style="right:-4%;top:62%"><span class="pop" style="--pd:1.45s"><span class="chip f" style="--rot:3deg;--dur:7s;--dl:-1.5s">
+        <span class="par par-bot" data-speed="-.18" style="top:2%"><span class="pop" style="--pd:1.15s"><img class="obj bot-orbit" src="img/3d/bot.webp" alt="" width="349" height="360" style="--s:128px;--dur:7s;--r0:-6deg;--r1:5deg;--y1:-22px"></span></span>
+        <span class="par par-env" data-speed="-.08" style="top:20%"><span class="pop" style="--pd:1s"><span class="chip f" style="--rot:-4deg;--dur:6s"><i class="live" aria-hidden="true"></i>En direct · <b data-ms>4</b> ms</span></span></span>
+        <span class="par par-cmd" data-speed=".1" style="top:62%"><span class="pop" style="--pd:1.45s"><span class="chip f" style="--rot:3deg;--dur:7s;--dl:-1.5s">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 4 4-4 4M12 16h7"/></svg>Chaque commande affichée</span></span></span>
       </div>
     </div>
