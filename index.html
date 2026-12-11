@@ -25,7 +25,7 @@
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
    champ bleu continu, titres blancs très gras avec une pastille marine, cartes lavande flottantes.
@@ -38,6 +38,7 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Pixelify Sans","Oxanium",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -96,7 +97,8 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.005em;text-wrap:balance}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:.012em;line-height:1.1;text-transform:uppercase;text-wrap:balance;-webkit-text-stroke:.5px currentColor;text-shadow:0 0 .02em currentColor}
+@media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.35px currentColor}}
 .pill{position:relative;z-index:0;display:inline-block;white-space:nowrap;color:var(--white);padding:.04em .34em .1em;margin:0 .04em}
 .pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--navy);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);clip-path:inset(0 0 0 0 round 999px)}
@@ -435,7 +437,7 @@ html.motion .stage.rv.in{transform:none}
           </button>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.66, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -806,7 +808,7 @@ html.motion .stage.rv.in{transform:none}
     <span class="foot-links">
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
-      <span>Version 10.66</span>
+      <span>Version 10.177</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -815,9 +817,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.66/control-serveur-windows-macos-10.66.zip', name: 'Control-serveur-Windows-macOS-10.66.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.66/control-serveur-linux-10.66.zip', name: 'Control-serveur-Linux-10.66.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.66/Control-10.66.apk', name: 'Control-10.66.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-windows-macos-10.177.zip', name: 'Control-serveur-Windows-macOS-10.177.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-linux-10.177.zip', name: 'Control-serveur-Linux-10.177.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/Control-10.177.apk', name: 'Control-10.177.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
@@ -1082,6 +1084,17 @@ html.motion .stage.rv.in{transform:none}
     });
   }
 })();
+
+  // icônes : recentrer le glyphe dans son carré (chaque tracé a ses propres marges)
+  document.querySelectorAll('.ic svg').forEach((svg) => {
+    try {
+      const b = svg.getBBox();
+      if (!b.width || !b.height) return;
+      const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      svg.setAttribute('viewBox', `${(cx - 12).toFixed(2)} ${(cy - 12).toFixed(2)} 24 24`);
+    } catch (e) { /* ignore */ }
+  });
+
 </script>
 
 </body>
