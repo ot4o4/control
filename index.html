@@ -356,13 +356,10 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
   background:var(--white);color:var(--navy);text-decoration:none;
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
-.proj-logo{position:relative;isolation:isolate;flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
+.proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
   background:var(--white);box-shadow:inset 0 0 0 1px rgba(16,17,30,.09);overflow:hidden}
-.proj-glass{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit}
-.proj-glass-host{position:absolute;inset:0;border-radius:inherit}
-.proj-logo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
-.proj-logo.is-mark img{object-fit:contain;padding:6px}
-.proj-logo.is-app img{object-fit:contain;padding:7px;border-radius:11px}
+.proj-logo img{width:100%;height:100%;object-fit:cover}
+.proj-logo.is-mark img{object-fit:contain;padding:8px}
 .proj-logo.on-dark{background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .proj-logo.on-dark img{object-fit:contain;padding:10px}
 .proj-body{display:grid;gap:3px;min-width:0}
@@ -943,7 +940,7 @@ html.motion .stage.rv.in{transform:none}
       <ul class="proj-grid rv" style="--d:.14s">
         <li>
           <a class="proj-card" href="https://drc.sn/app" target="_blank" rel="noopener">
-            <span class="proj-logo is-mark"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/drc.webp" alt="" width="144" height="144" loading="lazy"></span>
+            <span class="proj-logo is-mark"><img src="img/projets/drc.webp" alt="" width="144" height="144" loading="lazy"></span>
             <span class="proj-body">
               <b>Darou Rahmane Chicken</b>
               <small>Poulet frais livré à Dakar : commande, paiement et suivi du livreur.</small>
@@ -953,7 +950,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://hermes11.vps.webdock.cloud/kya-app/" target="_blank" rel="noopener">
-            <span class="proj-logo is-mark"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/kya.webp" alt="" width="204" height="144" loading="lazy"></span>
+            <span class="proj-logo is-mark"><img src="img/projets/kya.webp" alt="" width="204" height="144" loading="lazy"></span>
             <span class="proj-body">
               <b>Kya Madd</b>
               <small>Les douceurs du terroir sénégalais, du madd aux guerté, livrées chez vous.</small>
@@ -963,7 +960,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://ot404.com" target="_blank" rel="noopener">
-            <span class="proj-logo on-dark"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
+            <span class="proj-logo on-dark"><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
             <span class="proj-body">
               <b>OT404 COMP.</b>
               <small>Microsoudure et réparation électronique à Dakar, l’atelier derrière Control.</small>
@@ -973,7 +970,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <div class="proj-card">
-            <span class="proj-logo is-app"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/setane.webp" alt="" width="144" height="144" loading="lazy"></span>
+            <span class="proj-logo"><img src="img/projets/setane.webp" alt="" width="144" height="144" loading="lazy"></span>
             <span class="proj-body">
               <b>SETANE</b>
               <small>La TV du monde en direct : Sénégal, Afrique et 143 pays.</small>
@@ -983,7 +980,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <div class="proj-card">
-            <span class="proj-logo is-app"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/otdiag.webp" alt="" width="128" height="128" loading="lazy"></span>
+            <span class="proj-logo"><img src="img/projets/otdiag.webp" alt="" width="128" height="128" loading="lazy"></span>
             <span class="proj-body">
               <b>OTdiag</b>
               <small>Diagnostic téléphone et ordinateur, sur Android et sur bureau.</small>
