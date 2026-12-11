@@ -20,12 +20,14 @@
 <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
+<meta charset="utf-8">
 <title>Control par OTlabs : vos agents IA et votre PC, pilotés depuis le téléphone</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="glass/dist/islands.css">
 <style>
 @font-face{font-family:"Departure Mono";src:url("fonts/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
@@ -39,14 +41,14 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Departure Mono","Oxanium",ui-monospace,monospace;
+  --display:"Pixelify Sans","Departure Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--blue)}
-body{margin:0;color:var(--white);font:400 17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+body{margin:0;color:var(--white);font:500 17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
   background:radial-gradient(900px 260px at 50% 0,rgba(84,165,231,.28),transparent 70%),linear-gradient(180deg,var(--blue) 0%,var(--blue) 72%,var(--blue-deep) 100%);
   background-color:var(--blue)}
 img,svg,video{display:block}
@@ -90,6 +92,21 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none}
 .brand-mark{width:27px;height:27px;flex:0 0 auto;border-radius:6px;transition:transform .6s var(--ease)}
 .brand:hover .brand-mark{transform:scale(1.08) rotate(-4deg)}
+/* Mot « Control » : la police pixel du site, tapée caractère par caractère puis curseur qui clignote.
+   Statique si les animations sont coupées (html sans .motion, ou prefers-reduced-motion). */
+.brand-word{display:inline-block;font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.06em;
+  text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;vertical-align:middle;
+  -webkit-text-stroke:.45px currentColor;paint-order:stroke fill;width:calc(7ch + 6 * .06em)}
+.brand-word::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:.12em;vertical-align:-.12em;
+  background:currentColor;opacity:0}
+html.motion .brand-word{width:0;animation:brand-type .95s steps(7,end) .35s forwards}
+html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) .35s infinite}
+@keyframes brand-type{to{width:calc(7ch + 6 * .06em)}}
+@keyframes brand-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  html.motion .brand-word{width:calc(7ch + 6 * .06em);animation:none}
+  html.motion .brand-word::after{opacity:0;animation:none}
+}
 .menu{display:flex;gap:4px}
 .menu a{position:relative;padding:9px 14px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;color:var(--white);opacity:.86;transition:background .2s,opacity .2s}
 .menu a:hover{opacity:1;background:rgba(255,255,255,.12)}
@@ -98,8 +115,9 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1.14;text-transform:uppercase;text-wrap:balance;font-synthesis:none}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.012em;font-kerning:normal;line-height:1.14;text-transform:uppercase;text-wrap:balance;font-synthesis:none;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}
 @media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.3px currentColor}}
+#s1 .pill{margin-left:-.3em}
 .pill{position:relative;z-index:0;display:inline-block;white-space:nowrap;color:var(--white);padding:.04em .34em .1em;margin:0 .04em}
 .pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--navy);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);clip-path:inset(0 0 0 0 round 999px)}
@@ -136,21 +154,26 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.02e
 
 /* objets 3D et cartes flottants autour des téléphones */
 .par{position:absolute;z-index:5;will-change:transform}
-.par.back{z-index:-1}
+.par.back{z-index:-1;pointer-events:none}
 .obj{width:var(--s,110px);height:auto;filter:drop-shadow(0 22px 26px rgba(4,20,90,.38))}
 
 /* ---------- héros ---------- */
 .hero{padding:clamp(40px,6vw,76px) 0 clamp(48px,6.8vw,84px);overflow:hidden}
 .hero-in{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(20px,4vw,56px)}
-.hero h1{font-size:clamp(46px,6.6vw,96px);line-height:1.02}
+.hero h1{font-size:clamp(44px,6.2vw,92px);line-height:1.03}
+.hero h1 .row{display:block;white-space:nowrap}
+@media (max-width:760px){.hero h1{font-size:clamp(30px,8.4vw,44px)}.hero h1 .row{white-space:normal}}
 .hero h1 .row{display:block}
 .hero .tools{margin:clamp(16px,2vw,24px) 0 0;font-size:clamp(20px,2.3vw,31px);line-height:1.25;text-wrap:balance}
 .hero-sub{margin:18px 0 0;max-width:560px;font-size:clamp(16px,1.5vw,18px);text-wrap:pretty}
-.cta{margin:30px 0 0;display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:6px;border-radius:999px;background:var(--white);
-  box-shadow:0 26px 50px -24px rgba(6,20,70,.7)}
-.cta label{padding-left:18px;color:#4a4f6a;font-size:14px;font-weight:600;white-space:nowrap}
-.cta select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310111e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;
-  padding:0 34px 0 6px;min-height:48px;color:var(--navy);font:700 16px var(--ui);cursor:pointer;border-radius:999px}
+.cta{margin:30px 0 0;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;padding:10px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 26px 50px -26px rgba(6,20,70,.75)}
+.glass-slot{display:inline-flex;align-items:center}
+.cta .glass-slot{display:block}
+.cta label{padding-left:8px;color:#eef4ff;font-size:14px;font-weight:600;white-space:nowrap}
+.cta select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;
+  padding:0 34px 0 6px;min-height:48px;color:#fff;font:700 16px var(--ui);cursor:pointer;border-radius:999px}
 .cta select:focus-visible{outline:3px solid var(--blue);outline-offset:0}
 .cta-state{min-height:1.5em;margin:12px 0 0;font-size:14.5px;font-weight:600}
 .cta-note{margin:2px 0 0;font-size:14.5px}
@@ -190,6 +213,21 @@ h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.02e
 .more{padding:clamp(90px,11vw,150px) 0 0;text-align:center}
 .more h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06}
 .more .light{margin:14px auto 0;max-width:640px;font-size:clamp(18px,1.9vw,22px)}
+/* ---------- bio OTlabs ---------- */
+.bio{padding:clamp(56px,8vw,110px) 0}
+.bio-grid{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(26px,4vw,64px);align-items:center}
+.bio-fig{position:relative;margin:0;border-radius:24px;overflow:hidden;background:var(--navy);box-shadow:0 34px 64px -34px rgba(6,20,70,.75)}
+.bio-fig img{width:100%;height:auto;display:block}
+.bio-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mist);background:linear-gradient(0deg,rgba(16,17,30,.9),rgba(16,17,30,0))}
+.bio-kicker{margin:0 0 8px;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-hi)}
+.bio-copy h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06}
+.bio-lede{margin:16px 0 0;font-size:clamp(18px,1.9vw,22px);font-weight:500;line-height:1.38;max-width:32ch}
+.bio-text{margin:14px 0 0;max-width:52ch;color:var(--mist);font-size:16.5px}
+.bio-sign{margin:20px 0 0;font-family:var(--display);font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.bio-sign span{display:block;margin-top:6px;font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--mist);opacity:.8}
+.bio-tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.bio-tags li{display:inline-flex;align-items:center;min-height:34px;padding:0 15px;border-radius:999px;background:rgba(16,17,30,.55);font-size:14px;font-weight:600;color:var(--white)}
+@media (max-width:760px){.bio-grid{grid-template-columns:1fr}.bio-fig{max-width:330px}}
 .marquee{margin-top:36px;display:grid;gap:12px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0}
 .track li{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 15px;border-radius:999px;background:var(--navy);font-weight:600;font-size:16px;letter-spacing:0;white-space:nowrap}
@@ -304,17 +342,15 @@ html.motion .pop{animation:popIn .7s cubic-bezier(.3,1.5,.5,1) backwards var(--p
 html.motion .bob{animation:bob 7s ease-in-out infinite}
 html.motion .obj{animation:drift var(--dur,8s) ease-in-out infinite var(--dl,0s)}
 /* le bot quitte son coin et tourne autour du téléphone, l'air curieux */
-html.motion .obj.bot-orbit{animation:botOrbit 26s cubic-bezier(.45,.05,.55,.95) infinite}
+html.motion .obj.bot-orbit{animation:botOrbit 22s cubic-bezier(.45,.05,.55,.95) infinite}
 @keyframes botOrbit{
   0%,100%{transform:translate3d(0,0,0) rotate(-7deg) scale(1)}
-  10%{transform:translate3d(calc(var(--pw,300px)*-.14),calc(var(--pw,300px)*-.03),0) rotate(-4deg) scale(1)}
-  24%{transform:translate3d(calc(var(--pw,300px)*-.36),0,0) rotate(2deg) scale(1.01)}
-  36%{transform:translate3d(calc(var(--pw,300px)*-.56),calc(var(--pw,300px)*.06),0) rotate(7deg) scale(1.03)}
-  46%{transform:translate3d(calc(var(--pw,300px)*-.66),calc(var(--pw,300px)*.08),0) rotate(10deg) scale(1.05)}
-  54%{transform:translate3d(calc(var(--pw,300px)*-.68),calc(var(--pw,300px)*.10),0) rotate(11deg) scale(1.05)}
-  62%{transform:translate3d(calc(var(--pw,300px)*-.60),calc(var(--pw,300px)*.15),0) rotate(7deg) scale(1.02)}
-  74%{transform:translate3d(calc(var(--pw,300px)*-.40),calc(var(--pw,300px)*.13),0) rotate(1deg) scale(1.01)}
-  86%{transform:translate3d(calc(var(--pw,300px)*-.16),calc(var(--pw,300px)*.10),0) rotate(-4deg) scale(1)}
+  14%{transform:translate3d(calc(var(--pw,300px)*-.07),calc(var(--pw,300px)*-.02),0) rotate(-5deg) scale(1)}
+  30%{transform:translate3d(calc(var(--pw,300px)*-.17),calc(var(--pw,300px)*.02),0) rotate(0deg) scale(1.02)}
+  46%{transform:translate3d(calc(var(--pw,300px)*-.25),calc(var(--pw,300px)*.05),0) rotate(5deg) scale(1.04)}
+  58%{transform:translate3d(calc(var(--pw,300px)*-.29),calc(var(--pw,300px)*.04),0) rotate(7deg) scale(1.04)}
+  72%{transform:translate3d(calc(var(--pw,300px)*-.23),calc(var(--pw,300px)*-.01),0) rotate(3deg) scale(1.02)}
+  86%{transform:translate3d(calc(var(--pw,300px)*-.10),calc(var(--pw,300px)*-.04),0) rotate(-2deg) scale(1)}
 }
 html.motion .chip.f{animation:chipFloat var(--dur,6s) ease-in-out infinite var(--dl,0s)}
 html.motion .live::after{animation:ping 1.8s ease-out infinite}
@@ -362,7 +398,7 @@ html.motion .stage.rv.in{transform:none}
   .cta{flex-direction:column;align-items:stretch;width:100%;border-radius:28px;padding:8px;gap:4px}
   .cta label{padding:8px 0 0;text-align:center}
   .cta select{text-align:center;text-align-last:center;padding:0 34px}
-  .cta .btn{width:100%}
+  .cta .glass-slot{width:100%}
   .hero .stage{--pw:min(268px,70vw)}
   .show .stage{--pw:min(250px,66vw);padding:24px 0}
   .chip{padding:9px 13px;border-radius:13px;font-size:13.5px;gap:7px}
@@ -390,7 +426,7 @@ html.motion .stage.rv.in{transform:none}
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <a class="brand" href="#contenu" aria-label="Control par OTlabs, retour en haut">
       <img class="brand-mark" src="img/logo.webp" alt="" width="96" height="96">
-      <span>Control</span>
+      <span class="brand-word">Control</span>
     </a>
     <nav class="menu" aria-label="Sections de la page">
       <a href="#features">Fonctionnalités</a>
@@ -398,7 +434,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="#installation">Installation</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn-white" href="#installation">Télécharger</a>
+    <div class="glass-slot" id="glass-top"><a class="btn btn-white" href="#installation">Télécharger</a></div>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
 </header>
@@ -432,10 +468,7 @@ html.motion .stage.rv.in{transform:none}
             <option value="linux">Linux (Omarchy, Arch)</option>
             <option value="android">Android 7 et plus</option>
           </select>
-          <button class="btn btn-navy" id="hero-dl" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
-            Télécharger
-          </button>
+          <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
         <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
@@ -483,7 +516,7 @@ html.motion .stage.rv.in{transform:none}
         </div>
         <span class="par" data-speed="-.16" style="right:2%;top:4%"><img class="obj" src="img/3d/remote.webp" alt="" width="360" height="360" loading="lazy" style="--s:118px;--dur:8s;--r0:8deg;--r1:-2deg"></span>
         <span class="par" data-speed=".12" style="left:0;top:48%"><img class="obj" src="img/3d/monitor.webp" alt="" width="360" height="360" loading="lazy" style="--s:104px;--dur:9s;--dl:-3s;--r0:-8deg;--r1:2deg"></span>
-        <span class="par back" data-speed="-.06" style="right:6%;bottom:8%"><img class="obj" src="img/3d/speaker.webp" alt="" width="359" height="360" loading="lazy" style="--s:84px;--dur:7s;--dl:-1s;--r0:6deg;--r1:12deg"></span>
+        <span class="par back" data-speed="-.06" style="right:-4%;bottom:-6%"><img class="obj" src="img/3d/speaker.webp" alt="" width="359" height="360" loading="lazy" style="--s:84px;--dur:7s;--dl:-1s;--r0:6deg;--r1:12deg"></span>
       </div>
       <div>
         <h2 id="s1" class="rv sweep">Contrôlez tout, <span class="pill">partout</span></h2>
@@ -752,6 +785,25 @@ html.motion .stage.rv.in{transform:none}
   </section>
 
   <!-- ===== FAQ ===== -->
+  <section class="bio field live-sec" id="bio" aria-labelledby="bio-h">
+    <div class="wrap bio-grid">
+      <figure class="bio-fig rv">
+        <img src="img/otlabs-portrait.webp" alt="OTlabs à son établi, portrait dessiné comme un plan technique" width="876" height="1168" loading="lazy" decoding="async">
+        <figcaption>OTlabs · atelier d’électronique et de logiciel</figcaption>
+      </figure>
+      <div class="bio-copy">
+        <p class="bio-kicker rv">Fondateur · OTlabs</p>
+        <h2 id="bio-h" class="rv">Derrière Control</h2>
+        <p class="bio-lede rv">Technicien en électronique, praticien de la microsoudure, designer et développeur : la même exigence, du composant au pixel.</p>
+        <p class="bio-text rv">Control est né dans l’atelier, entre deux cartes à réparer. Je l’ai écrit pour piloter mes agents IA depuis le téléphone, avec une règle tenue du premier au dernier écran : chaque commande reste visible, et rien ne quitte vos appareils.</p>
+        <p class="bio-sign rv">OTlabs<span>Électronique · microsoudure · design · logiciel</span></p>
+        <ul class="bio-tags rv">
+          <li>Microsoudure</li><li>Électronique</li><li>Design</li><li>Développement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="faq" id="faq" aria-labelledby="fq">
     <div class="wrap faq-in">
       <h2 id="fq" class="rv">Ce qu’on nous demande avant d’essayer</h2>
@@ -1097,6 +1149,7 @@ html.motion .stage.rv.in{transform:none}
   });
 
 </script>
+<script type="module" src="glass/dist/islands.js"></script>
 
 </body>
 </html>
