@@ -197,9 +197,9 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .os-trigger[aria-expanded="true"] .os-chev{transform:rotate(180deg)}
 /* panneau de la liste : la couche de verre (React, #os-glass) dessine le fond, la liste se pose dessus */
 .os-pop{position:absolute;z-index:60;top:calc(100% + 12px);left:0;min-width:265px;border-radius:20px;
-  background:var(--navy-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -26px rgba(4,16,60,.85)}
+  background:var(--navy);box-shadow:0 30px 60px -26px rgba(4,16,60,.85)}
 .os-glass{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit}
-.os-glass-host{position:absolute;inset:0;border-radius:inherit}
+.os-glass-host{position:absolute;inset:0;border-radius:inherit;background:var(--navy)}
 .os-menu{position:relative;z-index:1;margin:0;padding:7px;list-style:none;background:transparent;
   animation:osIn .18s var(--ease)}
 @keyframes osIn{from{opacity:0;transform:translateY(-6px)}}
