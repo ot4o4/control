@@ -41,7 +41,7 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Pixelify Sans","Departure Mono",ui-monospace,monospace;
+  --display:"Departure Mono","Pixelify Sans",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -115,9 +115,10 @@ html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.012em;font-kerning:normal;line-height:1.14;text-transform:uppercase;text-wrap:balance;font-synthesis:none;-webkit-text-stroke:.7px currentColor;paint-order:stroke fill}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.012em;font-kerning:normal;line-height:1.14;text-transform:uppercase;text-wrap:balance;font-synthesis:none;-webkit-text-stroke:.5px currentColor;paint-order:stroke fill}
 @media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.3px currentColor}}
 #s1 .pill{margin-left:-.3em}
+a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .pill{position:relative;z-index:0;display:inline-block;white-space:nowrap;color:var(--white);padding:.04em .34em .1em;margin:0 .04em}
 .pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--navy);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);clip-path:inset(0 0 0 0 round 999px)}
