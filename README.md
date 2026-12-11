@@ -15,7 +15,7 @@
   <img alt="Téléphone" src="https://img.shields.io/badge/t%C3%A9l%C3%A9phone-Android%20%C2%B7%20iPhone%20%C2%B7%20iPad-8b5cf6">
   <img alt="Prix" src="https://img.shields.io/badge/prix-gratuit-2ea043">
   <img alt="Compte" src="https://img.shields.io/badge/compte-aucun-2ea043">
-  <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-AGPL--3.0-blue"></a>
+  <a href="LICENSE"><img alt="Licence" src="https://img.shields.io/badge/licence-propri%C3%A9taire-lightgrey"></a>
   <a href="https://github.com/ot4o4/control/stargazers"><img alt="Étoiles" src="https://img.shields.io/github/stars/ot4o4/control?style=social"></a>
 </p>
 
@@ -276,7 +276,7 @@ Bugs, idées et Pull Requests sont les bienvenus : lisez [CONTRIBUTING.md](CONTR
 
 ## Licence
 
-Control est un logiciel libre sous licence [GNU AGPL v3](LICENSE). Pour un usage commercial sans les obligations de l'AGPL, voir [COMMERCIAL.md](COMMERCIAL.md).
+Logiciel **propriétaire** : © 2026 Pape Ounthe Thiam (OTlabs), tous droits réservés — voir [LICENSE](LICENSE). Le code ne peut être copié, cloné, modifié ni redistribué sans autorisation écrite. Les versions publiées jusqu'à la 10.177 incluse restent sous [GNU AGPL v3](LICENSE-AGPL-3.0.txt). Autorisations : [COMMERCIAL.md](COMMERCIAL.md).
 
 ---
 
