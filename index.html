@@ -255,7 +255,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .more .light{margin:14px auto 0;max-width:640px;font-size:clamp(18px,1.9vw,22px)}
 /* localisation du PC : carte animée + argumentaire */
 .loc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;max-width:880px;margin:clamp(28px,3.6vw,44px) auto 0;
-  border-radius:26px;overflow:hidden;text-align:left;background:var(--white);color:var(--navy);
+  border-radius:26px;overflow:hidden;text-align:left;background:var(--navy);color:var(--white);
   box-shadow:0 30px 60px -34px rgba(4,18,70,.85)}
 .loc-map{position:relative;min-height:260px;overflow:hidden;background:var(--navy)}
 .loc-map img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);animation:locDrift 26s ease-in-out infinite alternate}
@@ -279,16 +279,18 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
   background:rgba(16,17,30,.9);border:2px solid rgba(226,205,251,.8);box-shadow:0 0 0 3px rgba(16,17,30,.35)}
 .loc-coords{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:9px;background:rgba(16,17,30,.62);
   color:#cfd6ff;font:600 11.5px ui-monospace,monospace;border:1px solid rgba(255,255,255,.12)}
-.loc-copy{padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.loc-kicker{display:inline-block;font-family:var(--display);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
-  padding:4px 10px;border-radius:999px;background:rgba(205,171,245,.3);color:#4b2f86}
-.loc-copy h3{margin:12px 0 0;font-size:clamp(24px,2.3vw,31px);line-height:1.08}
-.loc-copy p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#3b4060}
+.loc-copy{padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid rgba(255,255,255,.09)}
+.loc-kicker{display:inline-block;align-self:flex-start;font-family:var(--display);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:rgba(205,171,245,.16);color:#e2cdfb;border:1px solid rgba(205,171,245,.28)}
+.loc-copy h3{margin:12px 0 0;font-size:clamp(21px,2vw,27px);line-height:1.12;letter-spacing:.01em;font-weight:400;
+  font-family:"Departure Mono",var(--display);-webkit-text-stroke:0}
+.loc-copy p{margin:10px 0 0;font-size:15px;line-height:1.5;color:rgba(227,237,255,.74)}
 .loc-steps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
-.loc-steps li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4;color:#2b2f47}
-.loc-steps svg{flex:0 0 auto;width:16px;height:16px;margin-top:2px;color:#5b3fa0}
-.loc-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 18px;border-radius:999px;
-  background:var(--navy);color:var(--white);font-weight:700;font-size:14.5px}
+.loc-steps li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4;color:rgba(236,240,255,.9)}
+.loc-steps svg{flex:0 0 auto;width:16px;height:16px;margin-top:2px;color:#cdabf5}
+.loc-cta{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:18px;padding:11px 18px;border-radius:999px;
+  background:var(--white);color:var(--navy);font-weight:700;font-size:14.5px}
 .loc-cta svg{width:16px;height:16px}
 @media (max-width:760px){.loc{grid-template-columns:1fr}.loc-map{min-height:190px}}
 @media (prefers-reduced-motion:reduce){
