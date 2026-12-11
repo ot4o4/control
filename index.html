@@ -25,8 +25,9 @@
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap">
 <style>
+@font-face{font-family:"Departure Mono";src:url("fonts/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
    champ bleu continu, titres blancs très gras avec une pastille marine, cartes lavande flottantes.
    Les téléphones montrent la VRAIE interface : films de l'appli (assets/) tournés avec un PC simulé (media/).
@@ -38,7 +39,7 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Pixelify Sans","Oxanium",ui-monospace,monospace;
+  --display:"Departure Mono","Oxanium",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -97,8 +98,8 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:.012em;line-height:1.1;text-transform:uppercase;text-wrap:balance;-webkit-text-stroke:.5px currentColor;text-shadow:0 0 .02em currentColor}
-@media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.35px currentColor}}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1.14;text-transform:uppercase;text-wrap:balance;font-synthesis:none}
+@media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.3px currentColor}}
 .pill{position:relative;z-index:0;display:inline-block;white-space:nowrap;color:var(--white);padding:.04em .34em .1em;margin:0 .04em}
 .pill::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--navy);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);clip-path:inset(0 0 0 0 round 999px)}
