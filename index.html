@@ -190,9 +190,13 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .os-trigger:focus-visible{outline:3px solid var(--blue);outline-offset:0}
 .os-chev{width:17px;height:17px;flex:0 0 auto;transition:transform .2s var(--ease)}
 .os-trigger[aria-expanded="true"] .os-chev{transform:rotate(180deg)}
-.os-menu{position:absolute;z-index:60;top:calc(100% + 12px);left:0;min-width:265px;margin:0;padding:7px;list-style:none;
-  border-radius:20px;background:var(--navy-2);border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 30px 60px -26px rgba(4,16,60,.85);animation:osIn .18s var(--ease)}
+/* panneau de la liste : la couche de verre (React, #os-glass) dessine le fond, la liste se pose dessus */
+.os-pop{position:absolute;z-index:60;top:calc(100% + 12px);left:0;min-width:265px;border-radius:20px;
+  background:var(--navy-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -26px rgba(4,16,60,.85)}
+.os-glass{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit}
+.os-glass-host{position:absolute;inset:0;border-radius:inherit}
+.os-menu{position:relative;z-index:1;margin:0;padding:7px;list-style:none;background:transparent;
+  animation:osIn .18s var(--ease)}
 @keyframes osIn{from{opacity:0;transform:translateY(-6px)}}
 .os-menu li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:13px;
   color:#dfe4f4;font:600 15px var(--ui);cursor:pointer}
@@ -201,7 +205,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .os-menu li[aria-selected="true"]{color:#fff;background:rgba(205,171,245,.2)}
 .os-menu li[aria-selected="true"]::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lilac-hi);box-shadow:0 0 0 4px rgba(205,171,245,.18)}
 /* la liste sort du rognage de la section : position fixe, coordonnées calculées à l'ouverture */
-.os-menu.os-float{position:fixed;right:auto;bottom:auto;margin:0;transform:none}
+.os-pop.os-float{position:fixed;right:auto;bottom:auto;margin:0;transform:none}
 .cta-state{min-height:1.5em;margin:12px 0 0;font-size:14.5px;font-weight:600}
 .cta-note{margin:2px 0 0;font-size:14.5px}
 .state.ok,.cta-state.ok{color:var(--white)}
@@ -431,7 +435,7 @@ html.motion .stage.rv.in{transform:none}
   .wrap{width:calc(100% - 32px)}
   .cta{flex-direction:column;align-items:stretch;width:100%;border-radius:28px;padding:8px;gap:4px}
   .cta label{padding:8px 0 0;text-align:center}
-  .os-menu{left:50%;transform:translateX(-50%);min-width:min(86vw,300px)}
+  .os-pop{left:50%;transform:translateX(-50%);min-width:min(86vw,300px)}
   .hero .stage{--pw:min(268px,70vw)}
   .show .stage{--pw:min(250px,66vw);padding:24px 0}
   .chip{padding:9px 13px;border-radius:13px;font-size:13.5px;gap:7px}
@@ -501,12 +505,15 @@ html.motion .stage.rv.in{transform:none}
               <span id="os-label">Windows 10 et 11</span>
               <svg class="os-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <ul class="os-menu" id="os-menu" role="listbox" aria-label="Votre appareil" hidden>
-              <li role="option" data-value="win" aria-selected="true">Windows 10 et 11</li>
-              <li role="option" data-value="mac" aria-selected="false">macOS 12 et plus</li>
-              <li role="option" data-value="linux" aria-selected="false">Linux (Omarchy, Arch)</li>
-              <li role="option" data-value="android" aria-selected="false">Android 7 et plus</li>
-            </ul>
+            <div class="os-pop" id="os-pop" hidden data-glass-skip>
+              <div class="os-glass" id="os-glass" aria-hidden="true"></div>
+              <ul class="os-menu" id="os-menu" role="listbox" aria-label="Votre appareil">
+                <li role="option" data-value="win" aria-selected="true">Windows 10 et 11</li>
+                <li role="option" data-value="mac" aria-selected="false">macOS 12 et plus</li>
+                <li role="option" data-value="linux" aria-selected="false">Linux (Omarchy, Arch)</li>
+                <li role="option" data-value="android" aria-selected="false">Android 7 et plus</li>
+              </ul>
+            </div>
             <select id="hero-os" name="os" class="os-native" tabindex="-1" aria-hidden="true">
               <option value="win">Windows 10 et 11</option>
               <option value="mac">macOS 12 et plus</option>
@@ -1199,9 +1206,10 @@ html.motion .stage.rv.in{transform:none}
     if (!picker || !native) return;
     const trigger = document.getElementById('os-trigger');
     const menu = document.getElementById('os-menu');
+    const pop = document.getElementById('os-pop') || menu;
     const label = document.getElementById('os-label');
     const opts = [...menu.querySelectorAll('[role="option"]')];
-    const isOpen = () => !menu.hidden;
+    const isOpen = () => !pop.hidden;
     const sync = () => {
       const cur = opts.find((o) => o.dataset.value === native.value) || opts[0];
       if (!cur) return;
@@ -1210,11 +1218,11 @@ html.motion .stage.rv.in{transform:none}
     };
     const place = () => {
       if (!isOpen()) return;
-      menu.classList.add('os-float');
+      pop.classList.add('os-float');
       const prev = menu.style.animation;
       menu.style.animation = 'none';                 // mesurer la liste, pas son entrée animée
       const t = trigger.getBoundingClientRect();
-      const box = menu.getBoundingClientRect();
+      const box = pop.getBoundingClientRect();
       // le viewport réel : innerHeight/innerWidth, bornés par le client du document
       const vw = Math.min(innerWidth, document.documentElement.clientWidth || innerWidth);
       const vh = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight);
@@ -1227,19 +1235,19 @@ html.motion .stage.rv.in{transform:none}
       let left = t.left;
       if (left + box.width > vw - pad) left = vw - pad - box.width;
       if (left < pad) left = pad;
-      menu.style.left = Math.round(left) + 'px';
-      menu.style.top = Math.round(Math.max(pad, top)) + 'px';
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(Math.max(pad, top)) + 'px';
       menu.style.animation = prev;
     };
     const open = () => {
-      menu.hidden = false;
+      pop.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
       place();
       const cur = opts.find((o) => o.getAttribute('aria-selected') === 'true') || opts[0];
       if (cur) cur.focus();
     };
     const close = (focus) => {
-      menu.hidden = true;
+      pop.hidden = true;
       trigger.setAttribute('aria-expanded', 'false');
       if (focus) trigger.focus();
     };
