@@ -26,8 +26,7 @@
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="glass/dist/islands.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&display=swap">
 <style>
 @font-face{font-family:"Departure Mono";src:url("fonts/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Page de téléchargement de Control, habillée comme les visuels de campagne :
@@ -41,7 +40,7 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Departure Mono","Pixelify Sans",ui-monospace,monospace;
+  --display:"Oxanium","Plus Jakarta Sans",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -94,7 +93,7 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .brand:hover .brand-mark{transform:scale(1.08) rotate(-4deg)}
 /* Mot « Control » : la police pixel du site, tapée caractère par caractère puis curseur qui clignote.
    Statique si les animations sont coupées (html sans .motion, ou prefers-reduced-motion). */
-.brand-word{display:inline-block;font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.06em;
+.brand-word{display:inline-block;font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;font-size:20px;letter-spacing:.06em;
   text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;vertical-align:middle;
   -webkit-text-stroke:.45px currentColor;paint-order:stroke fill;width:calc(7ch + 6 * .06em)}
 .brand-word::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:.12em;vertical-align:-.12em;
@@ -115,7 +114,7 @@ html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
 /* ---------- titres ---------- */
-h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.012em;font-kerning:normal;line-height:1.14;text-transform:uppercase;text-wrap:balance;font-synthesis:none;-webkit-text-stroke:.5px currentColor;paint-order:stroke fill}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:800;letter-spacing:-.008em;line-height:1.05;text-wrap:balance}
 @media (max-width:640px){h1,h2,h3{-webkit-text-stroke:.3px currentColor}}
 #s1 .pill{margin-left:-.3em}
 a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
@@ -167,16 +166,28 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .hero h1 .row{display:block}
 .hero .tools{margin:clamp(16px,2vw,24px) 0 0;font-size:clamp(20px,2.3vw,31px);line-height:1.25;text-wrap:balance}
 .hero-sub{margin:18px 0 0;max-width:560px;font-size:clamp(16px,1.5vw,18px);text-wrap:pretty}
-.cta{margin:30px 0 0;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;padding:10px;border-radius:999px;
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);
-  box-shadow:0 26px 50px -26px rgba(6,20,70,.75)}
-.glass-slot{display:inline-flex;align-items:center}
-.glass-slot a{text-decoration:none}
-.cta .glass-slot{display:block}
-.cta label{padding-left:8px;color:#eef4ff;font-size:14px;font-weight:600;white-space:nowrap}
-.cta select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;
-  padding:0 34px 0 6px;min-height:48px;color:#fff;font:700 16px var(--ui);cursor:pointer;border-radius:999px}
-.cta select:focus-visible{outline:3px solid var(--blue);outline-offset:0}
+.cta{margin:30px 0 0;display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:6px;border-radius:999px;background:var(--white);
+  box-shadow:0 26px 50px -24px rgba(6,20,70,.7)}
+.cta label{padding-left:18px;color:#4a4f6a;font-size:14px;font-weight:600;white-space:nowrap}
+/* sélecteur d'appareil : bouton + liste, plus la liste native du système */
+.os-picker{position:relative;display:inline-flex;align-items:center}
+.os-native{position:absolute;width:1px;height:1px;padding:0;margin:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.os-trigger{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:0;border-radius:999px;
+  background:transparent;color:var(--navy);font:700 16px var(--ui);cursor:pointer;white-space:nowrap;transition:background .16s}
+.os-trigger:hover{background:rgba(16,17,30,.055)}
+.os-trigger:focus-visible{outline:3px solid var(--blue);outline-offset:0}
+.os-chev{width:17px;height:17px;flex:0 0 auto;transition:transform .2s var(--ease)}
+.os-trigger[aria-expanded="true"] .os-chev{transform:rotate(180deg)}
+.os-menu{position:absolute;z-index:60;top:calc(100% + 12px);left:0;min-width:265px;margin:0;padding:7px;list-style:none;
+  border-radius:20px;background:var(--navy);border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 30px 60px -26px rgba(4,16,60,.85);animation:osIn .18s var(--ease)}
+@keyframes osIn{from{opacity:0;transform:translateY(-6px)}}
+.os-menu li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:13px;
+  color:#dfe4f4;font:600 15px var(--ui);cursor:pointer}
+.os-menu li:hover{background:rgba(205,171,245,.14);color:#fff}
+.os-menu li:focus-visible{outline:2px solid var(--lilac-hi);outline-offset:-2px;background:rgba(205,171,245,.14)}
+.os-menu li[aria-selected="true"]{color:#fff;background:rgba(205,171,245,.2)}
+.os-menu li[aria-selected="true"]::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lilac-hi);box-shadow:0 0 0 4px rgba(205,171,245,.18)}
 .cta-state{min-height:1.5em;margin:12px 0 0;font-size:14.5px;font-weight:600}
 .cta-note{margin:2px 0 0;font-size:14.5px}
 .state.ok,.cta-state.ok{color:var(--white)}
@@ -406,7 +417,7 @@ html.motion .stage.rv.in{transform:none}
   .wrap{width:calc(100% - 32px)}
   .cta{flex-direction:column;align-items:stretch;width:100%;border-radius:28px;padding:8px;gap:4px}
   .cta label{padding:8px 0 0;text-align:center}
-  .cta select{text-align:center;text-align-last:center;padding:0 34px}
+  .os-menu{left:50%;transform:translateX(-50%);min-width:min(86vw,300px)}
   .hero .stage{--pw:min(268px,70vw)}
   .show .stage{--pw:min(250px,66vw);padding:24px 0}
   .chip{padding:9px 13px;border-radius:13px;font-size:13.5px;gap:7px}
@@ -442,7 +453,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="#installation">Installation</a>
       <a href="#faq">Questions</a>
     </nav>
-    <div class="glass-slot" id="glass-top"><a class="btn btn-white" href="#installation">Télécharger</a>
+    <a class="btn btn-white" href="#installation">Télécharger</a>
     </div>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
@@ -471,13 +482,28 @@ html.motion .stage.rv.in{transform:none}
 
         <form class="cta" id="hero-form" novalidate>
           <label for="hero-os">Votre appareil</label>
-          <select id="hero-os" name="os">
-            <option value="win">Windows 10 et 11</option>
-            <option value="mac">macOS 12 et plus</option>
-            <option value="linux">Linux (Omarchy, Arch)</option>
-            <option value="android">Android 7 et plus</option>
-          </select>
-          <div class="glass-slot cta-slot" id="hero-dl"></div>
+          <div class="os-picker" id="os-picker">
+            <button type="button" class="os-trigger" id="os-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span id="os-label">Windows 10 et 11</span>
+              <svg class="os-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="os-menu" id="os-menu" role="listbox" aria-label="Votre appareil" hidden>
+              <li role="option" data-value="win" aria-selected="true">Windows 10 et 11</li>
+              <li role="option" data-value="mac" aria-selected="false">macOS 12 et plus</li>
+              <li role="option" data-value="linux" aria-selected="false">Linux (Omarchy, Arch)</li>
+              <li role="option" data-value="android" aria-selected="false">Android 7 et plus</li>
+            </ul>
+            <select id="hero-os" name="os" class="os-native" tabindex="-1" aria-hidden="true">
+              <option value="win">Windows 10 et 11</option>
+              <option value="mac">macOS 12 et plus</option>
+              <option value="linux">Linux (Omarchy, Arch)</option>
+              <option value="android">Android 7 et plus</option>
+            </select>
+          </div>
+          <button class="btn btn-navy" id="hero-dl" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+            Télécharger
+          </button>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
         <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
@@ -806,9 +832,6 @@ html.motion .stage.rv.in{transform:none}
         <p class="bio-lede rv">Technicien en électronique, praticien de la microsoudure, designer et développeur : la même exigence, du composant au pixel.</p>
         <p class="bio-text rv">Control est né dans l’atelier, entre deux cartes à réparer. Je l’ai écrit pour piloter mes agents IA depuis le téléphone, avec une règle tenue du premier au dernier écran : chaque commande reste visible, et rien ne quitte vos appareils.</p>
         <p class="bio-sign rv">OTlabs<span>Électronique · microsoudure · design · logiciel</span></p>
-        <ul class="bio-tags rv">
-          <li>Microsoudure</li><li>Électronique</li><li>Design</li><li>Développement</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -1157,8 +1180,60 @@ html.motion .stage.rv.in{transform:none}
     } catch (e) { /* ignore */ }
   });
 
-</script>
-<script type="module" src="glass/dist/islands.js"></script>
 
+  // sélecteur d'appareil maison : bouton + liste, le <select> natif reste dans le formulaire (masqué)
+  (() => {
+    const picker = document.getElementById('os-picker');
+    const native = document.getElementById('hero-os');
+    if (!picker || !native) return;
+    const trigger = document.getElementById('os-trigger');
+    const menu = document.getElementById('os-menu');
+    const label = document.getElementById('os-label');
+    const opts = [...menu.querySelectorAll('[role="option"]')];
+    const isOpen = () => !menu.hidden;
+    const sync = () => {
+      const cur = opts.find((o) => o.dataset.value === native.value) || opts[0];
+      if (!cur) return;
+      label.textContent = cur.textContent.trim();
+      opts.forEach((o) => o.setAttribute('aria-selected', String(o === cur)));
+    };
+    const open = () => {
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      const cur = opts.find((o) => o.getAttribute('aria-selected') === 'true') || opts[0];
+      if (cur) cur.focus();
+    };
+    const close = (focus) => {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (focus) trigger.focus();
+    };
+    const pick = (o) => {
+      native.value = o.dataset.value;
+      sync();
+      close(true);
+      native.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    trigger.addEventListener('click', (e) => { e.stopPropagation(); isOpen() ? close(false) : open(); });
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+    opts.forEach((o, i) => {
+      o.tabIndex = -1;
+      o.addEventListener('click', () => pick(o));
+      o.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(o); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      });
+    });
+    document.addEventListener('click', (e) => { if (isOpen() && !picker.contains(e.target)) close(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) close(true); });
+    native.addEventListener('change', sync);
+    sync();
+    close(false);
+  })();
+</script>
 </body>
 </html>
