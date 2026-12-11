@@ -360,9 +360,11 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
   background:var(--white);color:var(--navy);text-decoration:none;
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
-.proj-logo{position:relative;flex:0 0 auto;display:grid;place-items:center;width:88px;height:88px;padding:15px 6px 5px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath transform='translate(2 2)' d='M 8 0 H 38 A 6 6 0 0 1 44 6 V 13 H 80 A 8 8 0 0 1 88 21 V 80 A 8 8 0 0 1 80 88 H 8 A 8 8 0 0 1 0 80 V 8 A 8 8 0 0 1 8 0 Z' fill='none' stroke='%2310111e' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.proj-logo img{max-width:56px;max-height:42px;width:auto;height:auto;object-fit:contain}
+.proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
+  background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden}
+.proj-logo img{width:100%;height:100%;object-fit:cover}
+.proj-logo.is-mark img{object-fit:contain;padding:8px}
+.proj-logo.is-light img{filter:brightness(0) invert(1)}
 .proj-body{display:grid;gap:3px;min-width:0}
 .proj-body b{font-size:17px;line-height:1.25}
 .proj-body small{font-size:14.5px;line-height:1.4;color:#3b4060}
@@ -941,7 +943,7 @@ html.motion .stage.rv.in{transform:none}
       <ul class="proj-grid rv" style="--d:.14s">
         <li>
           <a class="proj-card" href="https://drc.sn/app" target="_blank" rel="noopener">
-            <span class="proj-logo"><img src="img/projets/drc.webp" alt="" width="288" height="148" loading="lazy"></span>
+            <span class="proj-logo is-mark is-light"><img src="img/projets/drc.webp" alt="" width="288" height="148" loading="lazy"></span>
             <span class="proj-body">
               <b>Darou Rahmane Chicken</b>
               <small>Poulet frais livré à Dakar : commande, paiement et suivi du livreur.</small>
@@ -951,7 +953,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://hermes11.vps.webdock.cloud/kya-app/" target="_blank" rel="noopener">
-            <span class="proj-logo"><img src="img/projets/kya.webp" alt="" width="288" height="289" loading="lazy"></span>
+            <span class="proj-logo is-mark"><img src="img/projets/kya.webp" alt="" width="288" height="289" loading="lazy"></span>
             <span class="proj-body">
               <b>Kya Madd</b>
               <small>Les douceurs du terroir sénégalais, du madd aux guerté, livrées chez vous.</small>
@@ -961,7 +963,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://ot404.com" target="_blank" rel="noopener">
-            <span class="proj-logo"><img src="img/projets/ot404-dark.webp" alt="" width="288" height="66" loading="lazy"></span>
+            <span class="proj-logo is-mark"><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
             <span class="proj-body">
               <b>OT404 COMP.</b>
               <small>Microsoudure et réparation électronique à Dakar, l’atelier derrière Control.</small>
