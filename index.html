@@ -26,7 +26,7 @@
 <script>try{var s=localStorage.getItem('control-motion');if(s==='1'||(s===null&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('motion')}catch(e){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap">
 <link rel="stylesheet" href="glass/dist/islands.css">
 <style>
 @font-face{font-family:"Departure Mono";src:url("fonts/departure-mono.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -41,7 +41,7 @@
   --lilac:#cdabf5; --lilac-hi:#e2cdfb;
   --white:#ffffff; --mist:#e3edff;
   --ui:"Oxanium","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --display:"Pixelify Sans","Oxanium",ui-monospace,monospace;
+  --display:"Silkscreen","Oxanium",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:light;
   interpolate-size:allow-keywords;
@@ -175,7 +175,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 /* ---------- héros ---------- */
 .hero{padding:clamp(40px,6vw,76px) 0 clamp(48px,6.8vw,84px);overflow:hidden}
 .hero-in{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(20px,4vw,56px)}
-.hero h1{font-size:clamp(44px,6.2vw,92px);line-height:1.03}
+.hero h1{font-size:clamp(34px,4.7vw,70px);line-height:1.03}
 .hero h1 .row{display:block;white-space:nowrap}
 @media (max-width:760px){.hero h1{font-size:clamp(30px,8.4vw,44px)}.hero h1 .row{white-space:normal}}
 .hero h1 .row{display:block}
@@ -230,7 +230,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .show.flip .stage{order:2}
 .show .stage{--pw:min(292px,70vw);padding:40px 0}
 .show .disc{width:520px;height:520px;left:50%;top:50%;transform:translate(-50%,-50%)}
-.show h2{font-size:clamp(40px,5.4vw,74px);line-height:1.04}
+.show h2{font-size:clamp(34px,4.5vw,62px);line-height:1.04}
 .show .kicker{margin:18px 0 0;font-size:clamp(19px,2vw,25px);line-height:1.3}
 .show p.body{margin:18px 0 0;max-width:520px;text-wrap:pretty}
 .count{font-weight:700;font-variant-numeric:tabular-nums}
@@ -249,7 +249,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 
 /* ---------- et tout le reste : bandeau défilant ---------- */
 .more{padding:clamp(90px,11vw,150px) 0 0;text-align:center}
-.more h2{font-size:clamp(34px,4.4vw,58px);line-height:1.06}
+.more h2{font-size:clamp(30px,3.8vw,50px);line-height:1.06}
 .more .light{margin:14px auto 0;max-width:640px;font-size:clamp(18px,1.9vw,22px)}
 /* ---------- bio OTlabs ---------- */
 .bio{padding:clamp(56px,8vw,110px) 0;position:relative}
@@ -260,7 +260,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .bio-copy{max-width:56ch}
 .bio-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-hi)}
 .bio-kicker::before{content:"";width:34px;height:2px;background:currentColor;opacity:.85}
-.bio-copy h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.005em}
+.bio-copy h2{font-size:clamp(30px,3.8vw,50px);line-height:1.04;letter-spacing:-.005em}
 .bio-lede{margin:18px 0 0;font-size:clamp(18px,1.9vw,22px);font-weight:500;line-height:1.4}
 .bio-text{margin:14px 0 0;color:var(--mist);font-size:16.5px;line-height:1.65}
 .bio-sign{margin:26px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.22);font-family:var(--display);font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--white)}
@@ -286,7 +286,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .board{position:relative;border-radius:clamp(28px,3.4vw,44px);background:var(--navy);padding:clamp(28px,4.6vw,64px);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 50px 90px -50px rgba(4,12,60,.9)}
 .board-head{max-width:720px}
-.board h2{font-size:clamp(36px,4.8vw,64px);line-height:1.04}
+.board h2{font-size:clamp(32px,4.1vw,54px);line-height:1.04}
 .board .lede{margin:16px 0 0;color:#c4c8de;font-size:clamp(16px,1.6vw,18.5px);max-width:620px}
 .steps{display:grid;gap:16px;margin-top:clamp(28px,4vw,44px)}
 .step{border-radius:28px;background:var(--navy-2);border:1px solid rgba(255,255,255,.07);padding:clamp(20px,2.8vw,32px)}
@@ -324,7 +324,7 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 /* ---------- FAQ ---------- */
 .faq{padding:clamp(90px,11vw,150px) 0 0}
 .faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
-.faq h2{font-size:clamp(36px,4.6vw,60px);line-height:1.05}
+.faq h2{font-size:clamp(32px,4vw,52px);line-height:1.05}
 .qs{display:grid;gap:12px}
 .q{border-radius:22px;background:var(--white);color:var(--navy);box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 .q:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
@@ -339,7 +339,7 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 
 /* ---------- clôture ---------- */
 .closing-cta{padding:clamp(100px,12vw,170px) 0 clamp(70px,9vw,110px);text-align:center;overflow:hidden}
-.closing-cta h2{font-size:clamp(42px,7vw,96px);line-height:1.02}
+.closing-cta h2{font-size:clamp(34px,5.6vw,78px);line-height:1.02}
 .closing-cta .light{margin:18px auto 0;max-width:600px;font-size:clamp(18px,1.9vw,23px)}
 .close-actions{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .close-actions .btn{min-height:62px;padding:0 34px;font-size:18px}
@@ -350,7 +350,7 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 
 /* ---------- projets livrés ---------- */
 .proj{padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,84px)}
-.proj h2{font-size:clamp(36px,4.6vw,60px);line-height:1.05}
+.proj h2{font-size:clamp(32px,4vw,52px);line-height:1.05}
 .proj .light{margin:14px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px)}
 .proj-grid{margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none;display:grid;gap:clamp(12px,1.4vw,16px);
   grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -358,10 +358,16 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
   background:var(--white);color:var(--navy);text-decoration:none;
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
-.proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
-  background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden}
-.proj-logo img{width:100%;height:100%;object-fit:cover}
-.proj-logo.is-mark img{object-fit:contain;padding:8px}
+.proj-logo{position:relative;flex:0 0 auto;display:grid;place-items:center;width:88px;height:88px;
+  padding:20px 10px 12px;background:var(--white);
+  clip-path:path("M 8 0 H 38 A 6 6 0 0 1 44 6 V 13 H 80 A 8 8 0 0 1 88 21 V 80 A 8 8 0 0 1 80 88 H 8 A 8 8 0 0 1 0 80 V 8 A 8 8 0 0 1 8 0 Z");
+  -webkit-clip-path:path("M 8 0 H 38 A 6 6 0 0 1 44 6 V 13 H 80 A 8 8 0 0 1 88 21 V 80 A 8 8 0 0 1 80 88 H 8 A 8 8 0 0 1 0 80 V 8 A 8 8 0 0 1 8 0 Z")}
+.proj-glass{position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(255,255,255,.5)}
+.proj-glass-host{position:absolute;inset:0}
+.proj-logo.is-dark{background:var(--navy)}
+.proj-logo.is-dark .proj-glass{background:var(--navy)}
+.proj-logo.is-dark .proj-glass-host{background:var(--navy)}
+.proj-logo img{position:relative;z-index:1;max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain}
 .proj-body{display:grid;gap:3px;min-width:0}
 .proj-body b{font-size:17px;line-height:1.25}
 .proj-body small{font-size:14.5px;line-height:1.4;color:#3b4060}
@@ -940,7 +946,7 @@ html.motion .stage.rv.in{transform:none}
       <ul class="proj-grid rv" style="--d:.14s">
         <li>
           <a class="proj-card" href="https://drc.sn/app" target="_blank" rel="noopener">
-            <span class="proj-logo is-mark"><img src="img/projets/drc-light.webp" alt="" width="144" height="144" loading="lazy"></span>
+            <span class="proj-logo"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/drc.webp" alt="" width="288" height="148" loading="lazy"></span>
             <span class="proj-body">
               <b>Darou Rahmane Chicken</b>
               <small>Poulet frais livré à Dakar : commande, paiement et suivi du livreur.</small>
@@ -950,7 +956,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://hermes11.vps.webdock.cloud/kya-app/" target="_blank" rel="noopener">
-            <span class="proj-logo is-mark"><img src="img/projets/kya.webp" alt="" width="204" height="144" loading="lazy"></span>
+            <span class="proj-logo"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/kya.webp" alt="" width="288" height="289" loading="lazy"></span>
             <span class="proj-body">
               <b>Kya Madd</b>
               <small>Les douceurs du terroir sénégalais, du madd aux guerté, livrées chez vous.</small>
@@ -960,7 +966,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://ot404.com" target="_blank" rel="noopener">
-            <span class="proj-logo is-mark"><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
+            <span class="proj-logo is-dark"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
             <span class="proj-body">
               <b>OT404 COMP.</b>
               <small>Microsoudure et réparation électronique à Dakar, l’atelier derrière Control.</small>
@@ -970,7 +976,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <div class="proj-card">
-            <span class="proj-logo"><img src="img/projets/setane.webp" alt="" width="144" height="144" loading="lazy"></span>
+            <span class="proj-logo"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/setane.webp" alt="" width="144" height="144" loading="lazy"></span>
             <span class="proj-body">
               <b>SETANE</b>
               <small>La TV du monde en direct : Sénégal, Afrique et 143 pays.</small>
@@ -980,7 +986,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <div class="proj-card">
-            <span class="proj-logo"><img src="img/projets/otdiag.webp" alt="" width="128" height="128" loading="lazy"></span>
+            <span class="proj-logo"><span class="proj-glass" aria-hidden="true"></span><img src="img/projets/otdiag.webp" alt="" width="128" height="128" loading="lazy"></span>
             <span class="proj-body">
               <b>OTdiag</b>
               <small>Diagnostic téléphone et ordinateur, sur Android et sur bureau.</small>
