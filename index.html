@@ -101,17 +101,19 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 .brand:hover .brand-mark{transform:scale(1.08) rotate(-4deg)}
 /* Mot « Control » : la police pixel du site, tapée caractère par caractère puis curseur qui clignote.
    Statique si les animations sont coupées (html sans .motion, ou prefers-reduced-motion). */
-.brand-word{display:inline-block;font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;font-size:20px;letter-spacing:.06em;
-  text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;vertical-align:middle;
-  -webkit-text-stroke:.45px currentColor;paint-order:stroke fill;width:calc(7ch + 6 * .06em)}
+.brand-word{display:inline-flex;align-items:baseline;font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;font-size:20px;letter-spacing:.06em;
+  text-transform:uppercase;line-height:1;white-space:nowrap;vertical-align:middle;
+  -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+.brand-type{display:inline-block;white-space:nowrap}
 .brand-word::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:.12em;vertical-align:-.12em;
   background:currentColor;opacity:0}
-html.motion .brand-word{width:0;animation:brand-type .95s steps(7,end) .35s forwards}
-html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) .35s infinite}
-@keyframes brand-type{to{width:calc(7ch + 6 * .06em)}}
+/* le mot se tape en découvrant sa propre boîte, en pourcentage : aucune mesure de police (ch) ne peut couper la dernière lettre */
+html.motion .brand-type{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);animation:brand-type .95s steps(7,end) .35s forwards}
+html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 1.35s infinite}
+@keyframes brand-type{to{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}}
 @keyframes brand-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  html.motion .brand-word{width:calc(7ch + 6 * .06em);animation:none}
+  html.motion .brand-type{-webkit-clip-path:none;clip-path:none;animation:none}
   html.motion .brand-word::after{opacity:0;animation:none}
 }
 .menu{display:flex;gap:4px}
@@ -357,11 +359,9 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
 .proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
-  background:var(--white);box-shadow:inset 0 0 0 1px rgba(16,17,30,.09);overflow:hidden}
+  background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden}
 .proj-logo img{width:100%;height:100%;object-fit:cover}
 .proj-logo.is-mark img{object-fit:contain;padding:8px}
-.proj-logo.on-dark{background:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.proj-logo.on-dark img{object-fit:contain;padding:10px}
 .proj-body{display:grid;gap:3px;min-width:0}
 .proj-body b{font-size:17px;line-height:1.25}
 .proj-body small{font-size:14.5px;line-height:1.4;color:#3b4060}
@@ -495,7 +495,7 @@ html.motion .stage.rv.in{transform:none}
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <a class="brand" href="#contenu" aria-label="Control par OTlabs, retour en haut">
       <img class="brand-mark" src="img/logo.webp" alt="" width="96" height="96">
-      <span class="brand-word">Control</span>
+      <span class="brand-word"><span class="brand-type">Control</span></span>
     </a>
     <nav class="menu" aria-label="Sections de la page">
       <a href="#features">Fonctionnalités</a>
@@ -940,7 +940,7 @@ html.motion .stage.rv.in{transform:none}
       <ul class="proj-grid rv" style="--d:.14s">
         <li>
           <a class="proj-card" href="https://drc.sn/app" target="_blank" rel="noopener">
-            <span class="proj-logo is-mark"><img src="img/projets/drc.webp" alt="" width="144" height="144" loading="lazy"></span>
+            <span class="proj-logo is-mark"><img src="img/projets/drc-light.webp" alt="" width="144" height="144" loading="lazy"></span>
             <span class="proj-body">
               <b>Darou Rahmane Chicken</b>
               <small>Poulet frais livré à Dakar : commande, paiement et suivi du livreur.</small>
@@ -960,7 +960,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://ot404.com" target="_blank" rel="noopener">
-            <span class="proj-logo on-dark"><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
+            <span class="proj-logo is-mark"><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
             <span class="proj-body">
               <b>OT404 COMP.</b>
               <small>Microsoudure et réparation électronique à Dakar, l’atelier derrière Control.</small>
