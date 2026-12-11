@@ -271,9 +271,15 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16)}
 .loc-chip i{width:7px;height:7px;border-radius:50%;background:#57e08a;box-shadow:0 0 8px rgba(87,224,138,.9);animation:locBlink 2s steps(1,end) infinite}
 @keyframes locBlink{0%,60%{opacity:1}61%,100%{opacity:.35}}
+.loc-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.loc-route path{fill:none;stroke:#e2cdfb;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:5 7;opacity:.75;
+  vector-effect:non-scaling-stroke;animation:locDash 1.6s linear infinite}
+@keyframes locDash{to{stroke-dashoffset:-12}}
+.loc-you{position:absolute;left:19%;top:83%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:rgba(16,17,30,.9);border:2px solid rgba(226,205,251,.8);box-shadow:0 0 0 3px rgba(16,17,30,.35)}
 .loc-coords{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:9px;background:rgba(16,17,30,.62);
   color:#cfd6ff;font:600 11.5px ui-monospace,monospace;border:1px solid rgba(255,255,255,.12)}
-.loc-copy{padding:clamp(20px,2.6vw,30px)}
+.loc-copy{padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .loc-kicker{display:inline-block;font-family:var(--display);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
   padding:4px 10px;border-radius:999px;background:rgba(205,171,245,.3);color:#4b2f86}
 .loc-copy h3{margin:12px 0 0;font-size:clamp(24px,2.3vw,31px);line-height:1.08}
@@ -753,6 +759,10 @@ html.motion .stage.rv.in{transform:none}
       <article class="loc rv" style="--d:.18s">
         <div class="loc-map">
           <img src="img/loc/carte.webp" alt="" width="1100" height="621" loading="lazy">
+          <svg class="loc-route" viewBox="0 0 220 140" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M42 116 C 78 112, 96 92, 110 74 S 124 60, 128 58"/>
+          </svg>
+          <span class="loc-you" aria-hidden="true"></span>
           <span class="loc-pin" aria-hidden="true"></span>
           <span class="loc-chip"><i aria-hidden="true"></i>Position enregistrée</span>
           <span class="loc-coords" aria-hidden="true">14.76450, −17.36600</span>
