@@ -105,15 +105,17 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
   text-transform:uppercase;line-height:1;white-space:nowrap;vertical-align:middle;
   -webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
 .brand-type{display:inline-block;white-space:nowrap}
+.brand-type>span{display:inline-block}
 .brand-word::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:.12em;vertical-align:-.12em;
   background:currentColor;opacity:0}
-/* le mot se tape en découvrant sa propre boîte, en pourcentage : aucune mesure de police (ch) ne peut couper la dernière lettre */
-html.motion .brand-type{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);animation:brand-type .95s steps(7,end) .35s forwards}
-html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 1.35s infinite}
-@keyframes brand-type{to{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}}
+/* les lettres apparaissent une à une par leur opacité : aucune largeur, aucun découpage, donc aucune lettre ne peut manquer.
+   La base est opaque (1) et l'animation part de 0 : si l'animation ne joue pas, le mot est entier. */
+html.motion .brand-type>span{animation:brand-letter 1ms linear backwards;animation-delay:calc(.35s + var(--i,0) * .12s)}
+html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 1.28s infinite}
+@keyframes brand-letter{from{opacity:0}}
 @keyframes brand-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){
-  html.motion .brand-type{-webkit-clip-path:none;clip-path:none;animation:none}
+  html.motion .brand-type>span{animation:none}
   html.motion .brand-word::after{opacity:0;animation:none}
 }
 .menu{display:flex;gap:4px}
@@ -501,7 +503,7 @@ html.motion .stage.rv.in{transform:none}
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <a class="brand" href="#contenu" aria-label="Control par OTlabs, retour en haut">
       <img class="brand-mark" src="img/logo.webp" alt="" width="96" height="96">
-      <span class="brand-word"><span class="brand-type">Control</span></span>
+      <span class="brand-word"><span class="brand-type"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">r</span><span style="--i:5">o</span><span style="--i:6">l</span></span></span>
     </a>
     <nav class="menu" aria-label="Sections de la page">
       <a href="#features">Fonctionnalités</a>
