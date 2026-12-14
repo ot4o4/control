@@ -271,6 +271,26 @@ html.motion .par .held{cursor:grabbing}
 .feats b{display:block;font-weight:700;font-size:17px;letter-spacing:0}
 .feats span{display:block;color:var(--mist);font-size:15.5px;line-height:1.5}
 .feats li > div{padding-top:8px}
+/* cartes de fonctionnalités : même coin découpé que la FAQ, ici autour de l'icône (carré arrondi) en haut à gauche.
+   --s taille de l'icône, --g espace autour, --ri arrondi de l'icône, --f arrondis en S, --k arrondi des autres coins. */
+@supports (clip-path: shape(from 0 0, hline to 1px)) {
+  .feats li{--s:44px;--g:5px;--ri:14px;--f:12px;--k:20px;--n:calc(var(--s) + var(--g));--rc:calc(var(--ri) + var(--g));
+    position:relative;isolation:isolate;background:transparent;border-color:transparent}
+  .feats li::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,30,110,.28);transition:background .25s;
+    clip-path:shape(from 0 calc(var(--n) + var(--f)),
+      arc to var(--f) var(--n) of var(--f) cw,
+      hline to calc(var(--n) - var(--rc)),
+      arc to var(--n) calc(var(--n) - var(--rc)) of var(--rc) ccw,
+      vline to var(--f),
+      arc to calc(var(--n) + var(--f)) 0 of var(--f) cw,
+      hline to calc(100% - var(--k)), arc to 100% var(--k) of var(--k) cw,
+      vline to calc(100% - var(--k)), arc to calc(100% - var(--k)) 100% of var(--k) cw,
+      hline to var(--k), arc to 0 calc(100% - var(--k)) of var(--k) cw, close)}
+  .feats li:hover{background:transparent;border-color:transparent}
+  .feats li:hover::before{background:rgba(10,30,110,.4)}
+  .feats .ic{margin:-14px 0 0 -14px}
+  .feats li:hover .ic{transform:scale(1.05)}
+}
 .chip.kbd{gap:16px}
 .chip.kbd span{display:inline-flex;align-items:center;gap:8px}
 
@@ -330,38 +350,11 @@ html.motion .par .held{cursor:grabbing}
 .bio-grid{display:grid;grid-template-columns:minmax(250px,360px) 1fr;gap:clamp(28px,4vw,68px);align-items:start}
 .bio-fig{margin:0;padding:14px 14px 0;border-radius:22px;background:#fbfbf7;box-shadow:0 40px 70px -36px rgba(4,20,80,.8)}
 .bio-fig img{width:100%;height:auto;display:block;border-radius:12px}
-/* le dessin animé de l'intérieur (svg.pl posé exactement sur l'image, fondu dans le papier en « multiply ») */
+/* ouverture en griffonnage du portrait (svg.sk posé sur l'image, voir le script « portrait ») */
 .bio-art{position:relative}
-.bio-art .pl{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;pointer-events:none;mix-blend-mode:multiply;display:none}
-html.motion .bio-art .pl{display:block}
-.pl *{transform-box:view-box}
-html.motion .pl-cone{animation:plFlicker 6s linear infinite}
-html.motion .pl-bulb{transform-origin:570px 340px;animation:plBulb 6s ease-in-out infinite}
-html.motion .pl-screen{animation:plScreen 7s ease-in-out infinite}
-.pl-build path{stroke-dasharray:1;stroke-dashoffset:1;opacity:.75}
-html.motion .pl-build .b1{animation:plDraw 9s var(--ease) infinite}
-html.motion .pl-build .b2{animation:plDraw 9s var(--ease) .5s infinite}
-html.motion .pl-build .b3{animation:plDraw 9s var(--ease) 1s infinite}
-.pl-build .b4{stroke-dasharray:none;stroke-dashoffset:0;opacity:0}
-html.motion .pl-build .b4{animation:plMarks 9s ease infinite}
-.pl-smoke path{stroke-dasharray:.3 1;stroke-dashoffset:.3;opacity:0}
-html.motion .pl-smoke .s1{animation:plSmoke 3.6s ease-in infinite}
-html.motion .pl-smoke .s2{animation:plSmoke 3.6s ease-in 1.2s infinite}
-html.motion .pl-smoke .s3{animation:plSmoke 3.6s ease-in 2.4s infinite}
-.pl-sparks path{opacity:0;transform-origin:515px 577px}
-html.motion .pl-sparks path{animation:plSpark 2.4s ease-out infinite}
-html.motion .pl-sparks .k2{animation-delay:.06s}
-html.motion .pl-sparks .k3{animation-delay:.12s}
-html.motion .pl-sparks .k4{animation-delay:1.3s}
-html.motion .pl-sparks .k5{animation-delay:1.36s}
-.off .pl *{animation-play-state:paused}
-@keyframes plFlicker{0%,38%,47%,100%{opacity:.8}40%{opacity:.35}41.5%{opacity:.9}43%{opacity:.5}45%{opacity:.85}}
-@keyframes plBulb{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes plScreen{0%,18%,82%,100%{opacity:0}28%,70%{opacity:.42}}
-@keyframes plDraw{0%{stroke-dashoffset:1;opacity:.75}28%,72%{stroke-dashoffset:0;opacity:.75}86%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes plMarks{0%,24%{opacity:0}32%,72%{opacity:.8}86%,100%{opacity:0}}
-@keyframes plSmoke{0%{stroke-dashoffset:.3;opacity:0;transform:translateX(0)}15%{opacity:.55}100%{stroke-dashoffset:-1;opacity:0;transform:translateX(6px)}}
-@keyframes plSpark{0%{opacity:0;transform:scale(.2)}3%{opacity:1}14%{opacity:0;transform:scale(1.25)}100%{opacity:0;transform:scale(1.25)}}
+.bio-art .sk{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;pointer-events:none;display:none}
+html.motion .bio-art.armed .sk{display:block}
+html.motion .bio-art.armed > img{visibility:hidden}
 .bio-fig figcaption{padding:13px 6px 15px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3a3f55}
 .bio-copy{max-width:56ch}
 .bio-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-hi)}
@@ -1045,38 +1038,22 @@ html.motion .stage.rv.in{transform:none}
       <figure class="bio-fig rv">
         <div class="bio-art">
           <img src="img/otlabs-portrait.webp" alt="OTlabs à son établi, portrait dessiné comme un plan technique" width="876" height="1168" loading="lazy" decoding="async">
-          <!-- le dessin s'anime, au crayon : la lampe s'allume et vacille, le fer à souder fume et crépite,
-               les traits de construction se retracent autour de la tête, l'écran du téléphone s'allume en bleu Control.
-               Coordonnées = pixels de l'image (876 × 1168). -->
-          <svg class="pl" viewBox="0 0 876 1168" aria-hidden="true">
+          <!-- ouverture en griffonnage : à l'arrivée sur la section, le dessin se fait sous les yeux.
+               Traits de construction → esquisse au trait → premières ombres → dessin fini, chaque étape révélée
+               par un griffonnage (zigzag épais qui se trace). Étapes tirées du dessin lui-même (img/portrait/),
+               donc alignées au pixel. À la fin, l'image normale reprend la place (identique). -->
+          <svg class="sk" viewBox="0 0 876 1168" aria-hidden="true">
             <defs>
-              <radialGradient id="plBulb"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient>
-              <linearGradient id="plCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e" stop-opacity=".85"/><stop offset=".75" stop-color="#ffe2a1" stop-opacity=".25"/><stop offset="1" stop-color="#ffe2a1" stop-opacity="0"/></linearGradient>
-              <clipPath id="plPhone"><polygon points="770,428 800,425 772,512 742,512"/></clipPath>
+              <mask id="skM1" maskUnits="userSpaceOnUse" x="0" y="0" width="876" height="1168"><path d="M-62 -60 L940 -17 L-54 50 L951 137 L-36 196 L912 264 L-75 307 L953 394 L-60 465 L961 544 L-69 598 L931 679 L-37 716 L934 816 L-81 876 L928 948 L-79 992 L920 1070 L-75 1123 L932 1199" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate id="skA1" attributeName="stroke-dashoffset" from="1" to="0" dur="1s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .3 1"/></path></mask>
+              <mask id="skM2" maskUnits="userSpaceOnUse" x="0" y="0" width="876" height="1168"><path d="M-61 -39 L-13 1224 L38 -75 L125 1207 L181 -59 L252 1232 L328 -36 L380 1236 L451 -61 L505 1212 L569 -44 L647 1217 L714 -68 L778 1230 L861 -46 L917 1249" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.1s" begin="skA1.begin+0.85s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .3 1"/></path></mask>
+              <mask id="skM3" maskUnits="userSpaceOnUse" x="0" y="0" width="876" height="1168"><path d="M-51 1239 L937 1161 L-59 1092 L930 1018 L-37 945 L925 901 L-44 817 L937 761 L-85 667 L912 627 L-42 544 L946 494 L-54 408 L942 362 L-57 272 L928 233 L-82 135 L935 68 L-70 -7 L957 -51" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.1s" begin="skA1.begin+1.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .3 1"/></path></mask>
+              <mask id="skM4" maskUnits="userSpaceOnUse" x="0" y="0" width="876" height="1168"><path d="M-73 -87 L939 13 L-37 63 L929 148 L-36 177 L952 244 L-67 339 L949 392 L-61 485 L952 543 L-36 582 L921 681 L-40 711 L917 795 L-36 865 L943 932 L-44 1009 L932 1055 L-56 1150 L940 1187" fill="none" stroke="#fff" stroke-width="150" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.15s" begin="skA1.begin+2.95s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .3 1"/></path></mask>
             </defs>
-            <g class="pl-lamp">
-              <polygon class="pl-cone" points="533,342 608,342 730,590 410,590" fill="url(#plCone)"/>
-              <circle class="pl-bulb" cx="570" cy="340" r="40" fill="url(#plBulb)"/>
-            </g>
-            <g clip-path="url(#plPhone)"><rect class="pl-screen" x="735" y="418" width="72" height="100" fill="#146deb"/></g>
-            <g class="pl-build" fill="none" stroke="#1e1e1e" stroke-width="1.3" stroke-linecap="round" vector-effect="non-scaling-stroke">
-              <path class="b1" pathLength="1" d="M113.5 291A158 158 0 0 1 398.8 266" vector-effect="non-scaling-stroke"/>
-              <path class="b2" pathLength="1" d="M108 237A188 188 0 0 1 356 182" vector-effect="non-scaling-stroke"/>
-              <path class="b3" pathLength="1" d="M150 160H372" vector-effect="non-scaling-stroke"/>
-              <path class="b4" d="M150 152v16M372 152v16M392 266h14M399 259v14M106 291h14M113 284v14" vector-effect="non-scaling-stroke"/>
-            </g>
-            <g class="pl-smoke" fill="none" stroke="#2c2c2c" stroke-width="1.4" stroke-linecap="round">
-              <path class="s1" pathLength="1" d="M515 566c-9-13 9-24 1-38s-13-25-1-40-6-27 2-40" vector-effect="non-scaling-stroke"/>
-              <path class="s2" pathLength="1" d="M519 568c8-12-8-22 2-35s11-24-1-38 7-25-2-36" vector-effect="non-scaling-stroke"/>
-              <path class="s3" pathLength="1" d="M512 567c-6-10 6-20-1-31s-10-22 1-33" vector-effect="non-scaling-stroke"/>
-            </g>
-            <g class="pl-sparks" stroke="#111" stroke-width="1.5" stroke-linecap="round">
-              <path class="k1" d="M528 570l14-9" vector-effect="non-scaling-stroke"/>
-              <path class="k2" d="M530 580l17 2" vector-effect="non-scaling-stroke"/>
-              <path class="k3" d="M524 589l11 11" vector-effect="non-scaling-stroke"/>
-              <path class="k4" d="M516 563l2-16" vector-effect="non-scaling-stroke"/>
-              <path class="k5" d="M505 570l-12-8" vector-effect="non-scaling-stroke"/>
-            </g>
+            <rect width="876" height="1168" fill="#fff"/>
+            <image data-href="img/portrait/etape-1.webp" width="876" height="1168" mask="url(#skM1)"/>
+            <image data-href="img/portrait/etape-2.webp" width="876" height="1168" mask="url(#skM2)"/>
+            <image data-href="img/portrait/etape-3.webp" width="876" height="1168" mask="url(#skM3)"/>
+            <image data-href="img/otlabs-portrait.webp" width="876" height="1168" mask="url(#skM4)"/>
           </svg>
         </div>
         <figcaption>OTlabs · atelier d’électronique et de logiciel</figcaption>
@@ -1783,6 +1760,38 @@ html.motion .stage.rv.in{transform:none}
     tt.setAttribute('aria-label', 'Revenir à la vidéo');
     tt.querySelector('span').textContent = 'Vidéo';
   });
+})();
+
+/* ---------- portrait : ouverture en griffonnage (construction → esquisse → ombres → dessin fini) ---------- */
+(() => {
+  const art = document.querySelector('.bio-art');
+  const sk = art && art.querySelector('.sk');
+  const first = sk && sk.querySelector('#skA1');
+  if (!first || typeof first.beginElement !== 'function' || !('IntersectionObserver' in window)) return;
+  if (!document.documentElement.classList.contains('motion')) return;
+  art.classList.add('armed');
+  const imgs = [...sk.querySelectorAll('image[data-href]')];
+  let loading = null;
+  const load = () => loading || (loading = Promise.all(imgs.map((im) => new Promise((ok) => {
+    const pre = new Image();
+    pre.onload = pre.onerror = ok;
+    pre.src = im.dataset.href;
+    im.setAttribute('href', im.dataset.href);
+  }))));
+  // les étapes se chargent un peu avant d'arriver sur la section
+  const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); load(); } }, { rootMargin: '700px 0px' });
+  near.observe(art);
+  const io = new IntersectionObserver(async (es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    await Promise.race([load(), new Promise((ok) => setTimeout(ok, 2500))]);
+    first.beginElement();
+    setTimeout(() => art.classList.remove('armed'), 4400);   // le dessin fini = l'image normale
+  }, { threshold: 0.35 });
+  io.observe(art);
+  // si les animations sont coupées par l'interrupteur, le portrait revient tout de suite
+  const tgl = document.getElementById('motion-toggle');
+  if (tgl) tgl.addEventListener('click', () => { if (!document.documentElement.classList.contains('motion')) art.classList.remove('armed'); });
 })();
 </script>
 <script type="module" src="glass/dist/islands.js"></script>
