@@ -753,7 +753,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.192, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.193, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -764,7 +764,7 @@ html.motion .stage.rv.in{transform:none}
               <div class="scr">
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/pub-tiktok.jpg" alt="" width="576" height="1024" fetchpriority="high">
-                <video class="app" muted playsinline loop preload="auto" poster="media/pub-tiktok.jpg" aria-hidden="true"><source src="media/pub-tiktok.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline loop preload="none" poster="media/pub-tiktok.jpg" aria-hidden="true"><source src="media/pub-tiktok.mp4" type="video/mp4"></video>
                 <div class="pub-ctl">
                   <button type="button" class="pub-b" id="pubSnd" aria-pressed="false" aria-label="Activer le son de la pub">
                     <i aria-hidden="true"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
@@ -1263,7 +1263,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>© 2026 OTlabs — tous droits réservés</span>
-      <span>Version 10.192</span>
+      <span>Version 10.193</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -1272,9 +1272,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.192/control-serveur-windows-macos-10.192.zip', name: 'Control-serveur-Windows-macOS-10.192.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.192/control-serveur-linux-10.192.zip', name: 'Control-serveur-Linux-10.192.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.192/Control-10.192.apk', name: 'Control-10.192.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.193/control-serveur-windows-macos-10.193.zip', name: 'Control-serveur-Windows-macOS-10.193.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.193/control-serveur-linux-10.193.zip', name: 'Control-serveur-Linux-10.193.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.193/Control-10.193.apk', name: 'Control-10.193.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
@@ -1385,26 +1385,31 @@ html.motion .stage.rv.in{transform:none}
 
 /* ---------- la page vit : films, apparitions, parallaxe, inclinaison, compteurs ---------- */
 (() => {
-  const motion = document.documentElement.classList.contains('motion');
+  let motion = document.documentElement.classList.contains('motion');
   const IO = 'IntersectionObserver' in window;
 
   // films de la vraie appli : ne tournent que visibles (et jamais si « réduire les animations »)
   const vids = [...document.querySelectorAll('video.app')];
-  const canPlay = () => document.documentElement.classList.contains('motion');
-  if (!IO) vids.forEach((v) => v.remove());
-  else {
-    const vio = new IntersectionObserver((es) => {
-      for (const e of es) {
-        const v = e.target;
-        if (e.isIntersecting && canPlay() && !v.dataset.hold) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-        else v.pause();
+  const inSight = new Set();
+  const syncVideo = v => {
+    if (document.hidden || !inSight.has(v) || !motion || v.dataset.hold) { v.pause(); return; }
+    if (v.paused) v.play()?.catch(() => {});
+  };
+  const syncVideos = () => vids.forEach(syncVideo);
+  if (IO) {
+    const vio = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting && e.intersectionRatio >= .25) inSight.add(e.target);
+        else inSight.delete(e.target);
+        syncVideo(e.target);
       }
-    }, { threshold: 0.25 });
-    vids.forEach((v) => {
+    }, {threshold: [0, .25]});
+    vids.forEach(v => {
       v.style.opacity = '0';
-      v.addEventListener('playing', () => { v.style.transition = 'opacity .4s'; v.style.opacity = '1'; }, { once: true });
+      v.addEventListener('playing', () => { v.style.transition = 'opacity .4s'; v.style.opacity = '1'; });
       vio.observe(v);
     });
+    document.addEventListener('visibilitychange', syncVideos);
   }
 
   // apparitions au défilement
@@ -1446,7 +1451,7 @@ html.motion .stage.rv.in{transform:none}
   // latence affichée par la carte « En direct » : elle bouge comme dans l'appli
   const ms = document.querySelector('[data-ms]');
   if (ms && motion) setInterval(() => {
-    if (document.hidden || !visible.has(ms.closest('section'))) return;
+    if (!motion || document.hidden || !visible.has(ms.closest('section'))) return;
     ms.textContent = String(3 + Math.floor(Math.random() * 4));
   }, 1500);
 
@@ -1463,7 +1468,7 @@ html.motion .stage.rv.in{transform:none}
   const deg = (el, v) => parseFloat(el.style.getPropertyValue(v)) || 0;
   const tilts = [...document.querySelectorAll('[data-tilt]')].map((st) => {
     const el = st.querySelector('.tilt');
-    return { st, el, rx: deg(el, '--rx'), ry: deg(el, '--ry'), rz: deg(el, '--rz'), mx: 0, my: 0, cx: 0, cy: 0 };
+    return { st, el, sec: st.closest('.live-sec'), rx: deg(el, '--rx'), ry: deg(el, '--ry'), rz: deg(el, '--rz'), mx: 0, my: 0, cx: 0, cy: 0 };
   }).filter((t) => t.el);
   let queued = false;
   function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
@@ -1481,6 +1486,15 @@ html.motion .stage.rv.in{transform:none}
       if (pending[i].classList.contains('in')) { pending.splice(i, 1); continue; }
       if (pending[i].getBoundingClientRect().top < vh * 0.9) { pending[i].classList.add('in'); pending.splice(i, 1); }
     }
+    // Un relevé par groupe, avant les écritures de transform.
+    const rects = new Map();
+    const measure = el => {
+      if (!rects.has(el)) rects.set(el, el.getBoundingClientRect());
+      return rects.get(el);
+    };
+    const inView = sec => !sec || !IO || visible.has(sec);
+    for (const p of pars) if (inView(p.sec)) measure(p.st);
+    for (const t of tilts) if (inView(t.sec)) measure(t.st);
     const sk = innerWidth < 680 ? 0.5 : 1;
     let moving = false;
     for (const q of ptr.values()) {
@@ -1488,25 +1502,27 @@ html.motion .stage.rv.in{transform:none}
       if (Math.abs(q.mx - q.cx) > 0.002 || Math.abs(q.my - q.cy) > 0.002) moving = true;
     }
     for (const p of pars) {
-      const sec = p.el.closest('section');
-      if (sec && visible.size && !visible.has(sec)) continue;
-      const r = p.st.getBoundingClientRect();
+      if (!inView(p.sec)) continue;
+      const r = rects.get(p.st);
       const k = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh));   // -1 … 1 pendant la traversée
       const off = k * p.sp * 420 * sk;
       const q = ptr.get(p.sec);
       p.ldx = q ? q.cx * p.k * 24 * sk : 0; p.ldy = q ? q.cy * p.k * 16 * sk : 0;
       // tenue en main : l'icône reste sous le doigt (son suivi du pointeur est figé pendant le geste)
       const dx = (p.held ? p.hdx : p.ldx) + (p.ux || 0), dy = (p.held ? p.hdy : p.ldy) + (p.uy || 0);
-      p.el.style.transform = `translate3d(${dx.toFixed(1)}px,${(off + dy).toFixed(1)}px,0)`;
+      const tr = `translate3d(${dx.toFixed(1)}px,${(off + dy).toFixed(1)}px,0)`;
+      if (tr !== p.last) p.el.style.transform = p.last = tr;
     }
     for (const t of tilts) {
-      const r = t.st.getBoundingClientRect();
+      if (!inView(t.sec)) continue;
+      const r = rects.get(t.st);
       if (r.bottom < -200 || r.top > vh + 200) continue;
       const sy = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
       t.cx += (t.mx - t.cx) * 0.12; t.cy += (t.my - t.cy) * 0.12;
       if (Math.abs(t.mx - t.cx) > 0.002 || Math.abs(t.my - t.cy) > 0.002) moving = true;
       const rx = t.rx - t.cy * 5 + sy * 5, ry = t.ry + t.cx * 9;
-      t.el.style.transform = `perspective(1700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${t.rz}deg)`;
+      const tr = `perspective(1700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${t.rz}deg)`;
+      if (tr !== t.last) t.el.style.transform = t.last = tr;
     }
     if (moving) ask();
   }
@@ -1656,9 +1672,10 @@ html.motion .stage.rv.in{transform:none}
       const on = !document.documentElement.classList.contains('motion');
       document.documentElement.classList.toggle('motion', on);
       try { localStorage.setItem('control-motion', on ? '1' : '0'); } catch (e) {}
-      document.querySelectorAll('video.app').forEach((v) => {
-        if (on) { v.style.opacity = '0'; v.play().catch(() => {}); } else v.pause();
-      });
+      motion = on;
+      syncVideos();
+      document.dispatchEvent(new Event('control-motion'));
+      if (!on) for (const p of [...pars, ...tilts]) { p.el.style.removeProperty('transform'); p.last = ''; }
       if (on && heroDl) { heroDl.classList.remove('shine'); void heroDl.offsetWidth; setTimeout(() => { heroDl.classList.add('shine'); setTimeout(() => heroDl.classList.remove('shine'), 900); }, 400); }
       sync();
       ask();
@@ -1866,7 +1883,7 @@ html.motion .stage.rv.in{transform:none}
    et accourt là où on touche. Tout passe par des ressorts amortis : aucun arrêt brusque. ---------- */
 (() => {
   const bot = document.querySelector('.hero .obj.bot-orbit');
-  if (!bot || !document.documentElement.classList.contains('motion')) return;
+  if (!bot || !('IntersectionObserver' in window)) return;
   const hero = bot.closest('section'), stage = bot.closest('.stage'), home = bot.closest('.par');
   const scr = stage && stage.querySelector('.phone .scr');
   if (!hero || !scr || !home) return;
@@ -1879,7 +1896,7 @@ html.motion .stage.rv.in{transform:none}
   const centerOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
   const clampTo = (v, a, b) => Math.max(a, Math.min(b, v));
   // vise un point de l'écran (coordonnées de la fenêtre) : on en déduit le décalage depuis la place d'origine du robot
-  const aimAt = (px, py) => { const h = centerOf(home); T.x = px - h.x; T.y = py - h.y; side = px < h.x ? 1 : -1; };
+  const aimAt = (px, py, h = centerOf(home)) => { T.x = px - h.x; T.y = py - h.y; side = px < h.x ? 1 : -1; };
   const visit = () => { mode = 'visit'; since = now(); until = since + 5.6; };
   const peek = (x, y) => { mode = 'peek'; since = now(); until = since + 2.2; look = { x, y }; };
   function frame(ms) {
@@ -1903,26 +1920,30 @@ html.motion .stage.rv.in{transform:none}
       const h = centerOf(home), dx = look.x - h.x, dy = look.y - h.y, d = Math.hypot(dx, dy) || 1;
       // un petit pas vers le doigt (90 px au plus) en se tournant vers lui
       const step = Math.min(90, d * 0.35);
-      aimAt(h.x + (dx / d) * step, h.y + (dy / d) * step + 2 * Math.sin((n - since) * 4));
+      aimAt(h.x + (dx / d) * step, h.y + (dy / d) * step + 2 * Math.sin((n - since) * 4), h);
       T.r = (dx < 0 ? -1 : 1) * 12; T.s = 1.04;
       if (n > until) { mode = 'idle'; next = Math.max(next, n + 6); }
     }
-    let moving = false;
     const k = 26, c = 8.2;                          // ressort un peu sous l'amortissement critique : vivant, sans à-coup
     for (const key of ['x', 'y', 'r', 's']) {
       const v = S[key], target = T[key];
       const kk = key === 's' ? k * 1.4 : k;
       v[1] += (kk * (target - v[0]) - c * v[1]) * dt;
       v[0] += v[1] * dt;
-      if (Math.abs(v[1]) > 0.01 || Math.abs(target - v[0]) > 0.05) moving = true;
     }
     bot.style.transform = `translate3d(${S.x[0].toFixed(2)}px,${S.y[0].toFixed(2)}px,0) rotate(${S.r[0].toFixed(2)}deg) scale(${S.s[0].toFixed(3)})`;
     if (on) raf = requestAnimationFrame(frame);
   }
   const start = () => { if (!on && !document.hidden) { on = true; last = 0; raf = requestAnimationFrame(frame); } };
   const stop = () => { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
-  new IntersectionObserver((es) => { es.some((e) => e.isIntersecting) ? start() : stop(); }).observe(hero);
-  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  let inside = false;
+  const syncBot = () => {
+    if (inside && !document.hidden && document.documentElement.classList.contains('motion')) start();
+    else { stop(); bot.style.removeProperty('transform'); }
+  };
+  new IntersectionObserver(es => { inside = es[es.length - 1].isIntersecting; syncBot(); }).observe(hero);
+  document.addEventListener('visibilitychange', syncBot);
+  document.addEventListener('control-motion', syncBot);
   // la souris : il tourne la tête vers elle
   hero.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -1987,7 +2008,7 @@ html.motion .stage.rv.in{transform:none}
   }
 })();
 </script>
-<script type="module" src="glass/dist/islands.js"></script>
+<script type="module" src="glass/dist/islands.js?v=projets2"></script>
 
 </body>
 </html>
