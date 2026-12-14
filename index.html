@@ -123,8 +123,8 @@ html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 
 .menu a:hover{opacity:1;background:rgba(255,255,255,.12)}
 .menu a.on{opacity:1;background:rgba(16,17,30,.32)}
 /* menu et bouton « Télécharger » de l'en-tête : même police que le mot Control du logo */
-.menu a,#glass-top a,#glass-top .btn{font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.02em;font-synthesis:none;
-  -webkit-text-stroke:.3px currentColor;paint-order:stroke fill}
+/* pas de -webkit-text-stroke sur cette police pixel : le contour crénelait les lettres (surtout sous Windows) */
+.menu a,#glass-top a,#glass-top .btn{font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.02em;font-synthesis:none}
 .menu a{font-size:14px}
 .top .btn{min-height:42px;padding:0 20px;font-size:15px}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
@@ -210,8 +210,8 @@ html.motion .par .held{cursor:grabbing}
 .hero-sub{margin:18px 0 0;max-width:560px;font-size:clamp(14.5px,1.35vw,16.5px);line-height:1.65;text-wrap:pretty;
   /* même police que le bouton « Télécharger » de l'en-tête et le mot Control */
   font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.01em;font-synthesis:none;position:relative;
-  /* police à une seule graisse : un contour couleur du fond, peint par-dessus, ronge le bord des lettres → trait plus fin */
-  -webkit-text-stroke:.5px var(--blue);paint-order:fill stroke}
+  /* plus léger par la couleur, pas par un contour (le contour crénelait les lettres pixel sous Windows) */
+  color:#dfe9ff}
 /* frappe lettre à lettre (script « texte du haut tapé ») : les lettres sont déjà à leur place, seule leur opacité change */
 .ty-c{opacity:0}
 .ty-c.on{opacity:1}
