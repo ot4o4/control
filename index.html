@@ -86,7 +86,7 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 
 /* ---------- en-tête ---------- */
 .top{position:sticky;top:0;z-index:60;background:rgba(20,109,235,.55);
-  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
   border-bottom:1px solid rgba(255,255,255,.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06);
   transition:background .3s,box-shadow .3s}
@@ -154,10 +154,11 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 /* ---------- téléphone : la vraie interface (film) dans un cadre ---------- */
 .stage{position:relative}
 [data-tilt]{touch-action:pan-y}
-.tilt{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));will-change:transform}
-.phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:855/1761;container-type:inline-size;
+.tilt{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg))}
+.live-sec:not(.off) .tilt,.live-sec:not(.off) .par{will-change:transform}
+.phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:855/1761;container-type:inline-size;border-radius:16% / 7.7%;
   background:url(img/phone/frame.webp) center/100% 100% no-repeat;
-  filter:drop-shadow(0 22px 26px rgba(3,14,70,.42)) drop-shadow(0 8px 12px rgba(3,14,70,.32))}
+  box-shadow:0 24px 36px -6px rgba(3,14,70,.46),0 8px 14px -4px rgba(3,14,70,.32)}
 .scr{position:absolute;left:3.39%;top:1.48%;width:93.22%;height:97.05%;border-radius:14.3% / 6.7%;overflow:hidden;background:#000;isolation:isolate}
 .scr::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,0) 32%)}
 .sbar{position:absolute;left:0;right:0;top:0;height:5.3%;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 10%;
@@ -186,7 +187,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 #pubSnd[aria-pressed="true"] .i-on{display:block}
 
 /* objets 3D et cartes flottants autour des téléphones */
-.par{position:absolute;z-index:5;will-change:transform}
+.par{position:absolute;z-index:5}
 .par.back{z-index:-1;pointer-events:none}
 /* les objets flottants du héros se placent depuis le téléphone, pas depuis la colonne :
    en une seule colonne la colonne est bien plus large que l'appareil, et ils partaient au loin */
@@ -621,7 +622,7 @@ html.motion .glow{animation:breathe 7s ease-in-out infinite}
 html.motion .track{animation:marquee var(--t,42s) linear infinite}
 html.motion .track.rev{animation-direction:reverse}
 html.motion .marquee:hover .track{animation-play-state:paused}
-html.motion .off .bob,html.motion .off .obj,html.motion .off .chip.f,html.motion .off .live::after,html.motion .off .glow,html.motion .off .track{animation-play-state:paused}
+html.motion .off .bob,html.motion .off .obj,html.motion .off .chip.f,html.motion .off .live::after,html.motion .off .glow,html.motion .off .track,html.motion .off .loc-map img,html.motion .off .loc-pin::before,html.motion .off .loc-pin::after,html.motion .off .loc-map path{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
 @keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(var(--r0,0deg))}50%{transform:translate3d(var(--x1,6px),var(--y1,-18px),0) rotate(var(--r1,7deg))}}
 @keyframes chipFloat{0%,100%{transform:rotate(var(--rot,0deg)) translateY(0)}50%{transform:rotate(calc(var(--rot,0deg) * -.4)) translateY(-9px)}}
@@ -753,7 +754,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.193, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.194, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -764,7 +765,7 @@ html.motion .stage.rv.in{transform:none}
               <div class="scr">
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/pub-tiktok.jpg" alt="" width="576" height="1024" fetchpriority="high">
-                <video class="app" muted playsinline loop preload="none" poster="media/pub-tiktok.jpg" aria-hidden="true"><source src="media/pub-tiktok.mp4" type="video/mp4"></video>
+                <video class="app" autoplay muted playsinline webkit-playsinline loop preload="auto" poster="media/pub-tiktok.jpg" aria-hidden="true"><source src="media/pub-tiktok.mp4" type="video/mp4"></video>
                 <div class="pub-ctl">
                   <button type="button" class="pub-b" id="pubSnd" aria-pressed="false" aria-label="Activer le son de la pub">
                     <i aria-hidden="true"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
@@ -801,7 +802,7 @@ html.motion .stage.rv.in{transform:none}
                 <div class="sbar" aria-hidden="true"><span>21:14</span><span class="ic"><svg><use href="#sb-sig"/></svg><svg><use href="#sb-wifi"/></svg><svg><use href="#sb-bat"/></svg></span></div>
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/console.jpg" alt="" width="780" height="1600" loading="lazy">
-                <video class="app" muted playsinline loop preload="none" poster="media/console.jpg" aria-hidden="true"><source src="media/console.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline webkit-playsinline loop preload="none" poster="media/console.jpg" aria-hidden="true"><source src="media/console.mp4" type="video/mp4"></video>
               </div>
             </figure>
           </div>
@@ -848,7 +849,7 @@ html.motion .stage.rv.in{transform:none}
                 <div class="sbar" aria-hidden="true"><span>21:14</span><span class="ic"><svg><use href="#sb-sig"/></svg><svg><use href="#sb-wifi"/></svg><svg><use href="#sb-bat"/></svg></span></div>
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/screen.jpg" alt="" width="780" height="1600" loading="lazy">
-                <video class="app" muted playsinline loop preload="none" poster="media/screen.jpg" aria-hidden="true"><source src="media/screen.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline webkit-playsinline loop preload="none" poster="media/screen.jpg" aria-hidden="true"><source src="media/screen.mp4" type="video/mp4"></video>
               </div>
             </figure>
           </div>
@@ -881,7 +882,7 @@ html.motion .stage.rv.in{transform:none}
                 <div class="sbar" aria-hidden="true"><span>21:14</span><span class="ic"><svg><use href="#sb-sig"/></svg><svg><use href="#sb-wifi"/></svg><svg><use href="#sb-bat"/></svg></span></div>
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/pad.jpg" alt="" width="780" height="1600" loading="lazy">
-                <video class="app" muted playsinline loop preload="none" poster="media/pad.jpg" aria-hidden="true"><source src="media/pad.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline webkit-playsinline loop preload="none" poster="media/pad.jpg" aria-hidden="true"><source src="media/pad.mp4" type="video/mp4"></video>
               </div>
             </figure>
           </div>
@@ -1263,7 +1264,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>© 2026 OTlabs — tous droits réservés</span>
-      <span>Version 10.193</span>
+      <span>Version 10.194</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -1272,9 +1273,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.193/control-serveur-windows-macos-10.193.zip', name: 'Control-serveur-Windows-macOS-10.193.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.193/control-serveur-linux-10.193.zip', name: 'Control-serveur-Linux-10.193.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.193/Control-10.193.apk', name: 'Control-10.193.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.194/control-serveur-windows-macos-10.194.zip', name: 'Control-serveur-Windows-macOS-10.194.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.194/control-serveur-linux-10.194.zip', name: 'Control-serveur-Linux-10.194.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.194/Control-10.194.apk', name: 'Control-10.194.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
@@ -1391,25 +1392,65 @@ html.motion .stage.rv.in{transform:none}
   // films de la vraie appli : ne tournent que visibles (et jamais si « réduire les animations »)
   const vids = [...document.querySelectorAll('video.app')];
   const inSight = new Set();
+  const tryPlay = v => {
+    v.muted = v.defaultMuted = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    if (v.preload !== 'auto') v.preload = 'auto';
+    if (v.readyState === 0 && !v.dataset.loading) {
+      v.dataset.loading = '1';
+      v.load();
+      return;
+    }
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
   const syncVideo = v => {
     if (document.hidden || !inSight.has(v) || !motion || v.dataset.hold) { v.pause(); return; }
-    if (v.paused) v.play()?.catch(() => {});
+    if (v.paused) tryPlay(v);
   };
   const syncVideos = () => vids.forEach(syncVideo);
   if (IO) {
     const vio = new IntersectionObserver(entries => {
       for (const e of entries) {
-        if (e.isIntersecting && e.intersectionRatio >= .25) inSight.add(e.target);
+        if (e.isIntersecting && e.intersectionRatio >= .05) inSight.add(e.target);
         else inSight.delete(e.target);
         syncVideo(e.target);
       }
-    }, {threshold: [0, .25]});
+    }, {rootMargin: '180px 0px', threshold: [0, .05]});
     vids.forEach(v => {
+      v.muted = v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
       v.style.opacity = '0';
-      v.addEventListener('playing', () => { v.style.transition = 'opacity .4s'; v.style.opacity = '1'; });
+      const show = () => { v.style.transition = 'opacity .4s'; v.style.opacity = '1'; };
+      v.addEventListener('playing', show);
+      v.addEventListener('timeupdate', () => { if (v.currentTime > 0 && v.style.opacity !== '1') show(); }, { passive: true });
+      v.addEventListener('loadeddata', () => syncVideo(v));
+      v.addEventListener('canplay', () => syncVideo(v));
+      if (!v.paused && v.readyState >= 2) show();
+      const scr = v.closest('.scr');
+      if (scr) scr.addEventListener('click', (ev) => {
+        if (ev.target.closest('button,a,iframe')) return;
+        if (motion && !v.dataset.hold && v.paused) { inSight.add(v); tryPlay(v); }
+      });
+      const r = v.getBoundingClientRect();
+      if (r.top < innerHeight + 180 && r.bottom > -180) { inSight.add(v); syncVideo(v); }
       vio.observe(v);
     });
     document.addEventListener('visibilitychange', syncVideos);
+    // Secours iOS Safari (mode économie d'énergie ou autoplay différé) : relance dès qu'un geste a lieu si une vidéo visible reste en pause.
+    const unlock = () => {
+      let need = false;
+      for (const v of inSight) if (v.paused && !v.dataset.hold) { need = true; tryPlay(v); }
+      if (!need && vids.every(v => !inSight.has(v) || !v.paused)) return;
+    };
+    addEventListener('touchstart', unlock, { passive: true });
+    addEventListener('pointerdown', unlock, { passive: true });
   }
 
   // apparitions au défilement
@@ -1894,11 +1935,21 @@ html.motion .stage.rv.in{transform:none}
   let mode = 'idle', since = 0, until = 0, side = 1, look = null, gaze = 0, last = 0, raf = 0, on = false, next = 3;
   const now = () => performance.now() / 1000;
   const centerOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
+  let homeBox = null, scrBox = null, boxDirty = true, lastTr = '';
+  const syncBoxes = () => {
+    if (!boxDirty && homeBox && scrBox) return;
+    homeBox = centerOf(home);
+    scrBox = scr.getBoundingClientRect();
+    boxDirty = false;
+  };
+  const markDirty = () => { boxDirty = true; };
+  addEventListener('scroll', markDirty, { passive: true });
+  addEventListener('resize', markDirty, { passive: true });
   const clampTo = (v, a, b) => Math.max(a, Math.min(b, v));
   // vise un point de l'écran (coordonnées de la fenêtre) : on en déduit le décalage depuis la place d'origine du robot
-  const aimAt = (px, py, h = centerOf(home)) => { T.x = px - h.x; T.y = py - h.y; side = px < h.x ? 1 : -1; };
-  const visit = () => { mode = 'visit'; since = now(); until = since + 5.6; };
-  const peek = (x, y) => { mode = 'peek'; since = now(); until = since + 2.2; look = { x, y }; };
+  const aimAt = (px, py, h) => { if (!h) { syncBoxes(); h = homeBox; } T.x = px - h.x; T.y = py - h.y; side = px < h.x ? 1 : -1; };
+  const visit = () => { boxDirty = true; mode = 'visit'; since = now(); until = since + 5.6; };
+  const peek = (x, y) => { boxDirty = true; mode = 'peek'; since = now(); until = since + 2.2; look = { x, y }; };
   function frame(ms) {
     raf = 0;
     const t = ms / 1000, dt = Math.min(0.05, last ? t - last : 0.016);
@@ -1909,15 +1960,17 @@ html.motion .stage.rv.in{transform:none}
       T.r = -6 + 3 * Math.sin(t * 0.5) + gaze * 8; T.s = 1;
       if (n > next && !bot.classList.contains('held')) visit();
     } else if (mode === 'visit') {
-      const c = scr.getBoundingClientRect(), e = n - since;
+      syncBoxes();
+      const c = scrBox, e = n - since;
       // il se penche par-dessus le bord haut-droit de l'écran (tout près de son coin) et le regarde en hochant la tête
-      aimAt(c.left + c.width * 0.8 + 5 * Math.sin(e * 1.5), c.top + c.height * 0.1 + 3 * Math.sin(e * 3.2));
+      aimAt(c.left + c.width * 0.8 + 5 * Math.sin(e * 1.5), c.top + c.height * 0.1 + 3 * Math.sin(e * 3.2), homeBox);
       T.r = side * -16 + 3 * Math.sin(e * 2.2);
       T.s = 1.08;
       if (e > 4.9) { T.y -= 7; T.s = 1.12; }          // petit saut content avant de repartir
       if (n > until) { mode = 'idle'; next = n + 11 + Math.random() * 4; }
     } else if (mode === 'peek') {
-      const h = centerOf(home), dx = look.x - h.x, dy = look.y - h.y, d = Math.hypot(dx, dy) || 1;
+      syncBoxes();
+      const h = homeBox, dx = look.x - h.x, dy = look.y - h.y, d = Math.hypot(dx, dy) || 1;
       // un petit pas vers le doigt (90 px au plus) en se tournant vers lui
       const step = Math.min(90, d * 0.35);
       aimAt(h.x + (dx / d) * step, h.y + (dy / d) * step + 2 * Math.sin((n - since) * 4), h);
@@ -1931,15 +1984,16 @@ html.motion .stage.rv.in{transform:none}
       v[1] += (kk * (target - v[0]) - c * v[1]) * dt;
       v[0] += v[1] * dt;
     }
-    bot.style.transform = `translate3d(${S.x[0].toFixed(2)}px,${S.y[0].toFixed(2)}px,0) rotate(${S.r[0].toFixed(2)}deg) scale(${S.s[0].toFixed(3)})`;
+    const tr = `translate3d(${S.x[0].toFixed(2)}px,${S.y[0].toFixed(2)}px,0) rotate(${S.r[0].toFixed(2)}deg) scale(${S.s[0].toFixed(3)})`;
+    if (tr !== lastTr) { bot.style.transform = lastTr = tr; }
     if (on) raf = requestAnimationFrame(frame);
   }
-  const start = () => { if (!on && !document.hidden) { on = true; last = 0; raf = requestAnimationFrame(frame); } };
+  const start = () => { if (!on && !document.hidden) { boxDirty = true; on = true; last = 0; raf = requestAnimationFrame(frame); } };
   const stop = () => { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
   let inside = false;
   const syncBot = () => {
     if (inside && !document.hidden && document.documentElement.classList.contains('motion')) start();
-    else { stop(); bot.style.removeProperty('transform'); }
+    else { stop(); lastTr = ''; bot.style.removeProperty('transform'); }
   };
   new IntersectionObserver(es => { inside = es[es.length - 1].isIntersecting; syncBot(); }).observe(hero);
   document.addEventListener('visibilitychange', syncBot);
@@ -1947,8 +2001,8 @@ html.motion .stage.rv.in{transform:none}
   // la souris : il tourne la tête vers elle
   hero.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    const h = centerOf(home);
-    gaze = clampTo((e.clientX - h.x) / 420, -1, 1);
+    syncBoxes();
+    gaze = clampTo((e.clientX - homeBox.x) / 420, -1, 1);
   }, { passive: true });
   hero.addEventListener('pointerleave', () => { gaze = 0; });
   // toucher ou clic : sur le téléphone il vient regarder l'écran, ailleurs il accourt voir l'endroit touché
@@ -1964,7 +2018,7 @@ html.motion .stage.rv.in{transform:none}
    le texte du haut au chargement, et chaque élément [data-type] quand il arrive à l'écran ---------- */
 (() => {
   if (!document.documentElement.classList.contains('motion')) return;
-  const typer = (el, slow) => {
+  const typer = (el, slow, keepCaret = true) => {
     const text = el.textContent.replace(/\s+/g, ' ').trim();
     el.textContent = '';
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
@@ -1980,6 +2034,7 @@ html.motion .stage.rv.in{transform:none}
     el.append(sr, vis, caret);
     // le curseur se pose juste après la dernière lettre tapée (position calculée : le texte ne bouge jamais)
     const place = (c, before) => {
+      if (!caret.isConnected) return;
       const pr = el.getBoundingClientRect(), r = c.getBoundingClientRect();
       caret.style.left = `${(before ? r.left : r.right) - pr.left + 1}px`;
       caret.style.top = `${r.top - pr.top + r.height * 0.1}px`;
@@ -1987,7 +2042,11 @@ html.motion .stage.rv.in{transform:none}
     };
     let i = 0;
     const step = () => {
-      if (i >= chars.length) { caret.classList.add('blink'); return; }
+      if (i >= chars.length) {
+        if (keepCaret) caret.classList.add('blink');
+        else caret.remove();
+        return;
+      }
       const c = chars[i++];
       c.classList.add('on');
       place(c);
@@ -1999,7 +2058,7 @@ html.motion .stage.rv.in{transform:none}
     return (after) => setTimeout(() => { caret.classList.add('on'); place(chars[0], true); setTimeout(step, slow ? 350 : 250); }, after);
   };
   const sub = document.querySelector('.hero-sub');
-  if (sub) typer(sub, false)(900);
+  if (sub) typer(sub, false, false)(900);
   if (!('IntersectionObserver' in window)) return;
   for (const el of document.querySelectorAll('[data-type]')) {
     const go = typer(el, true);
@@ -2008,7 +2067,7 @@ html.motion .stage.rv.in{transform:none}
   }
 })();
 </script>
-<script type="module" src="glass/dist/islands.js?v=projets2"></script>
+<script type="module" src="glass/dist/islands.js?v=projets3"></script>
 
 </body>
 </html>
