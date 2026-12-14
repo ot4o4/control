@@ -330,6 +330,38 @@ html.motion .par .held{cursor:grabbing}
 .bio-grid{display:grid;grid-template-columns:minmax(250px,360px) 1fr;gap:clamp(28px,4vw,68px);align-items:start}
 .bio-fig{margin:0;padding:14px 14px 0;border-radius:22px;background:#fbfbf7;box-shadow:0 40px 70px -36px rgba(4,20,80,.8)}
 .bio-fig img{width:100%;height:auto;display:block;border-radius:12px}
+/* le dessin animé de l'intérieur (svg.pl posé exactement sur l'image, fondu dans le papier en « multiply ») */
+.bio-art{position:relative}
+.bio-art .pl{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;pointer-events:none;mix-blend-mode:multiply;display:none}
+html.motion .bio-art .pl{display:block}
+.pl *{transform-box:view-box}
+html.motion .pl-cone{animation:plFlicker 6s linear infinite}
+html.motion .pl-bulb{transform-origin:570px 340px;animation:plBulb 6s ease-in-out infinite}
+html.motion .pl-screen{animation:plScreen 7s ease-in-out infinite}
+.pl-build path{stroke-dasharray:1;stroke-dashoffset:1;opacity:.75}
+html.motion .pl-build .b1{animation:plDraw 9s var(--ease) infinite}
+html.motion .pl-build .b2{animation:plDraw 9s var(--ease) .5s infinite}
+html.motion .pl-build .b3{animation:plDraw 9s var(--ease) 1s infinite}
+.pl-build .b4{stroke-dasharray:none;stroke-dashoffset:0;opacity:0}
+html.motion .pl-build .b4{animation:plMarks 9s ease infinite}
+.pl-smoke path{stroke-dasharray:.3 1;stroke-dashoffset:.3;opacity:0}
+html.motion .pl-smoke .s1{animation:plSmoke 3.6s ease-in infinite}
+html.motion .pl-smoke .s2{animation:plSmoke 3.6s ease-in 1.2s infinite}
+html.motion .pl-smoke .s3{animation:plSmoke 3.6s ease-in 2.4s infinite}
+.pl-sparks path{opacity:0;transform-origin:515px 577px}
+html.motion .pl-sparks path{animation:plSpark 2.4s ease-out infinite}
+html.motion .pl-sparks .k2{animation-delay:.06s}
+html.motion .pl-sparks .k3{animation-delay:.12s}
+html.motion .pl-sparks .k4{animation-delay:1.3s}
+html.motion .pl-sparks .k5{animation-delay:1.36s}
+.off .pl *{animation-play-state:paused}
+@keyframes plFlicker{0%,38%,47%,100%{opacity:.8}40%{opacity:.35}41.5%{opacity:.9}43%{opacity:.5}45%{opacity:.85}}
+@keyframes plBulb{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes plScreen{0%,18%,82%,100%{opacity:0}28%,70%{opacity:.42}}
+@keyframes plDraw{0%{stroke-dashoffset:1;opacity:.75}28%,72%{stroke-dashoffset:0;opacity:.75}86%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes plMarks{0%,24%{opacity:0}32%,72%{opacity:.8}86%,100%{opacity:0}}
+@keyframes plSmoke{0%{stroke-dashoffset:.3;opacity:0;transform:translateX(0)}15%{opacity:.55}100%{stroke-dashoffset:-1;opacity:0;transform:translateX(6px)}}
+@keyframes plSpark{0%{opacity:0;transform:scale(.2)}3%{opacity:1}14%{opacity:0;transform:scale(1.25)}100%{opacity:0;transform:scale(1.25)}}
 .bio-fig figcaption{padding:13px 6px 15px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#3a3f55}
 .bio-copy{max-width:56ch}
 .bio-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lilac-hi)}
@@ -415,7 +447,9 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
    autour de lui et rejoint ses bords par deux arrondis en S. Tout découle de --check et --gap. */
 @supports (clip-path: shape(from 0 0, hline to 1px)) {
   .qs{filter:drop-shadow(0 16px 20px rgba(5,20,80,.3))}
-  .q{--check:26px;--gap:4px;--r:calc(var(--check) / 2 + var(--gap));--k:22px;position:relative;box-shadow:none;
+  .q{--check:26px;--gap:4px;--r:calc(var(--check) / 2 + var(--gap));--k:22px;position:relative;isolation:isolate;background:transparent;box-shadow:none}
+  /* seul le fond est découpé (comme border-shape) : le bouton reste visible dans l'encoche */
+  .q::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--white);
     clip-path:shape(from 0 var(--k), arc to var(--k) 0 of var(--k) cw,
       hline to calc(100% - var(--r) * 3),
       arc to calc(100% - var(--r) * 2) var(--r) of var(--r) cw,
@@ -659,7 +693,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.178, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -1009,7 +1043,42 @@ html.motion .stage.rv.in{transform:none}
   <section class="bio field live-sec" id="bio" aria-labelledby="bio-h">
     <div class="wrap bio-grid">
       <figure class="bio-fig rv">
-        <img src="img/otlabs-portrait.webp" alt="OTlabs à son établi, portrait dessiné comme un plan technique" width="876" height="1168" loading="lazy" decoding="async">
+        <div class="bio-art">
+          <img src="img/otlabs-portrait.webp" alt="OTlabs à son établi, portrait dessiné comme un plan technique" width="876" height="1168" loading="lazy" decoding="async">
+          <!-- le dessin s'anime, au crayon : la lampe s'allume et vacille, le fer à souder fume et crépite,
+               les traits de construction se retracent autour de la tête, l'écran du téléphone s'allume en bleu Control.
+               Coordonnées = pixels de l'image (876 × 1168). -->
+          <svg class="pl" viewBox="0 0 876 1168" aria-hidden="true">
+            <defs>
+              <radialGradient id="plBulb"><stop offset="0" stop-color="#ffcf5c"/><stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/></radialGradient>
+              <linearGradient id="plCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e" stop-opacity=".85"/><stop offset=".75" stop-color="#ffe2a1" stop-opacity=".25"/><stop offset="1" stop-color="#ffe2a1" stop-opacity="0"/></linearGradient>
+              <clipPath id="plPhone"><polygon points="770,428 800,425 772,512 742,512"/></clipPath>
+            </defs>
+            <g class="pl-lamp">
+              <polygon class="pl-cone" points="533,342 608,342 730,590 410,590" fill="url(#plCone)"/>
+              <circle class="pl-bulb" cx="570" cy="340" r="40" fill="url(#plBulb)"/>
+            </g>
+            <g clip-path="url(#plPhone)"><rect class="pl-screen" x="735" y="418" width="72" height="100" fill="#146deb"/></g>
+            <g class="pl-build" fill="none" stroke="#1e1e1e" stroke-width="1.3" stroke-linecap="round" vector-effect="non-scaling-stroke">
+              <path class="b1" pathLength="1" d="M113.5 291A158 158 0 0 1 398.8 266" vector-effect="non-scaling-stroke"/>
+              <path class="b2" pathLength="1" d="M108 237A188 188 0 0 1 356 182" vector-effect="non-scaling-stroke"/>
+              <path class="b3" pathLength="1" d="M150 160H372" vector-effect="non-scaling-stroke"/>
+              <path class="b4" d="M150 152v16M372 152v16M392 266h14M399 259v14M106 291h14M113 284v14" vector-effect="non-scaling-stroke"/>
+            </g>
+            <g class="pl-smoke" fill="none" stroke="#2c2c2c" stroke-width="1.4" stroke-linecap="round">
+              <path class="s1" pathLength="1" d="M515 566c-9-13 9-24 1-38s-13-25-1-40-6-27 2-40" vector-effect="non-scaling-stroke"/>
+              <path class="s2" pathLength="1" d="M519 568c8-12-8-22 2-35s11-24-1-38 7-25-2-36" vector-effect="non-scaling-stroke"/>
+              <path class="s3" pathLength="1" d="M512 567c-6-10 6-20-1-31s-10-22 1-33" vector-effect="non-scaling-stroke"/>
+            </g>
+            <g class="pl-sparks" stroke="#111" stroke-width="1.5" stroke-linecap="round">
+              <path class="k1" d="M528 570l14-9" vector-effect="non-scaling-stroke"/>
+              <path class="k2" d="M530 580l17 2" vector-effect="non-scaling-stroke"/>
+              <path class="k3" d="M524 589l11 11" vector-effect="non-scaling-stroke"/>
+              <path class="k4" d="M516 563l2-16" vector-effect="non-scaling-stroke"/>
+              <path class="k5" d="M505 570l-12-8" vector-effect="non-scaling-stroke"/>
+            </g>
+          </svg>
+        </div>
         <figcaption>OTlabs · atelier d’électronique et de logiciel</figcaption>
       </figure>
       <div class="bio-copy">
@@ -1149,7 +1218,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>© 2026 OTlabs — tous droits réservés</span>
-      <span>Version 10.178</span>
+      <span>Version 10.177</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -1158,9 +1227,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/control-serveur-windows-macos-10.178.zip', name: 'Control-serveur-Windows-macOS-10.178.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/control-serveur-linux-10.178.zip', name: 'Control-serveur-Linux-10.178.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/Control-10.178.apk', name: 'Control-10.178.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-windows-macos-10.177.zip', name: 'Control-serveur-Windows-macOS-10.177.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-linux-10.177.zip', name: 'Control-serveur-Linux-10.177.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/Control-10.177.apk', name: 'Control-10.177.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
