@@ -122,6 +122,10 @@ html.motion .brand-word::after{opacity:1;animation:brand-caret .9s steps(1,end) 
 .menu a{position:relative;padding:9px 14px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;color:var(--white);opacity:.86;transition:background .2s,opacity .2s}
 .menu a:hover{opacity:1;background:rgba(255,255,255,.12)}
 .menu a.on{opacity:1;background:rgba(16,17,30,.32)}
+/* menu et bouton « Télécharger » de l'en-tête : même police que le mot Control du logo */
+.menu a,#glass-top a,#glass-top .btn{font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.02em;font-synthesis:none;
+  -webkit-text-stroke:.3px currentColor;paint-order:stroke fill}
+.menu a{font-size:14px}
 .top .btn{min-height:42px;padding:0 20px;font-size:15px}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lilac),#fff)}
 
@@ -149,6 +153,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 
 /* ---------- téléphone : la vraie interface (film) dans un cadre ---------- */
 .stage{position:relative}
+[data-tilt]{touch-action:pan-y}
 .tilt{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));will-change:transform}
 .phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:855/1761;container-type:inline-size;
   background:url(img/phone/frame.webp) center/100% 100% no-repeat;
@@ -166,17 +171,17 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 /* téléphone du haut : la pub TikTok (@otcomp.a) en plein écran, avec le son et le lecteur officiel de TikTok à la demande */
 .pub-phone .app,.pub-phone .app-poster{top:0;height:100%}
 .pub-phone iframe{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:#000}
-.pub-ctl{position:absolute;z-index:5;left:4.5cqw;top:44%;display:flex;flex-direction:column;gap:3.8cqw;pointer-events:none}
-.pub-b{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:1.3cqw;padding:0;border:0;background:none;color:#fff;
-  font:700 3.5cqw/1 var(--ui);letter-spacing:.01em;cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.75)}
-.pub-b i{width:12.5cqw;height:12.5cqw;border-radius:50%;display:grid;place-items:center;background:rgba(16,17,30,.62);border:1px solid rgba(255,255,255,.26);
-  box-shadow:0 6px 14px -6px rgba(0,0,0,.55);transition:background .2s,color .2s,transform .2s var(--ease)}
-.pub-b svg{width:5.8cqw;height:5.8cqw}
-.pub-b:hover i{background:rgba(16,17,30,.86)}
-.pub-b:active i{transform:scale(.92)}
-.pub-b[aria-pressed="true"] i{background:var(--white);color:var(--navy);border-color:var(--white)}
-.pub-b:focus-visible{outline:none}
-.pub-b:focus-visible i{outline:3px solid var(--white);outline-offset:2px}
+.pub-ctl{position:absolute;z-index:5;left:0;right:0;bottom:5.5cqw;display:flex;justify-content:center;gap:2.6cqw;pointer-events:none}
+.pub-b{pointer-events:auto;display:inline-flex;align-items:center;gap:1.8cqw;height:10.5cqw;padding:0 4cqw 0 3.4cqw;border-radius:999px;
+  border:1px solid rgba(255,255,255,.26);background:rgba(16,17,30,.66);color:#fff;font:600 4.2cqw/1 var(--ui);letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.6);transition:background .2s,color .2s,transform .2s var(--ease)}
+.pub-b i{display:grid;place-items:center}
+.pub-b svg{width:5.2cqw;height:5.2cqw}
+.pub-b:hover{background:rgba(16,17,30,.88)}
+.pub-b:active{transform:scale(.94)}
+.pub-b[aria-pressed="true"]{background:var(--white);color:var(--navy);border-color:var(--white)}
+/* lecteur TikTok ouvert : il laisse la bande du bas aux deux boutons (ses propres commandes restent visibles) */
+.pub-phone iframe{height:calc(100% - 19cqw)}
 #pubSnd .i-on,#pubSnd[aria-pressed="true"] .i-off{display:none}
 #pubSnd[aria-pressed="true"] .i-on{display:block}
 
@@ -1226,7 +1231,6 @@ html.motion .stage.rv.in{transform:none}
 /* ---------- la page vit : films, apparitions, parallaxe, inclinaison, compteurs ---------- */
 (() => {
   const motion = document.documentElement.classList.contains('motion');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const IO = 'IntersectionObserver' in window;
 
   // films de la vraie appli : ne tournent que visibles (et jamais si « réduire les animations »)
@@ -1343,17 +1347,23 @@ html.motion .stage.rv.in{transform:none}
   addEventListener('resize', ask);
   ask();
 
-  // inclinaison des téléphones vers le pointeur (souris seulement)
-  if (motion && fine) {
+  // inclinaison des téléphones vers le pointeur : la souris partout dans la section,
+  // le doigt (ou le stylet) quand il touche le téléphone et tant qu'il glisse dessus ; au lâcher, le téléphone revient
+  if (motion) {
     for (const t of tilts) {
       const zone = t.st.closest('section') || t.st;
-      zone.addEventListener('pointermove', (e) => {
+      const aim = (e) => {
         const r = t.st.getBoundingClientRect();
         t.mx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
         t.my = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
         ask();
-      });
-      zone.addEventListener('pointerleave', () => { t.mx = 0; t.my = 0; ask(); });
+      };
+      const rest = () => { t.mx = 0; t.my = 0; ask(); };
+      zone.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') aim(e); });
+      zone.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); });
+      t.st.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') aim(e); });
+      t.st.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') aim(e); });
+      for (const ev of ['pointerup', 'pointercancel']) t.st.addEventListener(ev, (e) => { if (e.pointerType !== 'mouse') setTimeout(rest, 260); });
     }
   }
 
