@@ -1394,18 +1394,56 @@ html.motion .stage.rv.in{transform:none}
       sec.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') restP(); });
       for (const ev of ['pointerup', 'pointercancel']) sec.addEventListener(ev, (e) => { if (e.pointerType !== 'mouse') setTimeout(restP, 450); });
     }
-    // un objet touché ou cliqué rebondit ; la souris qui passe dessus le fait frétiller (ajouté à son ondulation, composite « add »)
-    const poke = (el, big) => {
-      if (!el.animate) return;
-      const r = (Math.random() < 0.5 ? -1 : 1) * (big ? 14 : 7);
-      el.animate(big
-        ? [{ transform: 'scale(1) rotate(0deg)' }, { transform: `scale(1.24) rotate(${r}deg)`, offset: 0.35 }, { transform: `scale(.94) rotate(${-r / 3}deg)`, offset: 0.7 }, { transform: 'scale(1) rotate(0deg)' }]
-        : [{ transform: 'rotate(0deg)' }, { transform: `rotate(${r}deg)`, offset: 0.3 }, { transform: `rotate(${-r * 0.6}deg)`, offset: 0.65 }, { transform: 'rotate(0deg)' }],
-        { duration: big ? 640 : 520, easing: 'cubic-bezier(.3,1.4,.5,1)', composite: 'add' });
+    // chaque objet a sa réaction : au toucher ou au clic (tap) et au survol de la souris (hover).
+    // Les images s'ajoutent à l'ondulation en cours (composite « add »), donc rien ne saute.
+    const T = (o) => ({ transform: o });
+    const MOVES = {
+      bot: {      // le robot saute et s'écrase à l'atterrissage ; au survol il penche la tête, curieux
+        tap: [T('none'), T('translateY(-34px) rotate(-6deg) scale(.96,1.06)'), T('translateY(0) scale(1.14,.86)'), T('translateY(-8px) scale(.97,1.03)'), T('none')],
+        hover: [T('none'), T('rotate(-12deg)'), T('rotate(9deg)'), T('rotate(-4deg)'), T('none')], d: 700 },
+      remote: {   // la télécommande fait un tour complet ; au survol elle « zappe » (secousse)
+        tap: [T('none'), T('rotate(200deg) scale(1.12)'), T('rotate(360deg) scale(1)')],
+        hover: [T('none'), T('translateX(-5px) rotate(-4deg)'), T('translateX(5px) rotate(4deg)'), T('translateX(-3px)'), T('none')], d: 720 },
+      monitor: {  // l'écran tremble comme une gelée ; au survol il s'allume (éclat)
+        tap: [T('none'), T('scale(1.18,.84)'), T('scale(.88,1.12)'), T('scale(1.07,.95)'), T('scale(.98,1.02)'), T('none')],
+        hover: [{ filter: 'brightness(1)' }, { filter: 'brightness(1.45) saturate(1.2)' }, { filter: 'brightness(1)' }], d: 680 },
+      speaker: {  // l'enceinte bat deux fois, comme une basse ; au survol un seul battement
+        tap: [T('none'), T('scale(1.2)'), T('scale(.96)'), T('scale(1.13)'), T('none')],
+        hover: [T('none'), T('scale(1.09)'), T('none')], d: 560 },
+      cursor: {   // le curseur fait un double clic ; au survol il pointe vers l'avant
+        tap: [T('none'), T('scale(.8) translate(3px,3px)'), T('none'), T('scale(.8) translate(3px,3px)'), T('none')],
+        hover: [T('none'), T('translate(-7px,-7px) rotate(-6deg)'), T('none')], d: 520 },
+      key: {      // les touches s'enfoncent et remontent ; au survol elles se soulèvent
+        tap: [T('none'), T('translateY(10px) scale(1.04,.86)'), T('translateY(-4px) scale(.98,1.03)'), T('none')],
+        hover: [T('none'), T('translateY(-8px)'), T('none')], d: 420 },
+      mouse: {    // la souris file d'un côté puis revient ; au survol elle remue la queue
+        tap: [T('none'), T('translateX(-26px) rotate(-10deg)'), T('translateX(18px) rotate(8deg)'), T('translateX(-6px) rotate(-2deg)'), T('none')],
+        hover: [T('none'), T('rotate(6deg)'), T('rotate(-6deg)'), T('none')], d: 760 },
+      live: {     // « En direct » : pouls (deux battements) ; au survol un petit saut
+        tap: [T('none'), T('scale(1.16)'), T('scale(1)'), T('scale(1.1)'), T('none')],
+        hover: [T('none'), T('translateY(-6px)'), T('none')], d: 620 },
+      cmd: {      // « Chaque commande affichée » : tremblote comme un texte qu'on tape ; au survol glisse vers la droite
+        tap: [T('none'), T('translateX(-6px)'), T('translateX(6px)'), T('translateX(-4px)'), T('translateX(4px)'), T('translateX(-2px)'), T('none')],
+        hover: [T('none'), T('translateX(8px)'), T('none')], d: 520 },
+      kbd: {      // « Clavier · Souris · Raccourcis » : « tada » ; au survol petite bascule
+        tap: [T('none'), T('scale(.92) rotate(-3deg)'), T('scale(1.12) rotate(3deg)'), T('scale(1.12) rotate(-3deg)'), T('scale(1.12) rotate(2deg)'), T('none')],
+        hover: [T('none'), T('rotate(-3deg)'), T('rotate(2deg)'), T('none')], d: 700 },
+    };
+    const kindOf = (o) => {
+      if (o.classList.contains('chip')) return o.closest('.par-env') ? 'live' : o.classList.contains('kbd') ? 'kbd' : 'cmd';
+      const n = (o.getAttribute('src') || '').split('/').pop().replace(/\.\w+$/, '');
+      return n.startsWith('key') ? 'key' : n;
+    };
+    const poke = (o, how) => {
+      const m = MOVES[o.dataset.kind];
+      if (!m || !o.animate) return;
+      if (o._poke) o._poke.cancel();
+      o._poke = o.animate(m[how], { duration: how === 'tap' ? m.d : Math.round(m.d * 0.8), easing: 'cubic-bezier(.3,1.25,.5,1)', composite: 'add' });
     };
     for (const o of document.querySelectorAll('.par:not(.back) .obj, .par .chip')) {
-      o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') poke(o, false); });
-      o.addEventListener('pointerdown', () => poke(o, true));
+      o.dataset.kind = kindOf(o);
+      o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') poke(o, 'hover'); });
+      o.addEventListener('pointerdown', () => poke(o, 'tap'));
     }
   }
 
