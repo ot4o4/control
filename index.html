@@ -525,10 +525,15 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 /* verre liquide (GlassCard, glass/src/main.tsx) sous le contenu : monté, il remplace le fond blanc */
 .proj-glass{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
-.proj-card.glassed{background:transparent;box-shadow:none}
-.proj-card.glassed .proj-body small{color:#1d2140}
+.proj-card.glassed{background:transparent;box-shadow:none;color:#fff}
+.proj-card.glassed .proj-body small{color:rgba(255,255,255,.8)}
+.proj-card.glassed .proj-go{color:#fff;opacity:.85}
+.proj-card.glassed .proj-tag{background:rgba(255,255,255,.14);color:#fff}
+/* même verre que le bouton « Télécharger » de l'en-tête ; sans WebGL2 (ou avant le premier dessin), le même aspect en CSS */
+.proj-glass-host{position:absolute;inset:0;border-radius:inherit;box-shadow:0 18px 36px -22px rgba(0,8,40,.6)}
+.proj-glass-host:not([data-glass-ready]){background:rgba(8,26,80,.34);border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 36px -22px rgba(0,8,40,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 /* avant le premier dessin du verre (et sans WebGL2) : même verre clair, y compris quand l'appareil est en mode sombre */
-@media (prefers-color-scheme:dark){.proj-glass [data-glass-host]:not([data-glass-ready]){background-color:rgb(255 255 255 / .4);border-color:transparent;color:var(--navy)}}
 .proj .wrap{position:relative}
 .proj .disc.a{width:460px;height:460px;left:-160px;top:22%}
 .proj .disc.b{width:380px;height:380px;right:-120px;top:48%}
