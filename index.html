@@ -209,7 +209,14 @@ html.motion .par .held{cursor:grabbing}
 .hero .tools{margin:clamp(16px,2vw,24px) 0 0;font-size:clamp(20px,2.3vw,31px);line-height:1.25;text-wrap:balance}
 .hero-sub{margin:18px 0 0;max-width:560px;font-size:clamp(14.5px,1.35vw,16.5px);line-height:1.65;text-wrap:pretty;
   /* même police que le bouton « Télécharger » de l'en-tête et le mot Control */
-  font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.01em;font-synthesis:none;-webkit-text-stroke:.2px currentColor;paint-order:stroke fill}
+  font-family:"Departure Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.01em;font-synthesis:none;position:relative}
+/* frappe lettre à lettre (script « texte du haut tapé ») : les lettres sont déjà à leur place, seule leur opacité change */
+.ty-c{opacity:0}
+.ty-c.on{opacity:1}
+.ty-caret{position:absolute;left:0;top:0;width:.52em;height:1em;background:currentColor;pointer-events:none;opacity:0}
+.ty-caret.on{opacity:1}
+html.motion .ty-caret.blink{animation:brand-caret .9s steps(1,end) infinite}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cta{margin:30px 0 0;display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:6px;border-radius:999px;background:var(--navy);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 26px 50px -24px rgba(6,20,70,.7)}
 .glass-slot{display:inline-flex;align-items:center}
@@ -290,7 +297,9 @@ html.motion .par .held{cursor:grabbing}
       hline to var(--k), arc to 0 calc(100% - var(--k)) of var(--k) cw, close)}
   .feats li:hover{background:transparent;border-color:transparent}
   .feats li:hover::before{background:rgba(10,30,110,.4)}
-  .feats .ic{margin:-14px 0 0 -14px}
+  .feats li{padding-top:10px}
+  .feats li > div{padding-top:2px}
+  .feats .ic{margin:-10px 0 0 -14px}
   .feats li:hover .ic{transform:scale(1.05)}
 }
 .chip.kbd{gap:16px}
@@ -1874,6 +1883,42 @@ html.motion .stage.rv.in{transform:none}
     if (el.closest('.phone')) visit(); else peek(e.clientX, e.clientY);
   }, { passive: true });
   bot.addEventListener('pointerdown', () => { if (mode === 'idle') next = now() + 8; });
+})();
+
+/* ---------- texte du haut tapé lettre à lettre, puis le curseur clignote (comme le mot Control) ---------- */
+(() => {
+  const p = document.querySelector('.hero-sub');
+  if (!p || !document.documentElement.classList.contains('motion')) return;
+  const text = p.textContent.replace(/\s+/g, ' ').trim();
+  p.textContent = '';
+  const sr = document.createElement('span');
+  sr.className = 'vh';
+  sr.textContent = text;                       // lu d'un seul tenant par les lecteurs d'écran
+  const vis = document.createElement('span');
+  vis.setAttribute('aria-hidden', 'true');
+  const chars = Array.from(text, (ch) => { const s = document.createElement('span'); s.className = 'ty-c'; s.textContent = ch; vis.appendChild(s); return s; });
+  const caret = document.createElement('span');
+  caret.className = 'ty-caret';
+  caret.setAttribute('aria-hidden', 'true');
+  p.append(sr, vis, caret);
+  // le curseur se pose juste après la dernière lettre tapée (position calculée : le texte ne bouge jamais)
+  const place = (el, before) => {
+    const pr = p.getBoundingClientRect(), r = el.getBoundingClientRect();
+    caret.style.left = `${(before ? r.left : r.right) - pr.left + 1}px`;
+    caret.style.top = `${r.top - pr.top + r.height * 0.1}px`;
+    caret.style.height = `${r.height * 0.8}px`;
+  };
+  let i = 0;
+  const step = () => {
+    if (i >= chars.length) { caret.classList.add('blink'); return; }
+    const c = chars[i++];
+    c.classList.add('on');
+    place(c);
+    const ch = c.textContent;
+    setTimeout(step, /[.:!?]/.test(ch) ? 280 : ch === ',' ? 150 : ch === ' ' ? 30 : 14 + Math.random() * 20);
+  };
+  setTimeout(() => { caret.classList.add('on'); place(chars[0], true); setTimeout(step, 250); }, 900);
+  addEventListener('resize', () => { if (i) place(chars[i - 1]); else place(chars[0], true); });
 })();
 </script>
 <script type="module" src="glass/dist/islands.js"></script>
