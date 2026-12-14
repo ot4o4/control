@@ -194,6 +194,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .hero .stage .par-env{right:calc(50% + var(--pw) * .18)}
 .hero .stage .par-cmd{left:calc(50% - var(--pw) * .16)}
 .obj{width:var(--s,110px);height:auto;filter:drop-shadow(0 22px 26px rgba(4,20,90,.38))}
+.par .obj,.par .chip{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 
 /* ---------- héros ---------- */
 .hero{padding:clamp(40px,6vw,76px) 0 clamp(48px,6.8vw,84px);overflow:hidden;overflow:clip}
@@ -627,7 +628,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.178, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -1108,7 +1109,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>© 2026 OTlabs — tous droits réservés</span>
-      <span>Version 10.178</span>
+      <span>Version 10.177</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -1117,9 +1118,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/control-serveur-windows-macos-10.178.zip', name: 'Control-serveur-Windows-macOS-10.178.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/control-serveur-linux-10.178.zip', name: 'Control-serveur-Linux-10.178.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/Control-10.178.apk', name: 'Control-10.178.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-windows-macos-10.177.zip', name: 'Control-serveur-Windows-macOS-10.177.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-linux-10.177.zip', name: 'Control-serveur-Linux-10.177.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/Control-10.177.apk', name: 'Control-10.177.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
@@ -1300,7 +1301,11 @@ html.motion .stage.rv.in{transform:none}
   const bar = document.getElementById('progress');
   const links = [...document.querySelectorAll('.menu a')];
   const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
-  const pars = [...document.querySelectorAll('.par[data-speed]')].map((el) => ({ el, sp: +el.dataset.speed, st: el.closest('.stage, section') }));
+  const pars = [...document.querySelectorAll('.par[data-speed]')].map((el) => ({ el, sp: +el.dataset.speed, st: el.closest('.stage, section'), sec: el.closest('section'),
+    k: (el.classList.contains('back') ? -.55 : 1) * (.7 + Math.abs(+el.dataset.speed) * 3.2) * (+el.dataset.speed < 0 ? 1 : -1) }));
+  // pointeur par section (souris qui survole, doigt posé) : les objets flottants s'en approchent, les plus proches bougent plus
+  const ptr = new Map();
+  const ptrOf = (sec) => { let q = ptr.get(sec); if (!q) { q = { mx: 0, my: 0, cx: 0, cy: 0 }; ptr.set(sec, q); } return q; };
   const deg = (el, v) => parseFloat(el.style.getPropertyValue(v)) || 0;
   const tilts = [...document.querySelectorAll('[data-tilt]')].map((st) => {
     const el = st.querySelector('.tilt');
@@ -1323,15 +1328,21 @@ html.motion .stage.rv.in{transform:none}
       if (pending[i].getBoundingClientRect().top < vh * 0.9) { pending[i].classList.add('in'); pending.splice(i, 1); }
     }
     const sk = innerWidth < 680 ? 0.5 : 1;
+    let moving = false;
+    for (const q of ptr.values()) {
+      q.cx += (q.mx - q.cx) * 0.09; q.cy += (q.my - q.cy) * 0.09;
+      if (Math.abs(q.mx - q.cx) > 0.002 || Math.abs(q.my - q.cy) > 0.002) moving = true;
+    }
     for (const p of pars) {
       const sec = p.el.closest('section');
       if (sec && visible.size && !visible.has(sec)) continue;
       const r = p.st.getBoundingClientRect();
       const k = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh));   // -1 … 1 pendant la traversée
       const off = k * p.sp * 420 * sk;
-      p.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
+      const q = ptr.get(p.sec);
+      const dx = q ? q.cx * p.k * 24 * sk : 0, dy = q ? q.cy * p.k * 16 * sk : 0;
+      p.el.style.transform = `translate3d(${dx.toFixed(1)}px,${(off + dy).toFixed(1)}px,0)`;
     }
-    let moving = false;
     for (const t of tilts) {
       const r = t.st.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) continue;
@@ -1364,6 +1375,37 @@ html.motion .stage.rv.in{transform:none}
       t.st.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') aim(e); });
       t.st.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') aim(e); });
       for (const ev of ['pointerup', 'pointercancel']) t.st.addEventListener(ev, (e) => { if (e.pointerType !== 'mouse') setTimeout(rest, 260); });
+    }
+  }
+
+  // objets flottants : ils suivent la souris dans leur section, ou le doigt tant qu'il est posé (le défilement reste libre)
+  if (motion) {
+    const clamp = (v) => Math.max(-1, Math.min(1, v));
+    for (const sec of new Set(pars.map((p) => p.sec).filter(Boolean))) {
+      const aimP = (e) => {
+        const r = sec.getBoundingClientRect(), q = ptrOf(sec);
+        q.mx = clamp(((e.clientX - r.left) / r.width) * 2 - 1);
+        q.my = clamp(((e.clientY - r.top) / r.height) * 2 - 1);
+        ask();
+      };
+      const restP = () => { const q = ptrOf(sec); q.mx = 0; q.my = 0; ask(); };
+      sec.addEventListener('pointermove', aimP, { passive: true });
+      sec.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') aimP(e); }, { passive: true });
+      sec.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') restP(); });
+      for (const ev of ['pointerup', 'pointercancel']) sec.addEventListener(ev, (e) => { if (e.pointerType !== 'mouse') setTimeout(restP, 450); });
+    }
+    // un objet touché ou cliqué rebondit ; la souris qui passe dessus le fait frétiller (ajouté à son ondulation, composite « add »)
+    const poke = (el, big) => {
+      if (!el.animate) return;
+      const r = (Math.random() < 0.5 ? -1 : 1) * (big ? 14 : 7);
+      el.animate(big
+        ? [{ transform: 'scale(1) rotate(0deg)' }, { transform: `scale(1.24) rotate(${r}deg)`, offset: 0.35 }, { transform: `scale(.94) rotate(${-r / 3}deg)`, offset: 0.7 }, { transform: 'scale(1) rotate(0deg)' }]
+        : [{ transform: 'rotate(0deg)' }, { transform: `rotate(${r}deg)`, offset: 0.3 }, { transform: `rotate(${-r * 0.6}deg)`, offset: 0.65 }, { transform: 'rotate(0deg)' }],
+        { duration: big ? 640 : 520, easing: 'cubic-bezier(.3,1.4,.5,1)', composite: 'add' });
+    };
+    for (const o of document.querySelectorAll('.par:not(.back) .obj, .par .chip')) {
+      o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') poke(o, false); });
+      o.addEventListener('pointerdown', () => poke(o, true));
     }
   }
 
