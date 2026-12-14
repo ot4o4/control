@@ -520,7 +520,19 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 .proj .light{margin:14px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px)}
 .proj-grid{margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none;display:grid;gap:clamp(12px,1.4vw,16px);
   grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.proj-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;height:100%;padding:16px 18px;border-radius:22px;
+/* 5 cartes : sur grand ecran, deux rangees de 3 et 2, la seconde centree (plus de trou a droite) */
+@media (min-width:1000px){
+  .proj-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .proj-grid > li{grid-column:span 2}
+  .proj-grid > li:nth-child(4){grid-column:2/4}
+  .proj-grid > li:nth-child(5){grid-column:4/6}
+}
+/* entre les deux : deux colonnes, la 5e carte prend toute la largeur (pas de case vide) */
+@media (min-width:700px) and (max-width:999px){
+  .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proj-grid > li:nth-child(5){grid-column:1/-1}
+}
+.proj-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;height:100%;padding:18px;border-radius:22px;
   background:var(--white);color:var(--navy);text-decoration:none;
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 /* verre liquide (GlassCard, glass/src/main.tsx) sous le contenu : monté, il remplace le fond blanc */
@@ -543,11 +555,11 @@ a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5
 .proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
   background:var(--navy);overflow:hidden}
 .proj-logo img{width:100%;height:100%;object-fit:cover}
-.proj-logo.is-word{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.proj-logo.is-word img{object-fit:contain;padding:10px}
+.proj-logo.is-word{width:96px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.proj-logo.is-word img{object-fit:contain;padding:14px 10px}
 .proj-body{display:grid;gap:3px;min-width:0}
 .proj-body b{font-size:17px;line-height:1.25}
-.proj-body small{font-size:14.5px;line-height:1.4;color:#3b4060}
+.proj-body small{font-size:14.5px;line-height:1.45;color:#3b4060}
 .proj-go{margin-left:auto;flex:0 0 auto;color:#5b3fa0;font-weight:800;font-size:17px}
 .proj-tag{margin-left:auto;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(205,171,245,.3);
   color:#4b2f86;font-size:12.5px;font-weight:700;white-space:nowrap}
