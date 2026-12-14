@@ -195,6 +195,9 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 .hero .stage .par-cmd{left:calc(50% - var(--pw) * .16)}
 .obj{width:var(--s,110px);height:auto;filter:drop-shadow(0 22px 26px rgba(4,20,90,.38))}
 .par .obj,.par .chip{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+/* icônes déplaçables : le doigt les prend au lieu de faire défiler la page */
+html.motion .par:not(.back) .obj,html.motion .par .chip{touch-action:none;cursor:grab}
+html.motion .par .held{cursor:grabbing}
 
 /* ---------- héros ---------- */
 .hero{padding:clamp(40px,6vw,76px) 0 clamp(48px,6.8vw,84px);overflow:hidden;overflow:clip}
@@ -407,6 +410,23 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 .q::details-content{block-size:0;overflow:hidden;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
 .q[open]::details-content{block-size:auto}
 .q p{margin:0;padding:0 22px 20px;color:#3b4060;font-size:16px}
+/* coin découpé autour du « + » (effet de Diego Haz : border-shape + polygon(round), ici avec clip-path: shape(),
+   qui marche déjà dans les navigateurs) : le bouton s'installe dans le coin haut droit, la carte s'écarte de --gap
+   autour de lui et rejoint ses bords par deux arrondis en S. Tout découle de --check et --gap. */
+@supports (clip-path: shape(from 0 0, hline to 1px)) {
+  .qs{filter:drop-shadow(0 16px 20px rgba(5,20,80,.3))}
+  .q{--check:26px;--gap:4px;--r:calc(var(--check) / 2 + var(--gap));--k:22px;position:relative;box-shadow:none;
+    clip-path:shape(from 0 var(--k), arc to var(--k) 0 of var(--k) cw,
+      hline to calc(100% - var(--r) * 3),
+      arc to calc(100% - var(--r) * 2) var(--r) of var(--r) cw,
+      arc to calc(100% - var(--r)) calc(var(--r) * 2) of var(--r) ccw,
+      arc to 100% calc(var(--r) * 3) of var(--r) cw,
+      vline to calc(100% - var(--k)), arc to calc(100% - var(--k)) 100% of var(--k) cw,
+      hline to var(--k), arc to 0 calc(100% - var(--k)) of var(--k) cw, close)}
+  .q:hover{box-shadow:none}
+  .q summary{min-height:76px;padding-right:calc(var(--r) * 3 + 12px)}
+  .q summary::after{position:absolute;top:var(--gap);right:var(--gap);width:var(--check);height:var(--check);background-size:13px}
+}
 
 /* ---------- clôture ---------- */
 .closing-cta{padding:clamp(100px,12vw,170px) 0 clamp(70px,9vw,110px);text-align:center;overflow:hidden}
@@ -420,14 +440,25 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 .closing-cta .par.rem{right:3%;top:44%}
 
 /* ---------- projets livrés ---------- */
-.proj{padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,84px)}
+.proj{padding:clamp(40px,5vw,72px) 0 clamp(48px,6vw,84px);overflow:hidden;overflow:clip}
 .proj h2{font-size:clamp(36px,4.6vw,60px);line-height:1.05}
 .proj .light{margin:14px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px)}
 .proj-grid{margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none;display:grid;gap:clamp(12px,1.4vw,16px);
   grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.proj-card{display:flex;align-items:center;gap:16px;height:100%;padding:16px 18px;border-radius:22px;
+.proj-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;height:100%;padding:16px 18px;border-radius:22px;
   background:var(--white);color:var(--navy);text-decoration:none;
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
+/* verre liquide (GlassCard, glass/src/main.tsx) sous le contenu : monté, il remplace le fond blanc */
+.proj-glass{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+.proj-card.glassed{background:transparent;box-shadow:none}
+.proj-card.glassed .proj-body small{color:#1d2140}
+/* avant le premier dessin du verre (et sans WebGL2) : même verre clair, y compris quand l'appareil est en mode sombre */
+@media (prefers-color-scheme:dark){.proj-glass [data-glass-host]:not([data-glass-ready]){background-color:rgb(255 255 255 / .4);border-color:transparent;color:var(--navy)}}
+.proj .wrap{position:relative}
+.proj .disc.a{width:460px;height:460px;left:-160px;top:22%}
+.proj .disc.b{width:380px;height:380px;right:-120px;top:48%}
+.proj .glow{width:520px;height:340px;left:38%;top:44%}
+.proj .dots{left:8%;top:40%;width:84%;height:60%}
 a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5,20,80,.75)}
 .proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
   background:var(--navy);overflow:hidden}
@@ -628,7 +659,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.177, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.178, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -1039,12 +1070,17 @@ html.motion .stage.rv.in{transform:none}
 
   <!-- ===== projets livrés ===== -->
   <section class="proj field" aria-labelledby="proj-t">
+    <span class="disc a" aria-hidden="true"></span>
+    <span class="disc b" aria-hidden="true"></span>
+    <span class="glow" aria-hidden="true"></span>
+    <span class="dots" aria-hidden="true"></span>
     <div class="wrap">
       <h2 id="proj-t" class="rv">Mes projets <span class="pill">livrés</span></h2>
       <p class="light rv" style="--d:.08s">Des sites et des applis en service aujourd’hui, faits par OTlabs.</p>
       <ul class="proj-grid rv" style="--d:.14s">
         <li>
           <a class="proj-card" href="https://drc.sn/app" target="_blank" rel="noopener">
+            <span class="proj-glass" aria-hidden="true"></span>
             <span class="proj-logo"><img src="img/projets/drc-app.webp" alt="" width="128" height="128" loading="lazy"></span>
             <span class="proj-body">
               <b>Darou Rahmane Chicken</b>
@@ -1055,6 +1091,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://hermes11.vps.webdock.cloud/kya-app/" target="_blank" rel="noopener">
+            <span class="proj-glass" aria-hidden="true"></span>
             <span class="proj-logo"><img src="img/projets/kya-app.webp" alt="" width="128" height="128" loading="lazy"></span>
             <span class="proj-body">
               <b>Kya Madd</b>
@@ -1065,6 +1102,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <a class="proj-card" href="https://ot404.com" target="_blank" rel="noopener">
+            <span class="proj-glass" aria-hidden="true"></span>
             <span class="proj-logo is-word"><img src="img/projets/ot404.webp" alt="" width="288" height="66" loading="lazy"></span>
             <span class="proj-body">
               <b>OT404 COMP.</b>
@@ -1075,6 +1113,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <div class="proj-card">
+            <span class="proj-glass" aria-hidden="true"></span>
             <span class="proj-logo"><img src="img/projets/setane.webp" alt="" width="144" height="144" loading="lazy"></span>
             <span class="proj-body">
               <b>SETANE</b>
@@ -1085,6 +1124,7 @@ html.motion .stage.rv.in{transform:none}
         </li>
         <li>
           <div class="proj-card">
+            <span class="proj-glass" aria-hidden="true"></span>
             <span class="proj-logo"><img src="img/projets/otdiag.webp" alt="" width="128" height="128" loading="lazy"></span>
             <span class="proj-body">
               <b>OTdiag</b>
@@ -1109,7 +1149,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>© 2026 OTlabs — tous droits réservés</span>
-      <span>Version 10.177</span>
+      <span>Version 10.178</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -1118,9 +1158,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-windows-macos-10.177.zip', name: 'Control-serveur-Windows-macOS-10.177.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/control-serveur-linux-10.177.zip', name: 'Control-serveur-Linux-10.177.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.177/Control-10.177.apk', name: 'Control-10.177.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/control-serveur-windows-macos-10.178.zip', name: 'Control-serveur-Windows-macOS-10.178.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/control-serveur-linux-10.178.zip', name: 'Control-serveur-Linux-10.178.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.178/Control-10.178.apk', name: 'Control-10.178.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
@@ -1340,7 +1380,9 @@ html.motion .stage.rv.in{transform:none}
       const k = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh));   // -1 … 1 pendant la traversée
       const off = k * p.sp * 420 * sk;
       const q = ptr.get(p.sec);
-      const dx = q ? q.cx * p.k * 24 * sk : 0, dy = q ? q.cy * p.k * 16 * sk : 0;
+      p.ldx = q ? q.cx * p.k * 24 * sk : 0; p.ldy = q ? q.cy * p.k * 16 * sk : 0;
+      // tenue en main : l'icône reste sous le doigt (son suivi du pointeur est figé pendant le geste)
+      const dx = (p.held ? p.hdx : p.ldx) + (p.ux || 0), dy = (p.held ? p.hdy : p.ldy) + (p.uy || 0);
       p.el.style.transform = `translate3d(${dx.toFixed(1)}px,${(off + dy).toFixed(1)}px,0)`;
     }
     for (const t of tilts) {
@@ -1444,6 +1486,46 @@ html.motion .stage.rv.in{transform:none}
       o.dataset.kind = kindOf(o);
       o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') poke(o, 'hover'); });
       o.addEventListener('pointerdown', () => poke(o, 'tap'));
+    }
+    // on peut attraper une icône (souris ou doigt) et la poser ailleurs, sans sortir de sa section
+    const parOf = new Map(pars.map((p) => [p.el, p]));
+    let lift = 6;
+    for (const o of document.querySelectorAll('.par:not(.back) .obj, .par .chip')) {
+      const p = parOf.get(o.closest('.par'));
+      if (!p) continue;
+      p.ux = 0; p.uy = 0;
+      let g = null;
+      o.addEventListener('pointerdown', (e) => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        try { o.setPointerCapture(e.pointerId); } catch (err) {}
+        const r = o.getBoundingClientRect(), b = (p.sec || o.closest('section')).getBoundingClientRect();
+        g = { x: e.clientX, y: e.clientY, ux: p.ux, uy: p.uy, moved: false,
+          minX: b.left - r.left, maxX: b.right - r.right, minY: b.top - r.top, maxY: b.bottom - r.bottom };
+        p.held = true; p.hdx = p.ldx || 0; p.hdy = p.ldy || 0;
+        p.el.style.zIndex = String(++lift);
+        o.classList.add('held');
+      });
+      o.addEventListener('pointermove', (e) => {
+        if (!g) return;
+        const mx = e.clientX - g.x, my = e.clientY - g.y;
+        if (!g.moved && Math.hypot(mx, my) < 4) return;
+        g.moved = true;
+        p.ux = g.ux + Math.max(g.minX, Math.min(g.maxX, mx));
+        p.uy = g.uy + Math.max(g.minY, Math.min(g.maxY, my));
+        ask();
+      });
+      const drop = () => {
+        if (!g) return;
+        g = null;
+        // l'icône reprend le suivi du pointeur sans sauter
+        p.ux += p.hdx - (p.ldx || 0); p.uy += p.hdy - (p.ldy || 0);
+        p.held = false;
+        o.classList.remove('held');
+        ask();
+      };
+      o.addEventListener('pointerup', drop);
+      o.addEventListener('pointercancel', drop);
     }
   }
 
