@@ -86,7 +86,7 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 
 /* ---------- en-tête ---------- */
 .top{position:sticky;top:0;z-index:60;background:rgba(20,109,235,.55);
-  -webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
   border-bottom:1px solid rgba(255,255,255,.16);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06);
   transition:background .3s,box-shadow .3s}
@@ -154,11 +154,10 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 /* ---------- téléphone : la vraie interface (film) dans un cadre ---------- */
 .stage{position:relative}
 [data-tilt]{touch-action:pan-y}
-.tilt{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg))}
-.live-sec:not(.off) .tilt,.live-sec:not(.off) .par{will-change:transform}
-.phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:855/1761;container-type:inline-size;border-radius:16% / 7.7%;
+.tilt{transform:perspective(1700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));will-change:transform}
+.phone{position:relative;margin:0 auto;width:var(--pw,300px);aspect-ratio:855/1761;container-type:inline-size;
   background:url(img/phone/frame.webp) center/100% 100% no-repeat;
-  box-shadow:0 24px 36px -6px rgba(3,14,70,.46),0 8px 14px -4px rgba(3,14,70,.32)}
+  filter:drop-shadow(0 22px 26px rgba(3,14,70,.42)) drop-shadow(0 8px 12px rgba(3,14,70,.32))}
 .scr{position:absolute;left:3.39%;top:1.48%;width:93.22%;height:97.05%;border-radius:14.3% / 6.7%;overflow:hidden;background:#000;isolation:isolate}
 .scr::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,0) 32%)}
 .sbar{position:absolute;left:0;right:0;top:0;height:5.3%;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 10%;
@@ -187,7 +186,7 @@ a:where(.btn,.brand,[class*="rounded-full"]){text-decoration:none}
 #pubSnd[aria-pressed="true"] .i-on{display:block}
 
 /* objets 3D et cartes flottants autour des téléphones */
-.par{position:absolute;z-index:5}
+.par{position:absolute;z-index:5;will-change:transform}
 .par.back{z-index:-1;pointer-events:none}
 /* les objets flottants du héros se placent depuis le téléphone, pas depuis la colonne :
    en une seule colonne la colonne est bien plus large que l'appareil, et ils partaient au loin */
@@ -521,32 +520,15 @@ code{font:600 .92em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 .proj .light{margin:14px 0 0;max-width:560px;font-size:clamp(16px,1.6vw,19px)}
 .proj-grid{margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none;display:grid;gap:clamp(12px,1.4vw,16px);
   grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-/* 5 cartes : sur grand ecran, deux rangees de 3 et 2, la seconde centree (plus de trou a droite) */
-@media (min-width:1000px){
-  .proj-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .proj-grid > li{grid-column:span 2}
-  .proj-grid > li:nth-child(4){grid-column:2/4}
-  .proj-grid > li:nth-child(5){grid-column:4/6}
-}
-/* entre les deux : deux colonnes, la 5e carte prend toute la largeur (pas de case vide) */
-@media (min-width:700px) and (max-width:999px){
-  .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .proj-grid > li:nth-child(5){grid-column:1/-1}
-}
-.proj-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;height:100%;padding:18px;border-radius:22px;
+.proj-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;height:100%;padding:16px 18px;border-radius:22px;
   background:var(--white);color:var(--navy);text-decoration:none;
   box-shadow:0 20px 40px -26px rgba(5,20,80,.7);transition:transform .25s var(--ease),box-shadow .25s}
 /* verre liquide (GlassCard, glass/src/main.tsx) sous le contenu : monté, il remplace le fond blanc */
 .proj-glass{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
-.proj-card.glassed{background:transparent;box-shadow:none;color:#fff}
-.proj-card.glassed .proj-body small{color:rgba(255,255,255,.8)}
-.proj-card.glassed .proj-go{color:#fff;opacity:.85}
-.proj-card.glassed .proj-tag{background:rgba(255,255,255,.14);color:#fff}
-/* même verre que le bouton « Télécharger » de l'en-tête ; sans WebGL2 (ou avant le premier dessin), le même aspect en CSS */
-.proj-glass-host{position:absolute;inset:0;border-radius:inherit;box-shadow:0 18px 36px -22px rgba(0,8,40,.6)}
-.proj-glass-host:not([data-glass-ready]){background:rgba(8,26,80,.34);border:1px solid rgba(255,255,255,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 36px -22px rgba(0,8,40,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.proj-card.glassed{background:transparent;box-shadow:none}
+.proj-card.glassed .proj-body small{color:#1d2140}
 /* avant le premier dessin du verre (et sans WebGL2) : même verre clair, y compris quand l'appareil est en mode sombre */
+@media (prefers-color-scheme:dark){.proj-glass [data-glass-host]:not([data-glass-ready]){background-color:rgb(255 255 255 / .4);border-color:transparent;color:var(--navy)}}
 .proj .wrap{position:relative}
 .proj .disc.a{width:460px;height:460px;left:-160px;top:22%}
 .proj .disc.b{width:380px;height:380px;right:-120px;top:48%}
@@ -556,11 +538,11 @@ a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5
 .proj-logo{flex:0 0 auto;display:grid;place-items:center;width:64px;height:64px;border-radius:16px;
   background:var(--navy);overflow:hidden}
 .proj-logo img{width:100%;height:100%;object-fit:cover}
-.proj-logo.is-word{width:96px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.proj-logo.is-word img{object-fit:contain;padding:14px 10px}
+.proj-logo.is-word{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.proj-logo.is-word img{object-fit:contain;padding:10px}
 .proj-body{display:grid;gap:3px;min-width:0}
 .proj-body b{font-size:17px;line-height:1.25}
-.proj-body small{font-size:14.5px;line-height:1.45;color:#3b4060}
+.proj-body small{font-size:14.5px;line-height:1.4;color:#3b4060}
 .proj-go{margin-left:auto;flex:0 0 auto;color:#5b3fa0;font-weight:800;font-size:17px}
 .proj-tag{margin-left:auto;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(205,171,245,.3);
   color:#4b2f86;font-size:12.5px;font-weight:700;white-space:nowrap}
@@ -622,7 +604,7 @@ html.motion .glow{animation:breathe 7s ease-in-out infinite}
 html.motion .track{animation:marquee var(--t,42s) linear infinite}
 html.motion .track.rev{animation-direction:reverse}
 html.motion .marquee:hover .track{animation-play-state:paused}
-html.motion .off .bob,html.motion .off .obj,html.motion .off .chip.f,html.motion .off .live::after,html.motion .off .glow,html.motion .off .track,html.motion .off .loc-map img,html.motion .off .loc-pin::before,html.motion .off .loc-pin::after,html.motion .off .loc-map path{animation-play-state:paused}
+html.motion .off .bob,html.motion .off .obj,html.motion .off .chip.f,html.motion .off .live::after,html.motion .off .glow,html.motion .off .track{animation-play-state:paused}
 @keyframes bob{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
 @keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(var(--r0,0deg))}50%{transform:translate3d(var(--x1,6px),var(--y1,-18px),0) rotate(var(--r1,7deg))}}
 @keyframes chipFloat{0%,100%{transform:rotate(var(--rot,0deg)) translateY(0)}50%{transform:rotate(calc(var(--rot,0deg) * -.4)) translateY(-9px)}}
@@ -754,7 +736,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.199, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.200, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
@@ -765,7 +747,7 @@ html.motion .stage.rv.in{transform:none}
               <div class="scr">
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/pub-tiktok.jpg" alt="" width="576" height="1024" fetchpriority="high">
-                <video class="app" autoplay muted playsinline webkit-playsinline loop preload="auto" poster="media/pub-tiktok.jpg" aria-hidden="true"><source src="media/pub-tiktok.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline loop preload="auto" poster="media/pub-tiktok.jpg" aria-hidden="true"><source src="media/pub-tiktok.mp4" type="video/mp4"></video>
                 <div class="pub-ctl">
                   <button type="button" class="pub-b" id="pubSnd" aria-pressed="false" aria-label="Activer le son de la pub">
                     <i aria-hidden="true"><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>
@@ -802,7 +784,7 @@ html.motion .stage.rv.in{transform:none}
                 <div class="sbar" aria-hidden="true"><span>21:14</span><span class="ic"><svg><use href="#sb-sig"/></svg><svg><use href="#sb-wifi"/></svg><svg><use href="#sb-bat"/></svg></span></div>
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/console.jpg" alt="" width="780" height="1600" loading="lazy">
-                <video class="app" muted playsinline webkit-playsinline loop preload="none" poster="media/console.jpg" aria-hidden="true"><source src="media/console.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline loop preload="none" poster="media/console.jpg" aria-hidden="true"><source src="media/console.mp4" type="video/mp4"></video>
               </div>
             </figure>
           </div>
@@ -849,7 +831,7 @@ html.motion .stage.rv.in{transform:none}
                 <div class="sbar" aria-hidden="true"><span>21:14</span><span class="ic"><svg><use href="#sb-sig"/></svg><svg><use href="#sb-wifi"/></svg><svg><use href="#sb-bat"/></svg></span></div>
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/screen.jpg" alt="" width="780" height="1600" loading="lazy">
-                <video class="app" muted playsinline webkit-playsinline loop preload="none" poster="media/screen.jpg" aria-hidden="true"><source src="media/screen.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline loop preload="none" poster="media/screen.jpg" aria-hidden="true"><source src="media/screen.mp4" type="video/mp4"></video>
               </div>
             </figure>
           </div>
@@ -882,7 +864,7 @@ html.motion .stage.rv.in{transform:none}
                 <div class="sbar" aria-hidden="true"><span>21:14</span><span class="ic"><svg><use href="#sb-sig"/></svg><svg><use href="#sb-wifi"/></svg><svg><use href="#sb-bat"/></svg></span></div>
                 <span class="isl" aria-hidden="true"></span>
                 <img class="app-poster" src="media/pad.jpg" alt="" width="780" height="1600" loading="lazy">
-                <video class="app" muted playsinline webkit-playsinline loop preload="none" poster="media/pad.jpg" aria-hidden="true"><source src="media/pad.mp4" type="video/mp4"></video>
+                <video class="app" muted playsinline loop preload="none" poster="media/pad.jpg" aria-hidden="true"><source src="media/pad.mp4" type="video/mp4"></video>
               </div>
             </figure>
           </div>
@@ -1012,7 +994,7 @@ html.motion .stage.rv.in{transform:none}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
                     Télécharger pour Windows
                   </button>
-                  <span class="size">.zip · 27,9 Mo</span>
+                  <span class="size">.zip · 1,4 Mo</span>
                 </div>
                 <p class="state" aria-live="polite"></p>
                 <ol class="howto">
@@ -1030,7 +1012,7 @@ html.motion .stage.rv.in{transform:none}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
                     Télécharger pour macOS
                   </button>
-                  <span class="size">.zip · 27,9 Mo</span>
+                  <span class="size">.zip · 1,4 Mo</span>
                 </div>
                 <p class="state" aria-live="polite"></p>
                 <ol class="howto">
@@ -1048,7 +1030,7 @@ html.motion .stage.rv.in{transform:none}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
                     Télécharger pour Linux
                   </button>
-                  <span class="size">.zip · 28,0 Mo</span>
+                  <span class="size">.zip · 1,5 Mo</span>
                 </div>
                 <p class="state" aria-live="polite"></p>
                 <ol class="howto">
@@ -1072,7 +1054,7 @@ html.motion .stage.rv.in{transform:none}
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
                     Télécharger l’appli
                   </button>
-                  <span class="size">.apk · 14,2 Mo</span>
+                  <span class="size">.apk · 0,8 Mo</span>
                 </div>
                 <p class="state" aria-live="polite"></p>
                 <ol class="howto">
@@ -1264,7 +1246,7 @@ html.motion .stage.rv.in{transform:none}
       <a href="https://github.com/ot4o4/control" target="_blank" rel="noopener">Code et versions</a>
       <a href="https://github.com/ot4o4/control/releases" target="_blank" rel="noopener">Toutes les releases</a>
       <span>© 2026 OTlabs — tous droits réservés</span>
-      <span>Version 10.199</span>
+      <span>Version 10.200</span>
       <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Animations</button>
     </span>
   </div>
@@ -1273,9 +1255,9 @@ html.motion .stage.rv.in{transform:none}
 <script>
 (() => {
   const FILES = {
-    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.199/control-serveur-windows-macos-10.199.zip', name: 'Control-serveur-Windows-macOS-10.199.zip' },
-    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.199/control-serveur-linux-10.199.zip', name: 'Control-serveur-Linux-10.199.zip' },
-    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.199/Control-10.199.apk', name: 'Control-10.199.apk' },
+    desk: { path: 'https://github.com/ot4o4/control/releases/download/v10.200/control-serveur-windows-macos-10.200.zip', name: 'Control-serveur-Windows-macOS-10.200.zip' },
+    linux: { path: 'https://github.com/ot4o4/control/releases/download/v10.200/control-serveur-linux-10.200.zip', name: 'Control-serveur-Linux-10.200.zip' },
+    android: { path: 'https://github.com/ot4o4/control/releases/download/v10.200/Control-10.200.apk', name: 'Control-10.200.apk' },
   };
   const ERR = {
     declined: 'Téléchargement annulé.',
@@ -1386,71 +1368,26 @@ html.motion .stage.rv.in{transform:none}
 
 /* ---------- la page vit : films, apparitions, parallaxe, inclinaison, compteurs ---------- */
 (() => {
-  let motion = document.documentElement.classList.contains('motion');
+  const motion = document.documentElement.classList.contains('motion');
   const IO = 'IntersectionObserver' in window;
 
   // films de la vraie appli : ne tournent que visibles (et jamais si « réduire les animations »)
   const vids = [...document.querySelectorAll('video.app')];
-  const inSight = new Set();
-  const tryPlay = v => {
-    v.muted = v.defaultMuted = true;
-    v.playsInline = true;
-    v.setAttribute('muted', '');
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-    if (v.preload !== 'auto') v.preload = 'auto';
-    if (v.readyState === 0 && !v.dataset.loading) {
-      v.dataset.loading = '1';
-      v.load();
-      return;
-    }
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});
-  };
-  const syncVideo = v => {
-    if (document.hidden || !inSight.has(v) || !motion || v.dataset.hold) { v.pause(); return; }
-    if (v.paused) tryPlay(v);
-  };
-  const syncVideos = () => vids.forEach(syncVideo);
-  if (IO) {
-    const vio = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting && e.intersectionRatio >= .05) inSight.add(e.target);
-        else inSight.delete(e.target);
-        syncVideo(e.target);
+  const canPlay = () => document.documentElement.classList.contains('motion');
+  if (!IO) vids.forEach((v) => v.remove());
+  else {
+    const vio = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const v = e.target;
+        if (e.isIntersecting && canPlay() && !v.dataset.hold) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
       }
-    }, {rootMargin: '180px 0px', threshold: [0, .05]});
-    vids.forEach(v => {
-      v.muted = v.defaultMuted = true;
-      v.playsInline = true;
-      v.setAttribute('muted', '');
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
+    }, { threshold: 0.25 });
+    vids.forEach((v) => {
       v.style.opacity = '0';
-      const show = () => { v.style.transition = 'opacity .4s'; v.style.opacity = '1'; };
-      v.addEventListener('playing', show);
-      v.addEventListener('timeupdate', () => { if (v.currentTime > 0 && v.style.opacity !== '1') show(); }, { passive: true });
-      v.addEventListener('loadeddata', () => syncVideo(v));
-      v.addEventListener('canplay', () => syncVideo(v));
-      if (!v.paused && v.readyState >= 2) show();
-      const scr = v.closest('.scr');
-      if (scr) scr.addEventListener('click', (ev) => {
-        if (ev.target.closest('button,a,iframe')) return;
-        if (motion && !v.dataset.hold && v.paused) { inSight.add(v); tryPlay(v); }
-      });
-      const r = v.getBoundingClientRect();
-      if (r.top < innerHeight + 180 && r.bottom > -180) { inSight.add(v); syncVideo(v); }
+      v.addEventListener('playing', () => { v.style.transition = 'opacity .4s'; v.style.opacity = '1'; }, { once: true });
       vio.observe(v);
     });
-    document.addEventListener('visibilitychange', syncVideos);
-    // Secours iOS Safari (mode économie d'énergie ou autoplay différé) : relance dès qu'un geste a lieu si une vidéo visible reste en pause.
-    const unlock = () => {
-      let need = false;
-      for (const v of inSight) if (v.paused && !v.dataset.hold) { need = true; tryPlay(v); }
-      if (!need && vids.every(v => !inSight.has(v) || !v.paused)) return;
-    };
-    addEventListener('touchstart', unlock, { passive: true });
-    addEventListener('pointerdown', unlock, { passive: true });
   }
 
   // apparitions au défilement
@@ -1492,7 +1429,7 @@ html.motion .stage.rv.in{transform:none}
   // latence affichée par la carte « En direct » : elle bouge comme dans l'appli
   const ms = document.querySelector('[data-ms]');
   if (ms && motion) setInterval(() => {
-    if (!motion || document.hidden || !visible.has(ms.closest('section'))) return;
+    if (document.hidden || !visible.has(ms.closest('section'))) return;
     ms.textContent = String(3 + Math.floor(Math.random() * 4));
   }, 1500);
 
@@ -1509,7 +1446,7 @@ html.motion .stage.rv.in{transform:none}
   const deg = (el, v) => parseFloat(el.style.getPropertyValue(v)) || 0;
   const tilts = [...document.querySelectorAll('[data-tilt]')].map((st) => {
     const el = st.querySelector('.tilt');
-    return { st, el, sec: st.closest('.live-sec'), rx: deg(el, '--rx'), ry: deg(el, '--ry'), rz: deg(el, '--rz'), mx: 0, my: 0, cx: 0, cy: 0 };
+    return { st, el, rx: deg(el, '--rx'), ry: deg(el, '--ry'), rz: deg(el, '--rz'), mx: 0, my: 0, cx: 0, cy: 0 };
   }).filter((t) => t.el);
   let queued = false;
   function ask() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
@@ -1527,15 +1464,6 @@ html.motion .stage.rv.in{transform:none}
       if (pending[i].classList.contains('in')) { pending.splice(i, 1); continue; }
       if (pending[i].getBoundingClientRect().top < vh * 0.9) { pending[i].classList.add('in'); pending.splice(i, 1); }
     }
-    // Un relevé par groupe, avant les écritures de transform.
-    const rects = new Map();
-    const measure = el => {
-      if (!rects.has(el)) rects.set(el, el.getBoundingClientRect());
-      return rects.get(el);
-    };
-    const inView = sec => !sec || !IO || visible.has(sec);
-    for (const p of pars) if (inView(p.sec)) measure(p.st);
-    for (const t of tilts) if (inView(t.sec)) measure(t.st);
     const sk = innerWidth < 680 ? 0.5 : 1;
     let moving = false;
     for (const q of ptr.values()) {
@@ -1543,27 +1471,25 @@ html.motion .stage.rv.in{transform:none}
       if (Math.abs(q.mx - q.cx) > 0.002 || Math.abs(q.my - q.cy) > 0.002) moving = true;
     }
     for (const p of pars) {
-      if (!inView(p.sec)) continue;
-      const r = rects.get(p.st);
+      const sec = p.el.closest('section');
+      if (sec && visible.size && !visible.has(sec)) continue;
+      const r = p.st.getBoundingClientRect();
       const k = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh));   // -1 … 1 pendant la traversée
       const off = k * p.sp * 420 * sk;
       const q = ptr.get(p.sec);
       p.ldx = q ? q.cx * p.k * 24 * sk : 0; p.ldy = q ? q.cy * p.k * 16 * sk : 0;
       // tenue en main : l'icône reste sous le doigt (son suivi du pointeur est figé pendant le geste)
       const dx = (p.held ? p.hdx : p.ldx) + (p.ux || 0), dy = (p.held ? p.hdy : p.ldy) + (p.uy || 0);
-      const tr = `translate3d(${dx.toFixed(1)}px,${(off + dy).toFixed(1)}px,0)`;
-      if (tr !== p.last) p.el.style.transform = p.last = tr;
+      p.el.style.transform = `translate3d(${dx.toFixed(1)}px,${(off + dy).toFixed(1)}px,0)`;
     }
     for (const t of tilts) {
-      if (!inView(t.sec)) continue;
-      const r = rects.get(t.st);
+      const r = t.st.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) continue;
       const sy = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
       t.cx += (t.mx - t.cx) * 0.12; t.cy += (t.my - t.cy) * 0.12;
       if (Math.abs(t.mx - t.cx) > 0.002 || Math.abs(t.my - t.cy) > 0.002) moving = true;
       const rx = t.rx - t.cy * 5 + sy * 5, ry = t.ry + t.cx * 9;
-      const tr = `perspective(1700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${t.rz}deg)`;
-      if (tr !== t.last) t.el.style.transform = t.last = tr;
+      t.el.style.transform = `perspective(1700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${t.rz}deg)`;
     }
     if (moving) ask();
   }
@@ -1713,10 +1639,9 @@ html.motion .stage.rv.in{transform:none}
       const on = !document.documentElement.classList.contains('motion');
       document.documentElement.classList.toggle('motion', on);
       try { localStorage.setItem('control-motion', on ? '1' : '0'); } catch (e) {}
-      motion = on;
-      syncVideos();
-      document.dispatchEvent(new Event('control-motion'));
-      if (!on) for (const p of [...pars, ...tilts]) { p.el.style.removeProperty('transform'); p.last = ''; }
+      document.querySelectorAll('video.app').forEach((v) => {
+        if (on) { v.style.opacity = '0'; v.play().catch(() => {}); } else v.pause();
+      });
       if (on && heroDl) { heroDl.classList.remove('shine'); void heroDl.offsetWidth; setTimeout(() => { heroDl.classList.add('shine'); setTimeout(() => heroDl.classList.remove('shine'), 900); }, 400); }
       sync();
       ask();
@@ -1924,7 +1849,7 @@ html.motion .stage.rv.in{transform:none}
    et accourt là où on touche. Tout passe par des ressorts amortis : aucun arrêt brusque. ---------- */
 (() => {
   const bot = document.querySelector('.hero .obj.bot-orbit');
-  if (!bot || !('IntersectionObserver' in window)) return;
+  if (!bot || !document.documentElement.classList.contains('motion')) return;
   const hero = bot.closest('section'), stage = bot.closest('.stage'), home = bot.closest('.par');
   const scr = stage && stage.querySelector('.phone .scr');
   if (!hero || !scr || !home) return;
@@ -1935,21 +1860,11 @@ html.motion .stage.rv.in{transform:none}
   let mode = 'idle', since = 0, until = 0, side = 1, look = null, gaze = 0, last = 0, raf = 0, on = false, next = 3;
   const now = () => performance.now() / 1000;
   const centerOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
-  let homeBox = null, scrBox = null, boxDirty = true, lastTr = '';
-  const syncBoxes = () => {
-    if (!boxDirty && homeBox && scrBox) return;
-    homeBox = centerOf(home);
-    scrBox = scr.getBoundingClientRect();
-    boxDirty = false;
-  };
-  const markDirty = () => { boxDirty = true; };
-  addEventListener('scroll', markDirty, { passive: true });
-  addEventListener('resize', markDirty, { passive: true });
   const clampTo = (v, a, b) => Math.max(a, Math.min(b, v));
   // vise un point de l'écran (coordonnées de la fenêtre) : on en déduit le décalage depuis la place d'origine du robot
-  const aimAt = (px, py, h) => { if (!h) { syncBoxes(); h = homeBox; } T.x = px - h.x; T.y = py - h.y; side = px < h.x ? 1 : -1; };
-  const visit = () => { boxDirty = true; mode = 'visit'; since = now(); until = since + 5.6; };
-  const peek = (x, y) => { boxDirty = true; mode = 'peek'; since = now(); until = since + 2.2; look = { x, y }; };
+  const aimAt = (px, py) => { const h = centerOf(home); T.x = px - h.x; T.y = py - h.y; side = px < h.x ? 1 : -1; };
+  const visit = () => { mode = 'visit'; since = now(); until = since + 5.6; };
+  const peek = (x, y) => { mode = 'peek'; since = now(); until = since + 2.2; look = { x, y }; };
   function frame(ms) {
     raf = 0;
     const t = ms / 1000, dt = Math.min(0.05, last ? t - last : 0.016);
@@ -1960,49 +1875,42 @@ html.motion .stage.rv.in{transform:none}
       T.r = -6 + 3 * Math.sin(t * 0.5) + gaze * 8; T.s = 1;
       if (n > next && !bot.classList.contains('held')) visit();
     } else if (mode === 'visit') {
-      syncBoxes();
-      const c = scrBox, e = n - since;
+      const c = scr.getBoundingClientRect(), e = n - since;
       // il se penche par-dessus le bord haut-droit de l'écran (tout près de son coin) et le regarde en hochant la tête
-      aimAt(c.left + c.width * 0.8 + 5 * Math.sin(e * 1.5), c.top + c.height * 0.1 + 3 * Math.sin(e * 3.2), homeBox);
+      aimAt(c.left + c.width * 0.8 + 5 * Math.sin(e * 1.5), c.top + c.height * 0.1 + 3 * Math.sin(e * 3.2));
       T.r = side * -16 + 3 * Math.sin(e * 2.2);
       T.s = 1.08;
       if (e > 4.9) { T.y -= 7; T.s = 1.12; }          // petit saut content avant de repartir
       if (n > until) { mode = 'idle'; next = n + 11 + Math.random() * 4; }
     } else if (mode === 'peek') {
-      syncBoxes();
-      const h = homeBox, dx = look.x - h.x, dy = look.y - h.y, d = Math.hypot(dx, dy) || 1;
+      const h = centerOf(home), dx = look.x - h.x, dy = look.y - h.y, d = Math.hypot(dx, dy) || 1;
       // un petit pas vers le doigt (90 px au plus) en se tournant vers lui
       const step = Math.min(90, d * 0.35);
-      aimAt(h.x + (dx / d) * step, h.y + (dy / d) * step + 2 * Math.sin((n - since) * 4), h);
+      aimAt(h.x + (dx / d) * step, h.y + (dy / d) * step + 2 * Math.sin((n - since) * 4));
       T.r = (dx < 0 ? -1 : 1) * 12; T.s = 1.04;
       if (n > until) { mode = 'idle'; next = Math.max(next, n + 6); }
     }
+    let moving = false;
     const k = 26, c = 8.2;                          // ressort un peu sous l'amortissement critique : vivant, sans à-coup
     for (const key of ['x', 'y', 'r', 's']) {
       const v = S[key], target = T[key];
       const kk = key === 's' ? k * 1.4 : k;
       v[1] += (kk * (target - v[0]) - c * v[1]) * dt;
       v[0] += v[1] * dt;
+      if (Math.abs(v[1]) > 0.01 || Math.abs(target - v[0]) > 0.05) moving = true;
     }
-    const tr = `translate3d(${S.x[0].toFixed(2)}px,${S.y[0].toFixed(2)}px,0) rotate(${S.r[0].toFixed(2)}deg) scale(${S.s[0].toFixed(3)})`;
-    if (tr !== lastTr) { bot.style.transform = lastTr = tr; }
+    bot.style.transform = `translate3d(${S.x[0].toFixed(2)}px,${S.y[0].toFixed(2)}px,0) rotate(${S.r[0].toFixed(2)}deg) scale(${S.s[0].toFixed(3)})`;
     if (on) raf = requestAnimationFrame(frame);
   }
-  const start = () => { if (!on && !document.hidden) { boxDirty = true; on = true; last = 0; raf = requestAnimationFrame(frame); } };
+  const start = () => { if (!on && !document.hidden) { on = true; last = 0; raf = requestAnimationFrame(frame); } };
   const stop = () => { on = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
-  let inside = false;
-  const syncBot = () => {
-    if (inside && !document.hidden && document.documentElement.classList.contains('motion')) start();
-    else { stop(); lastTr = ''; bot.style.removeProperty('transform'); }
-  };
-  new IntersectionObserver(es => { inside = es[es.length - 1].isIntersecting; syncBot(); }).observe(hero);
-  document.addEventListener('visibilitychange', syncBot);
-  document.addEventListener('control-motion', syncBot);
+  new IntersectionObserver((es) => { es.some((e) => e.isIntersecting) ? start() : stop(); }).observe(hero);
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
   // la souris : il tourne la tête vers elle
   hero.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    syncBoxes();
-    gaze = clampTo((e.clientX - homeBox.x) / 420, -1, 1);
+    const h = centerOf(home);
+    gaze = clampTo((e.clientX - h.x) / 420, -1, 1);
   }, { passive: true });
   hero.addEventListener('pointerleave', () => { gaze = 0; });
   // toucher ou clic : sur le téléphone il vient regarder l'écran, ailleurs il accourt voir l'endroit touché
@@ -2018,7 +1926,7 @@ html.motion .stage.rv.in{transform:none}
    le texte du haut au chargement, et chaque élément [data-type] quand il arrive à l'écran ---------- */
 (() => {
   if (!document.documentElement.classList.contains('motion')) return;
-  const typer = (el, slow, keepCaret = true) => {
+  const typer = (el, slow) => {
     const text = el.textContent.replace(/\s+/g, ' ').trim();
     el.textContent = '';
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
@@ -2034,7 +1942,6 @@ html.motion .stage.rv.in{transform:none}
     el.append(sr, vis, caret);
     // le curseur se pose juste après la dernière lettre tapée (position calculée : le texte ne bouge jamais)
     const place = (c, before) => {
-      if (!caret.isConnected) return;
       const pr = el.getBoundingClientRect(), r = c.getBoundingClientRect();
       caret.style.left = `${(before ? r.left : r.right) - pr.left + 1}px`;
       caret.style.top = `${r.top - pr.top + r.height * 0.1}px`;
@@ -2042,11 +1949,7 @@ html.motion .stage.rv.in{transform:none}
     };
     let i = 0;
     const step = () => {
-      if (i >= chars.length) {
-        if (keepCaret) caret.classList.add('blink');
-        else caret.remove();
-        return;
-      }
+      if (i >= chars.length) { caret.classList.add('blink'); return; }
       const c = chars[i++];
       c.classList.add('on');
       place(c);
@@ -2058,7 +1961,7 @@ html.motion .stage.rv.in{transform:none}
     return (after) => setTimeout(() => { caret.classList.add('on'); place(chars[0], true); setTimeout(step, slow ? 350 : 250); }, after);
   };
   const sub = document.querySelector('.hero-sub');
-  if (sub) typer(sub, false, false)(900);
+  if (sub) typer(sub, false)(900);
   if (!('IntersectionObserver' in window)) return;
   for (const el of document.querySelectorAll('[data-type]')) {
     const go = typer(el, true);
@@ -2067,7 +1970,7 @@ html.motion .stage.rv.in{transform:none}
   }
 })();
 </script>
-<script type="module" src="glass/dist/islands.js?v=projets3"></script>
+<script type="module" src="glass/dist/islands.js"></script>
 
 </body>
 </html>
