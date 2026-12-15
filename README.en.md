@@ -14,7 +14,7 @@
   <img alt="PC" src="https://img.shields.io/badge/PC-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-0b1220">
   <img alt="Phone" src="https://img.shields.io/badge/phone-Android%20%C2%B7%20iPhone%20%C2%B7%20iPad-8b5cf6">
   <img alt="Price" src="https://img.shields.io/badge/price-free-2ea043">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-proprietary-lightgrey"></a>
   <a href="https://github.com/ot4o4/control/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/ot4o4/control?style=social"></a>
 </p>
 
@@ -86,7 +86,7 @@ The server code lives in [`src/`](src): [`serveur-windows-macos`](src/serveur-wi
 
 ## License
 
-Control is free software under the [GNU AGPL v3](LICENSE). For commercial use without AGPL obligations, see [COMMERCIAL.md](COMMERCIAL.md).
+**Proprietary** software: © 2026 Pape Ounthe Thiam (OTlabs), all rights reserved — see [LICENSE](LICENSE). The code may not be copied, cloned, modified or redistributed without written permission. Versions released up to and including 10.177 remain under the [GNU AGPL v3](LICENSE-AGPL-3.0.txt). Permissions: [COMMERCIAL.md](COMMERCIAL.md).
 
 ---
 
