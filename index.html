@@ -97,6 +97,7 @@ a,button,summary,select,[role="tab"],label{-webkit-tap-highlight-color:transpare
 }
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;text-decoration:none}
+.beta-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 10.5px/1.1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(6px)}
 .brand-mark{width:31px;height:31px;flex:0 0 auto;border-radius:7px;transition:transform .6s var(--ease)}
 .brand:hover .brand-mark{transform:scale(1.08) rotate(-4deg)}
 /* Mot « Control » : la police pixel du site, tapée caractère par caractère puis curseur qui clignote.
@@ -683,6 +684,7 @@ html.motion .stage.rv.in{transform:none}
     <a class="brand" href="#contenu" aria-label="Control par OTlabs, retour en haut">
       <img class="brand-mark" src="img/logo.webp" alt="" width="96" height="96">
       <span class="brand-word"><span class="brand-type"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">r</span><span style="--i:5">o</span><span style="--i:6">l</span></span></span>
+      <span class="beta-pill">Bêta</span>
     </a>
     <nav class="menu" aria-label="Sections de la page">
       <a href="#features">Fonctionnalités</a>
@@ -743,7 +745,7 @@ html.motion .stage.rv.in{transform:none}
           <div class="glass-slot cta-slot" id="hero-dl"></div>
         </form>
         <p class="cta-state" id="hero-state" aria-live="polite"></p>
-        <p class="cta-note">Version 10.210, gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
+        <p class="cta-note">Version 10.210 (bêta), gratuite, sans compte. Sur iPhone, rien à télécharger.</p>
       </div>
 
       <div class="stage" data-tilt>
