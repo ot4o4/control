@@ -543,7 +543,14 @@ a.proj-card:hover{transform:translateY(-2px);box-shadow:0 26px 46px -24px rgba(5
 .proj-body{display:grid;gap:3px;min-width:0}
 .proj-body b{font-size:17px;line-height:1.25}
 .proj-body small{font-size:14.5px;line-height:1.4;color:#3b4060}
-.proj-go{margin-left:auto;flex:0 0 auto;color:#5b3fa0;font-weight:800;font-size:17px}
+.proj-go{margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:999px;display:grid;place-items:center;
+  color:#4b2f86;background:linear-gradient(145deg,rgba(91,63,160,.12),rgba(20,109,235,.08));
+  border:1px solid rgba(91,63,160,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+  transition:background .24s ease,border-color .24s ease,color .24s ease,transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s ease}
+.proj-go svg{width:17px;height:17px;display:block;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+a.proj-card:hover .proj-go{background:linear-gradient(135deg,#146deb,#5b3fa0);border-color:transparent;color:#fff;
+  transform:scale(1.06);box-shadow:0 10px 22px -8px rgba(20,109,235,.6)}
+a.proj-card:hover .proj-go svg{transform:translate(1.5px,-1.5px)}
 .proj-tag{margin-left:auto;flex:0 0 auto;padding:5px 11px;border-radius:999px;background:rgba(205,171,245,.3);
   color:#4b2f86;font-size:12.5px;font-weight:700;white-space:nowrap}
 
@@ -1183,7 +1190,7 @@ html.motion .stage.rv.in{transform:none}
               <b>Darou Rahmane Chicken</b>
               <small>Poulet frais livré à Dakar : commande, paiement et suivi du livreur.</small>
             </span>
-            <span class="proj-go" aria-hidden="true">↗</span>
+            <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
           </a>
         </li>
         <li>
@@ -1194,7 +1201,7 @@ html.motion .stage.rv.in{transform:none}
               <b>Kya Madd</b>
               <small>Les douceurs du terroir sénégalais, du madd aux guerté, livrées chez vous.</small>
             </span>
-            <span class="proj-go" aria-hidden="true">↗</span>
+            <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
           </a>
         </li>
         <li>
@@ -1205,7 +1212,7 @@ html.motion .stage.rv.in{transform:none}
               <b>OT404 COMP.</b>
               <small>Microsoudure et réparation électronique à Dakar, l’atelier derrière Control.</small>
             </span>
-            <span class="proj-go" aria-hidden="true">↗</span>
+            <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
           </a>
         </li>
         <li>
@@ -1216,7 +1223,7 @@ html.motion .stage.rv.in{transform:none}
               <b>SETANE</b>
               <small>La TV du monde en direct : Sénégal, Afrique et 143 pays, sur Android, iPhone et TV.</small>
             </span>
-            <span class="proj-go" aria-hidden="true">↗</span>
+            <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
           </a>
         </li>
         <li>
@@ -1227,7 +1234,7 @@ html.motion .stage.rv.in{transform:none}
               <b>Facture Zen</b>
               <small>Devis, factures PDF et gestion clients rapide sur Android et sur le web.</small>
             </span>
-            <span class="proj-go" aria-hidden="true">↗</span>
+            <span class="proj-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
           </a>
         </li>
         <li>
